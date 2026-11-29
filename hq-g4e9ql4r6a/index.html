@@ -611,6 +611,64 @@
       .hid-show { font:inherit; font-size:13px; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--ink); padding:6px 14px; min-height:36px; cursor:pointer; white-space:nowrap; }
       .hid-toast { position:fixed; left:50%; bottom:calc(18px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); background:var(--ink); color:var(--paper); border-radius:999px; padding:8px 18px; font-size:14px; display:flex; gap:14px; align-items:center; box-shadow:0 6px 18px rgba(42,36,29,.18); z-index:50; max-width:calc(100vw - 32px); }
       .hid-toast button { background:none; border:0; color:inherit; font:inherit; font-weight:500; text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:8px 0; }
+
+      /* Overview (29/11): how the week goes, week by week, and what waits for her */
+      .kpis.ov-goals { grid-template-columns:repeat(2,1fr); }
+      .kpis.ov-steps { grid-template-columns:repeat(5,1fr); }
+      @media (max-width:900px) { .kpis.ov-steps { grid-template-columns:repeat(2,1fr); } }
+      .kpis.ov-steps .v small { display:block; margin:4px 0 0; }
+      .kpis.ov-steps .k { min-height:2.9em; align-items:flex-start; } /* room for two lines, so the five numbers sit on one line */
+      @media (max-width:640px) { .kpis.ov-goals { grid-template-columns:1fr; } }
+      .ov-track { height:8px; border-radius:999px; background:var(--line2); overflow:hidden; margin:4px 0 8px; }
+      .ov-track i { display:block; height:100%; background:var(--ink); border-radius:999px; }
+      .ov-up { color:#4f5f2a; font-weight:500; } .ov-dn { color:#8f3a26; font-weight:500; } .ov-eq { color:var(--ink2); font-weight:500; }
+      .ov-read { margin:12px 2px 0; font-size:15px; }
+      .ov-read.ov-today { margin-top:4px; font-size:14px; color:var(--ink2); }
+      .ov-q { margin-top:34px; }
+      table.ov-ev td, table.ov-ev th { text-align:right; white-space:nowrap; }
+      table.ov-ev td:first-child, table.ov-ev th:first-child { text-align:left; position:sticky; left:-16px; z-index:1; background:var(--paper); }
+      .ov-did { display:none; }
+      /* A phone shows the row names, last week, this week and the trend without scrolling;
+         what was done each week goes under the table as a list. */
+      @media (max-width:640px) {
+        table.ov-ev td, table.ov-ev th { padding-left:6px; padding-right:6px; }
+        table.ov-ev td:first-child, table.ov-ev th:first-child { white-space:normal; min-width:112px; max-width:124px; padding-left:8px; }
+        table.ov-ev tr.did { display:none; }
+        table.ov-ev .ov-this { display:block; } table.ov-ev .ov-this i { display:none; }
+        .ov-did { display:block; margin-top:12px; font-size:12.5px; color:var(--ink2); }
+        .ov-did > b { display:block; font-weight:500; font-size:11px; letter-spacing:.09em; text-transform:uppercase; margin-bottom:6px; }
+        .ov-did ul { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+        .ov-did li { display:grid; grid-template-columns:40px minmax(0,1fr); gap:6px; line-height:1.35; }
+        .ov-did li span:first-child { color:var(--ink); font-weight:500; }
+      }
+      table.ov-ev .now { background:var(--honey-soft); font-weight:500; }
+      table.ov-ev tr.did td { white-space:normal; font-size:12px; color:var(--ink2); line-height:1.3; min-width:104px; vertical-align:top; }
+      .ov-bars { display:inline-flex; align-items:flex-end; gap:3px; height:28px; vertical-align:middle; }
+      .ov-bars i { display:block; width:8px; background:#cfc4b2; border-radius:2px; }
+      .ov-bars i.now { background:var(--ink); }
+      .ov-need { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; align-items:start; }
+      @media (max-width:900px) { .ov-need { grid-template-columns:1fr; } }
+      .ov-need h3 { margin:0; font-size:11px; letter-spacing:.09em; text-transform:uppercase; font-weight:500; }
+      .ov-need .sub { font-size:13px; color:var(--ink2); margin:2px 0 6px; }
+      .ov-it { border-top:1px solid var(--line2); padding:10px 0; }
+      .ov-it b { font-weight:500; }
+      .ov-it .rule { font-size:13px; color:var(--ink2); margin-top:3px; }
+      .ov-it .res { font-size:14px; margin-top:3px; }
+      .ov-acts { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+      .ov-acts button { min-height:44px; }
+      .ov-confirm { margin-top:10px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; display:grid; gap:8px; }
+      .ov-confirm[hidden], .ov-until[hidden] { display:none; }
+      .ov-confirm input { width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid var(--line); border-radius:10px; font:inherit; background:var(--paper); color:var(--ink); }
+      .ov-load { display:flex; gap:10px; align-items:center; justify-content:space-between; border-top:1px solid var(--line2); padding:10px 0; }
+      .ov-load b { font-weight:500; }
+      .ov-own { display:inline-block; font-size:11.5px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--lagoon-soft); color:#2f5560; vertical-align:middle; }
+      .ov-know .news { border:0; border-radius:0; margin:0; background:none; }
+      .ov-know .news-head { display:none; }
+      .ov-know .news-item { padding:10px 0; border-bottom:0; border-top:1px solid var(--line2); }
+      .ov-foot { font-size:13px; color:var(--ink2); border-top:1px solid var(--line2); padding-top:10px; margin:0; }
+      .ov-soon { list-style:none; margin:6px 0 8px; padding:0; display:grid; gap:5px; }
+      .ov-soon li { display:grid; grid-template-columns:36px minmax(0,1fr); gap:6px; color:var(--ink); }
+      .ov-soon li span { color:var(--ink2); font-variant-numeric:tabular-nums; }
     </style>
   </head>
   <body>
@@ -1122,8 +1180,12 @@
         // Carga diaria to type, then the Archivo link. Archived tabs (fourth item 1)
         // open in a second row behind «Archivo»; nothing was deleted and every id
         // and name stays, so a tab saved on her phone still opens where it did.
-        var TABS = [['resumen', 'Overview', 'Dirección'], ['llegar', 'Acquisition', 'Marketing'], ['redes', 'Social', 'Redes Sociales'], ['tests', 'Tests', 'todos'], ['carga', 'Carga diaria', 'todos'],
-          ['entrar', 'Activation', 'Producto', 1], ['usar', 'Retention', 'Producto', 1], ['plata', 'Finance', 'Finance', 1], ['contactos', 'CRM', 'HQ', 1], ['errores', 'Bugs', 'IT', 1], ['meses', 'History', 'historial', 1],
+        // 2026-11-29 (Maru: «es difícil encontrar las cosas»; mock 3dRBqGLNxuodg2osB9aTkq): the bar
+        // follows a family's journey again (Acquisition, Activation, Retention, Finance), and
+        // Carga diaria goes behind «Más» with CRM, Bugs, History and the archive: what is left
+        // to load now shows on the Overview. Same ids, so a saved tab still opens where it did.
+        var TABS = [['resumen', 'Overview', 'Dirección'], ['llegar', 'Acquisition', 'Marketing'], ['entrar', 'Activation', 'Producto'], ['usar', 'Retention', 'Producto'], ['plata', 'Finance', 'Finance'], ['redes', 'Social', 'Redes Sociales'], ['tests', 'Tests', 'todos'],
+          ['carga', 'Carga diaria', 'todos', 1], ['contactos', 'CRM', 'HQ', 1], ['errores', 'Bugs', 'IT', 1], ['meses', 'History', 'historial', 1],
           ['ov_antes', 'Antes en Overview', 'Dirección', 1], ['so_antes', 'Antes en Social', 'Redes Sociales', 1], ['tests_arch', 'Tests archivados', 'todos', 1]];
         var ARCH_OPEN = false;
         try { ARCH_OPEN = localStorage.getItem('nidi-hq-arch') === '1'; } catch (e) {}
@@ -1131,7 +1193,7 @@
         // bar and the cards can never say different things.
         var TAB_L = {}; TABS.forEach(function (t) { TAB_L[t[0]] = t[1]; });
         var ROOM_Q = {
-          resumen: ['¿Llegamos a Tier 1?', 'Dirección · €1.000 netos cobrados del 1 al 31/12'],
+          resumen: ['¿Cómo venimos?', ''],
           tests: ['¿Qué funcionó y qué hacemos?', 'Todos los equipos · la regla de corte se escribe antes de empezar: sin regla y sin fecha, no es un test'],
           tests_arch: ['Tests archivados', 'Archivo · sin regla o sin fecha, y los cerrados hace más de 14 días'],
           ov_antes: ['Antes en Overview', 'Archivo · novedades, áreas, familias y uso, lecturas, el mapa y el Board'],
@@ -1146,7 +1208,7 @@
           contactos: ['¿A quién le escribimos y cuándo?', 'HQ · las 8 reglas, la alarma diaria y el recorrido de cada familia'],
           meses: ['¿Cómo venimos mes a mes?', 'Historial · verde si mejoró, rojo si empeoró']
         };
-        function roomHead(tab) { var q = ROOM_Q[tab]; return q ? '<div class="room-q"><h2>' + q[0] + '</h2><span>' + q[1] + '</span></div>' : ''; }
+        function roomHead(tab) { var q = ROOM_Q[tab]; return q ? '<div class="room-q"><h2>' + q[0] + '</h2><span>' + (tab === 'resumen' ? ovWeekLabel(todayAms()) : q[1]) + '</span></div>' : ''; }
         var C1 = 'var(--c1)', C2 = 'var(--c2)', C3 = 'var(--c3)', C4 = 'var(--c4)';
         var STEP_L = { about_you: 'Sobre vos', about_you_b: 'Sobre vos', color: 'Color', little_one: 'El niño', about_them: 'La otra casa', no_invitation: 'Sin invitación', plant: 'Primer momento', inviting: 'Invitando', invited_check: 'La pregunta' };
         var PLAN_L = { paid: 'Paga', gift: 'Gift', trial: 'Prueba', invited: 'Invitación' };
@@ -1157,7 +1219,7 @@
         // On a phone a wide table reads as one block per row (see the CSS).
         function stackTables(root) {
           Array.prototype.forEach.call(root.querySelectorAll('table'), function (t) {
-            if (t.classList.contains('mk') || t.classList.contains('tt-table') || t.closest('details')) return;
+            if (t.classList.contains('mk') || t.classList.contains('tt-table') || t.classList.contains('ov-ev') || t.closest('details')) return;
             var head = t.querySelector('thead tr') || t.querySelector('tr');
             if (!head) return;
             var names = Array.prototype.map.call(head.children, function (c) { return c.tagName === 'TH' ? c.textContent.trim() : null; });
@@ -1559,8 +1621,9 @@
         // «Hoy» (Maru, 27/11: «en ningún lado veo cuántos nidis hay andando externos,
         // cuántos contando familia, cuántos pagos»): the state of today, always in
         // sight above the Plan Tier 1 numbers. Every nidi without test accounts,
-        // from hq_nidis_today; «andando» = both homes inside. The detail by nidi
-        // stays folded in «Seguimiento del día».
+        // from hq_nidis_today; «andando» = both homes inside. Since 29/11 these
+        // three tiles fold under «Más números de hoy» and ovToday() keeps their
+        // numbers in sight, in one line under the five steps.
         function portadaHoy(d) {
           var all = d.nidis_today;
           if (!Array.isArray(all) || !all.length) return '';
@@ -1574,31 +1637,247 @@
             // 27/11 (Maru): only the family ones, not the total
             + tile('Nidis andando de familia', 'Nidis de familia con las dos casas adentro, hoy. Debajo, cuántos de familia siguen esperando a la otra casa. Sin cuentas de prueba.', famA, 'con las dos casas adentro', famP + ' ' + plural(famP, 'espera', 'esperan') + ' a la otra casa')
             + tile('Pagan', 'Nidis con una suscripción paga activa, de afuera y de familia: la plata es plata, la pague quien la pague. Debajo, los nidis andando con un regalo.', payO + payF, plural(payO + payF, 'nidi', 'nidis'), payO + ' de afuera, ' + payF + ' de familia · ' + giftA + ' andando con regalo')
-            + '</div><h2>Hacia Tier 1</h2>';
+            + '</div>';
         }
-        function tabPortada(d, st) {
-          var today = todayAms(), go = d.growth || {}, o = (st.views && st.views.outside) || st;
-          var goal = trialGoal(today), wk0 = weekStart(today), trials = trialsSince(st, wk0);
-          var aw = go.active_48h_weeks || [], cur = aw.length && aw[aw.length - 1].start >= wk0 ? aw[aw.length - 1] : null;
-          var pay = decemberPayments(st), payGoal = today <= '2026-12-16' ? 13 : 20;
-          var ph = (d.months && d.months.phones_daily) || [], ph7 = ph.slice(-7).reduce(function (a, r) { return a + (r.ios || 0) + (r.android || 0); }, 0);
+        // ── Overview (2026-11-29) ───────────────────────────────────────
+        // Maru: «¿podemos mejorar el overall de hq para que sea simple ver cómo
+        // venimos? ¿cómo vamos evolucionando? es difícil encontrar las cosas,
+        // entenderlas» (mock 3dRBqGLNxuodg2osB9aTkq, «Sí, construila»). Three
+        // questions, top to bottom: the week against last week and the goals;
+        // the same numbers week by week since launch; and what waits for her
+        // (tests to decide, what is left to load, what happened). Always
+        // families from outside, weeks from Monday to Sunday in Amsterdam.
+        // Everything is read from what the page already had: nothing new is
+        // asked from the server. What the Portada showed before folds below.
+        var OV_LAUNCH = '2026-10-31';
+        function ovDm(iso) { return Number(String(iso).slice(8, 10)) + '/' + Number(String(iso).slice(5, 7)); }
+        // The week the top block shows. On a Monday the new week has hours, not days
+        // (and the Monday meeting reads the week that just ended), so it shows the
+        // week that closed on Sunday against the one before it.
+        function ovShown(today) { var w = weekStart(today), closed = w === today; return { start: closed ? addDays(w, -7) : w, closed: closed }; }
+        function ovWeekLabel(today) { var s = ovShown(today); return (s.closed ? 'La semana que cerró ayer: lunes ' : 'Semana del lunes ') + ovDm(s.start) + ' al domingo ' + ovDm(addDays(s.start, 6)) + ' · familias de afuera'; }
+        // the numbers that have a day, for the days from `from` to `to` (not included)
+        function ovSpan(d, st, from, to) {
+          var o = (st.views && st.views.outside) || st, m = o.money || {}, ser = o.series || [];
+          var sum = function (rows, f) { return (rows || []).reduce(function (a, r) { return a + (r.day >= from && r.day < to ? Number(f(r)) || 0 : 0); }, 0); };
+          var count = function (list, f) { return (list || []).filter(function (x) { var dd = f(x); return !!dd && dd >= from && dd < to; }).length; };
+          var od = Array.isArray(d.origin_daily) ? d.origin_daily : null;
+          // moments in nidis with both homes in, by day since launch (the daily series keeps only 28 days)
+          var act = d.growth && d.growth.activity && Array.isArray(d.growth.activity.days) ? d.growth.activity.days : null;
+          return {
+            phones: od ? sum(od, function (r) { return r.phones; }) : sum(ser, function (r) { return r.installs; }),
+            nidis: od ? sum(od, function (r) { return r.nidis; }) : sum(ser, function (r) { return r.nidis; }),
+            joined: count(o.nidis, function (x) { return x.status === 'active' && x.activated_at ? ams(x.activated_at) : null; }),
+            trials: trialsSince(st, from, to),
+            moments: act ? sum(act, function (r) { return (Number(r.act_new) || 0) + (Number(r.act_old) || 0) + (Number(r.free_new) || 0) + (Number(r.free_old) || 0); })
+                         : sum(ser, function (r) { return r.moments_outside != null ? r.moments_outside : r.moments; }),
+            paid: count(m.paid_list, function (p) { return p.since ? ams(p.since) : null; })
+          };
+        }
+        // the two numbers the server already counts by week
+        function ovWeekAgg(d, w) {
+          var go = d.growth || {}, pick = function (list) { return (list || []).filter(function (r) { return r.start === w; })[0] || null; };
+          var a = pick(go.active_48h_weeks), g = pick(go.weeks);
+          return { active48: a ? Number(a.active) || 0 : 0, open48: a ? Number(a.open) || 0 : 0, both: g ? Number(g.both_ways) || 0 : 0 };
+        }
+        function ovDelta(cur, prev) { var n = cur - prev; return n > 0 ? '<span class="ov-up">' + n + ' más</span>' : n < 0 ? '<span class="ov-dn">' + (-n) + ' menos</span>' : '<span class="ov-eq">igual</span>'; }
+        // 1. ¿Cómo venimos? The two goals, then a family's journey in five steps.
+        // Before Sunday the week is compared with last week at the same point,
+        // so a Tuesday is not read against seven days. On a Monday it is the week
+        // that closed (ovShown).
+        function ovNow(d, st, today) {
+          var sh = ovShown(today), wk0 = sh.start, prev0 = addDays(wk0, -7), days = sh.closed ? 7 : Math.min(7, dayDiff(wk0, today) + 1), full = days >= 7;
+          var before = sh.closed ? 'la semana anterior' : 'la semana pasada', wkWord = sh.closed ? 'la semana que cerró' : 'esta semana';
+          var cur = ovSpan(d, st, wk0, addDays(wk0, 7)), same = ovSpan(d, st, prev0, addDays(prev0, days)), last = ovSpan(d, st, prev0, wk0);
+          var agg = ovWeekAgg(d, wk0), aggLast = ovWeekAgg(d, prev0);
+          var note = function (k) { return ovDelta(cur[k], same[k]) + (full ? ' · ' + last[k] + ' ' + before : ' que ' + before + ' a esta altura (' + same[k] + ') · cerró en ' + last[k]); };
+          var goal = trialGoal(sh.closed ? addDays(wk0, 6) : today), pay = decemberPayments(st), payGoal = today <= '2026-12-16' ? 13 : 20, left = 7 - days;
+          var bar = function (n, of) { return '<div class="ov-track"><i style="width:' + Math.max(1, Math.min(100, Math.round(n / of * 100))) + '%"></i></div>'; };
+          var paying = (Array.isArray(d.nidis_today) ? d.nidis_today : []).filter(function (n) { return n.pays; }).length;
+          var html = '<div class="kpis ov-goals">'
+            + tile('Meta de la semana', 'Pruebas iniciadas: nidis de afuera, sin regalo, donde entró el otro hogar ' + wkWord + ', de lunes a domingo. Es la meta del Plan Tier 1: 40 en diciembre, 13 por semana hasta el 9/12 y 7 desde el 10/12.', cur.trials, 'de ' + goal + ' pruebas iniciadas', bar(cur.trials, goal) + (sh.closed ? 'La semana anterior fueron ' + last.trials + '. Cerró ayer; la semana nueva empieza hoy.' : 'La semana pasada fueron ' + last.trials + '. ' + (left ? (left === 1 ? 'Queda 1 día.' : 'Quedan ' + left + ' días.') : 'Hoy es el último día de la semana.')))
+            + tile('Meta de diciembre', 'Pagos cobrados desde el 1/12. Neto aproximado como en el Plan Tier 1: €69 deja €48 (pruebas cobradas hasta el 16/12) y €99,99 deja €70.', pay.n, 'de ' + payGoal + ' pagos' + (payGoal === 13 ? ' al 16/12' : ' al 31/12'), bar(pay.n, payGoal) + '≈ ' + eur(pay.net) + ' de €1.000 netos.' + (today < '2026-12-01' ? ' Empieza a contar el 1/12.' : ''))
+            + '</div><h2>El recorrido de una familia</h2><div class="kpis ov-steps">'
+            + tile('1 · Llegan', 'Teléfonos de afuera que abrieron Nidi por primera vez ' + wkWord + ', sin los robots de las tiendas. Es el mismo número que Acquisition.', cur.phones, plural(cur.phones, 'teléfono nuevo', 'teléfonos nuevos'), note('phones'))
+            + tile('2 · Arman su nidi', 'Nidis que armó gente de afuera ' + wkWord + ', haya entrado o no el otro hogar.', cur.nidis, plural(cur.nidis, 'nidi nuevo', 'nidis nuevos'), note('nidis'))
+            + tile('3 · Entra el otro hogar', 'Nidis de afuera donde el otro hogar entró ' + wkWord + ', con regalo o sin regalo. Los que no tienen regalo son las pruebas iniciadas de la meta.', cur.joined, plural(cur.joined, 'nidi completo', 'nidis completos'), note('joined'))
+            + tile('4 · Usan los dos', 'De las familias que entraron ' + wkWord + ', en cuántas los dos hogares mandaron algo en sus primeras 48 h.', agg.active48, 'en sus primeras 48\u00a0h', (full ? ovDelta(agg.active48, aggLast.active48) + ' · ' : '') + aggLast.active48 + ' ' + before + (agg.open48 ? ' · ' + agg.open48 + ' todavía en sus 48 h' : ''))
+            + tile('5 · Pagan', 'Pagos cobrados ' + wkWord + '. Debajo, cuántos nidis tienen hoy una suscripción paga, de afuera y de familia.', cur.paid, plural(cur.paid, 'pago', 'pagos') + ' de la semana', note('paid') + '<br>' + paying + ' ' + plural(paying, 'nidi paga', 'nidis pagan') + ' hoy en total')
+            + '</div>';
+          // one sentence: the first step of the journey that moved, because what comes after follows it
+          var SAY = [['phones', 'llegaron', 'teléfono', 'teléfonos'], ['nidis', 'se armaron', 'nidi', 'nidis'], ['joined', 'entró el otro hogar en', 'nidi', 'nidis'], ['paid', 'hubo', 'pago', 'pagos']];
+          var big = SAY.filter(function (s) { var n = Math.abs(cur[s[0]] - same[s[0]]); return n >= 2 && n / Math.max(same[s[0]], 1) >= 0.3; })[0];
+          var tail = ' que ' + before + (full ? '' : ' a esta altura') + '.';
+          if (big) { var n = cur[big[0]] - same[big[0]]; html += '<p class="ov-read">Lo que más cambió: ' + big[1] + ' ' + Math.abs(n) + ' ' + plural(Math.abs(n), big[2], big[3]) + ' ' + (n > 0 ? 'más' : 'menos') + tail + '</p>'; }
+          else html += '<p class="ov-read">Sin cambios grandes contra ' + before + (full ? '' : ' a esta altura') + '.</p>';
+          return html + ovToday(d);
+        }
+        // 27/11 (Maru): how many nidis are running, always in sight. One line; the
+        // nidis that pay are on step 5.
+        function ovToday(d) {
+          var all = d.nidis_today;
+          if (!Array.isArray(all) || !all.length) return '';
+          var c = function (f) { return all.filter(f).length; };
+          var outA = c(function (n) { return n.grp === 'outside' && n.status === 'active'; }), outP = c(function (n) { return n.grp === 'outside' && n.status === 'pending'; });
+          var famA = c(function (n) { return n.grp === 'family' && n.status === 'active'; });
+          return '<p class="ov-read ov-today">Hoy ' + plural(outA, 'anda', 'andan') + ' ' + outA + ' ' + plural(outA, 'nidi', 'nidis') + ' de afuera y ' + famA + ' de familia, con las dos casas adentro; '
+            + outP + ' de afuera ' + plural(outP, 'espera', 'esperan') + ' a la otra casa.</p>';
+        }
+        // A long name cut at a word, never in the middle of one.
+        function ovShort(s, n) {
+          s = String(s || ''); if (s.length <= n) return s;
+          var cut = s.slice(0, n), sp = cut.lastIndexOf(' ');
+          if (sp >= 12) cut = cut.slice(0, sp);
+          // no loose «de», «a», «y» left hanging before the dots
+          cut = cut.replace(/[\s,;:.·-]+$/, '');
+          while (/\s\S{1,3}$/.test(cut) && cut.length > 12) cut = cut.replace(/\s\S{1,3}$/, '').replace(/[\s,;:.·-]+$/, '');
+          return cut + '…';
+        }
+        // 2. ¿Cómo vamos evolucionando? One column per week since launch (the last eight).
+        function ovEvolution(d, st, today) {
+          var wk0 = weekStart(today), weeks = [], w = weekStart(OV_LAUNCH);
+          while (w <= wk0) { weeks.push(w); w = addDays(w, 7); }
+          weeks = weeks.slice(-8);
+          var data = weeks.map(function (x) { var s = ovSpan(d, st, x, addDays(x, 7)), a = ovWeekAgg(d, x); s.active48 = a.active48; s.both = a.both; s.start = x; return s; });
+          var ROWS = [['phones', 'Teléfonos nuevos'], ['nidis', 'Nidis nuevos'], ['joined', 'Entró el otro hogar'], ['trials', 'Pruebas iniciadas, sin regalo'], ['active48', 'Usan los dos hogares en 48\u00a0h'], ['both', 'Nidis con los dos hogares activos'], ['moments', 'Momentos compartidos'], ['paid', 'Pagos']];
+          var cls = function (x) { return x.start === wk0 ? ' class="now"' : ''; };
+          var bars = function (k) {
+            var max = Math.max.apply(null, data.map(function (x) { return x[k]; }).concat([1]));
+            return '<span class="ov-bars" aria-hidden="true">' + data.map(function (x) { return '<i' + cls(x) + ' style="height:' + (x[k] ? Math.max(2, Math.round(x[k] / max * 28)) : 1) + 'px"></i>'; }).join('') + '</span>';
+          };
+          var did = function (x) {
+            var list = (d.marketing || []).filter(function (r) { return r.starts_on && r.starts_on >= x.start && r.starts_on < addDays(x.start, 7); });
+            var names = list.slice(0, 2).map(function (r) { return esc(ovShort(r.name, 28)); });
+            var txt = list.length ? list.length + ' ' + plural(list.length, 'acción', 'acciones') + ': ' + names.join(', ') + (list.length > 2 ? ' y ' + (list.length - 2) + ' más' : '') : '';
+            var launch = OV_LAUNCH >= x.start && OV_LAUNCH < addDays(x.start, 7) ? 'Lanzamiento, ' + ovDm(OV_LAUNCH) + '.' : '';
+            return [launch, txt].filter(Boolean).join(' ') || 'Sin acciones cargadas';
+          };
+          var body = '<div class="tablewrap"><table class="ov-ev"><thead><tr><th>Semana del</th>' + data.map(function (x) { return '<th' + cls(x) + '>' + ovDm(x.start) + (x.start === wk0 ? '<span class="ov-this"><i> · </i>esta</span>' : '') + '</th>'; }).join('') + '<th>Tendencia</th></tr></thead><tbody>'
+            + ROWS.map(function (r) { return '<tr><td>' + r[1] + '</td>' + data.map(function (x) { return '<td' + cls(x) + '>' + x[r[0]] + '</td>'; }).join('') + '<td>' + bars(r[0]) + '</td></tr>'; }).join('')
+            + '<tr class="did"><td>Qué hicimos esa semana</td>' + data.map(function (x) { return '<td' + cls(x) + '>' + did(x) + '</td>'; }).join('') + '<td></td></tr></tbody></table></div>'
+            + '<div class="ov-did"><b>Qué hicimos cada semana</b><ul>' + data.slice().reverse().map(function (x) { return '<li><span>' + ovDm(x.start) + '</span><span>' + did(x) + '</span></li>'; }).join('') + '</ul></div>';
+          return card('Semana por semana', 'Cada columna es una semana, de lunes a domingo, desde el lanzamiento del 31/10. La última es la semana en curso y todavía puede crecer. «Nidis con los dos hogares activos» cuenta los nidis donde los dos hogares participaron esa semana, sean nuevos o no. «Momentos compartidos» son los de nidis donde ya entraron los dos hogares. «Pagos» cuenta todos los cobros, de afuera y de familia. La última fila son las acciones de Acquisition que empezaron esa semana.', body);
+        }
+        // What a test measured, in words, to keep as its real result when it is closed from here.
+        function ovAutoResult(c) {
+          if (c.result) return c.result;
+          if (c.metric === 'manual') return '';
+          var meta = CH_METRIC[c.metric] || { unit: 'share' }, a = tlMeasured(c.after, meta.unit), b = tlMeasured(c.before, meta.unit);
+          if (!a) return c.after && Number(c.after.den) === 0 ? 'Sin casos todavía.' : '';
+          return a[0] + ' (' + a[1] + ')' + (b ? '; antes ' + b[0] + ' (' + b[1] + ')' : '') + '.';
+        }
+        // How a running test is going, as a sentence: «Va 1 de 8 (13 %). Antes, 1 de 31.»
+        function ovGoing(c) {
+          if (c.metric === 'manual') return c.result ? esc(c.result) : 'Se mide a mano: el resultado se escribe al cerrarlo.';
+          var meta = CH_METRIC[c.metric] || { unit: 'share' }, share = meta.unit === 'share', a = tlMeasured(c.after, meta.unit), b = tlMeasured(c.before, meta.unit);
+          if (!a) return c.after && Number(c.after.den) === 0 ? 'Sin casos todavía.' : (c.result ? esc(c.result) : 'Todavía sin medición.');
+          return 'Va ' + (share ? a[1] + ' (' + a[0] + ')' : a[0] + ' (' + a[1] + ')') + '.' + (b ? ' Antes, ' + (share ? b[1] : b[0]) + '.' : '');
+        }
+        // 3. ¿Qué necesita de vos? To decide (the tests that reach their date by
+        // tomorrow, closed from here, and then the plan's alerts), to load (what Carga
+        // diaria still misses, each with its team) and to know (news, alarms).
+        function ovNeeds(d, st, today) {
+          var alerts = portadaAlerts(d, st), tomorrow = addDays(today, 1);
+          var run = changesOut(d).filter(function (c) { return tlGroup(c, today) === 'run'; }).sort(function (a, b) { return String(tlDecide(a)).localeCompare(String(tlDecide(b))); });
+          var due = run.filter(function (c) { return tlDecide(c) <= tomorrow; });
+          var soon = run.filter(function (c) { var dd = tlDecide(c); return dd > tomorrow && dd <= addDays(today, 7); });
+          var planSub = alerts.length ? alerts.length + ' ' + plural(alerts.length, 'alerta', 'alertas') + ' del plan' : '';
+          var decide = '<div class="card"><h3>Para decidir · ' + (alerts.length + due.length) + '</h3><div class="sub">' + (due.length ? plural(due.length, 'Un test llega', due.length + ' tests llegan') + ' a su fecha hasta mañana' + (planSub ? ' · ' + planSub : '') : planSub || 'Nada pide una decisión hoy') + '</div>'
+            + due.map(function (c) {
+              return '<div class="ov-it" data-ovtest="' + esc(c.id) + '"><b>' + esc(c.title) + '</b> ' + tlDecision(c, today)
+                + '<div class="rule">Regla: ' + esc(c.cut_rule) + '</div><div class="res">' + ovGoing(c) + '</div>'
+                + '<div class="ov-acts"><button type="button" class="primary" data-ovdec="escalar">Queda</button><button type="button" class="ghost" data-ovdec="pausar">No se sigue</button><button type="button" class="ghost" data-ovdec="seguir">Seguir midiendo</button></div>'
+                + '<form class="ov-confirm" hidden><input type="hidden" name="id" value="' + esc(c.id) + '" /><input type="hidden" name="decision" value="" />'
+                + '<label class="f"><span>Resultado real</span><input name="result" maxlength="300" autocomplete="off" value="' + esc(ovAutoResult(c)) + '" /></label>'
+                + '<label class="f ov-until" hidden><span>Seguir midiendo hasta</span><input name="decision_until" type="date" min="' + today + '" value="' + addDays(today, 14) + '" /></label>'
+                + '<p class="quiet ov-say" style="margin:0"></p>'
+                + '<div><button class="primary" type="submit">Confirmar</button> <button type="button" class="ghost" data-ovcancel="1">Cancelar</button></div></form></div>';
+            }).join('')
+            + alerts.map(function (a) { return '<div class="ov-it"><span class="stp ' + a.cls + '">' + esc(a.what) + '</span> <span class="quiet">' + esc(a.when) + '</span><div class="rule">' + esc(a.text) + '</div></div>'; }).join('')
+            + (soon.length ? '<div class="ov-foot">En los 7 días que siguen ' + plural(soon.length, 'vence', 'vencen') + ' ' + soon.length + ' más:<ul class="ov-soon">' + soon.map(function (c) { return '<li><span>' + day12(tlDecide(c)) + '</span>' + esc(c.title) + '</li>'; }).join('') + '</ul><button class="link" type="button" data-tab="tests">Ver en Tests</button></div>' : '')
+            + '</div>';
+          var pend = cargaPending(d), loads = (pend || []).filter(function (x) { return !x.done; });
+          var load = '<div class="card"><h3>Para cargar · ' + loads.length + '</h3><div class="sub">' + (!pend ? 'Carga diaria todavía no está activa' : loads.length ? 'Cada pendiente dice de qué equipo es' : 'Está todo cargado') + '</div>'
+            + loads.map(function (x) { return '<div class="ov-load"><div><b>' + x.text + '</b><br><span class="ov-own">' + x.owner + '</span></div><button type="button" class="ghost" data-tab="carga">Cargar</button></div>'; }).join('')
+            + '</div>';
+          var news = d.news || [], al = d.contact_alarm;
+          var alarm = !al ? '' : al.last24
+            ? '<p class="ov-foot"><span class="stp bad">' + al.last24 + ' ' + plural(al.last24, 'regla de contacto rota', 'reglas de contacto rotas') + ' en 24 h</span> <button class="link" type="button" data-tab="contactos">Ver en CRM</button></p>'
+            : '<p class="ov-foot">Sin alarmas de contactos' + (al.week ? ' hoy; ' + al.week + ' ' + plural(al.week, 'cruce', 'cruces') + ' en 7 días.' : '.') + '</p>';
+          var know = '<div class="card ov-know"><h3>Para saber · ' + news.length + '</h3><div class="sub">' + (news.length ? 'Pasó y no pide nada' : 'Sin novedades') + '</div>' + newsHtml(news) + alarm + '</div>';
+          return '<div class="ov-need">' + decide + load + know + '</div>';
+        }
+        // What the Portada showed until 28/11 and is not above: the state of today,
+        // the organic base and the ad balance. The two goal tiles are now the bars.
+        function portadaOld(d, st) {
+          var o = (st.views && st.views.outside) || st;
+          // 29/11: the phones come from hq_origin_daily, like Acquisition and like the base they are
+          // compared with. Until 28/11 this tile read hq_months().phones_daily, which leaves out every
+          // phone that never signed in (it showed 1 where Acquisition counted 11).
+          var today = todayAms(), last7 = ovSpan(d, st, addDays(today, -6), addDays(today, 1));
+          var ph = (d.months && d.months.phones_daily) || [], ph7 = Array.isArray(d.origin_daily) ? last7.phones : ph.slice(-7).reduce(function (a, r) { return a + (r.ios || 0) + (r.android || 0); }, 0);
           var ser = o.series || [], nid7 = ser.slice(-7).reduce(function (a, r) { return a + (Number(r.nidis) || 0); }, 0);
           var overPh = ph7 - 7 * PORTADA_BASE.phones, overN = nid7 - PORTADA_BASE.nidis;
           var b = budgetState(d), bt = b ? trialsSince(st, b.from) : 0;
           var sign = function (n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n); };
-          // Novedades on Overview (Maru 28/11: «deberia ver esto en overview»)
-          var html = newsHtml(d.news || []) + portadaHoy(d) + '<div class="kpis pt-kpis">'
-            + tile('Pruebas iniciadas · esta semana', 'Nidis de afuera, sin regalo, donde entró la otra casa esta semana (de lunes a domingo). Es la meta del Plan Tier 1: 40 en diciembre, 13 por semana hasta el 9/12 y 7 desde el 10/12. Al lado, sin meta propia, las familias de la semana donde los dos hogares mandaron algo en las primeras 48 h.', trials, 'de ' + goal, cur ? cur.active + ' ' + plural(cur.active, 'familia activa', 'familias activas') + ' en 48 h de ' + cur.joined + ' que entraron' + (cur.open ? ' · ' + cur.open + ' en sus 48 h' : '') : 'familias activas en 48 h: todavía ninguna esta semana')
-            + tile('Pagos de diciembre', 'Pagos cobrados desde el 1/12, de afuera. Neto aproximado como en el Plan Tier 1: €69 deja €48 (pruebas cobradas hasta el 16/12) y €99,99 deja €70. Debajo, las familias donde los dos hogares participaron en los últimos 7 días.', pay.n, 'de ' + payGoal + (payGoal === 13 ? ' al 16/12' : ' al 31/12'), '≈ ' + eur(pay.net) + ' de €1.000 netos<br>' + (go.both_ways_7d || 0) + ' de ' + (go.families || 0) + ' nidis activos esta semana')
-            + tile('Teléfonos sobre la base', 'Teléfonos que abrieron Nidi por primera vez en los últimos 7 días, menos la base orgánica de ' + PORTADA_BASE.phones + ' por día. Debajo, los nidis creados en 7 días contra la base de ' + PORTADA_BASE.nidis + ' por semana. La base sale del 17/11 al 30/11 sin los teléfonos de anuncios pagos.', sign(overPh), 'en 7 días', ph7 + ' teléfonos contra ' + 7 * PORTADA_BASE.phones + ' de base<br>' + nid7 + ' nidis creados contra ' + PORTADA_BASE.nidis + ' (' + sign(overN) + ')<br><span class="quiet">base del ' + dmy(PORTADA_BASE.from + 'T12:00:00') + ' al ' + dmy(PORTADA_BASE.to + 'T12:00:00') + (PORTADA_BASE.provisional ? ', provisoria hasta el 1/12' : '') + '</span>')
+          return portadaHoy(d) + '<h2>Base y pauta</h2><div class="kpis ov-goals">'
+            + tile('Teléfonos sobre la base', 'Teléfonos que abrieron Nidi por primera vez en los últimos 7 días, menos la base orgánica de ' + PORTADA_BASE.phones + ' por día. Debajo, los nidis creados en 7 días contra la base de ' + PORTADA_BASE.nidis + ' por semana. La base sale del 17/11 al 30/11 sin los teléfonos de anuncios pagos.', sign(overPh), 'en 7 días', ph7 + ' teléfonos contra ' + 7 * PORTADA_BASE.phones + ' de base<br>' + nid7 + ' nidis creados contra ' + PORTADA_BASE.nidis + ' (' + sign(overN) + ')' + (PORTADA_BASE.provisional ? '<br><span class="quiet">base del 17/11 al 30/11, provisoria hasta el 1/12</span>' : ''))
             + tile('Pauta · saldo real', 'Asignado + rescatado − pagos a creadoras − lo gastado por las acciones pagas desde la primera asignación. Todo se carga en Carga diaria. Debajo, cuánto costó cada prueba iniciada desde esa fecha.', b ? eur(b.saldo) : '—', '', b ? eur(b.spent) + ' gastados desde el ' + dmy(b.from + 'T12:00:00') + '<br>' + (bt ? eur(b.spent / bt) + ' por prueba iniciada' : 'todavía sin pruebas desde entonces') : 'Cargá la primera asignación en Carga diaria')
             + '</div>';
-          var al = portadaAlerts(d, st);
-          html += '<h2>Alertas de decisión</h2>' + (al.length
-            ? '<div class="card"><div class="pt-alerts">' + al.map(function (a) { return '<div class="pt-alert"><div class="pt-when">' + esc(a.when) + '</div><div><span class="stp ' + a.cls + '">' + esc(a.what) + '</span><p>' + esc(a.text) + '</p></div></div>'; }).join('') + '</div></div>'
-            : '<p class="quiet" style="margin:-4px 2px 8px">Nada pide una decisión hoy.</p>');
-          html += '<details class="nv-more pt-more"><summary>Seguimiento del día: quién espera a la otra casa y cada nidi en prueba</summary>' + nidisToday(d) + decideSoon(d) + '</details>';
-          return html;
+        }
+        function tabPortada(d, st) {
+          var today = todayAms();
+          return ovNow(d, st, today)
+            + '<div class="room-q ov-q"><h2>¿Cómo vamos evolucionando?</h2><span>Los mismos números, semana por semana desde el lanzamiento</span></div>' + ovEvolution(d, st, today)
+            + '<div class="room-q ov-q"><h2>¿Qué necesita de vos?</h2><span>Lo que espera una decisión o una carga, y lo que pasó</span></div>' + ovNeeds(d, st, today)
+            + '<details class="nv-more pt-more"><summary>Más números de hoy: nidis andando, quién paga, base de teléfonos y saldo de pauta</summary>' + portadaOld(d, st) + nidisToday(d) + '</details>';
+        }
+        // A test is closed from the Overview in two taps: the decision, then «Confirmar»
+        // with the result it measured (she can retype it). Same save as Carga diaria.
+        // On a narrow screen the weeks scroll sideways under the row names: it opens
+        // on the latest week, and the names take the leftover width so no week
+        // shows cut in half.
+        function ovFit() {
+          var ev = document.querySelector('table.ov-ev'), wrap = ev && ev.parentElement;
+          if (!wrap) return;
+          var ths = ev.querySelectorAll('thead th'), first = ths[0];
+          if (!first) return;
+          first.style.minWidth = '';
+          if (wrap.scrollWidth <= wrap.clientWidth + 1) return;
+          var room = wrap.clientWidth - first.offsetWidth - (parseFloat(getComputedStyle(wrap).paddingRight) || 0), used = 0, i = ths.length - 1;
+          while (i > 0 && used + ths[i].offsetWidth <= room) { used += ths[i].offsetWidth; i--; }
+          if (i > 0 && used && room > used) first.style.minWidth = (first.offsetWidth + room - used) + 'px';
+          wrap.scrollLeft = wrap.scrollWidth;
+        }
+        window.addEventListener('resize', ovFit);
+        function wireOverview() {
+          ovFit();
+          Array.prototype.forEach.call(document.querySelectorAll('[data-ovtest]'), function (box) {
+            var form = box.querySelector('form'), until = box.querySelector('.ov-until'), say = box.querySelector('.ov-say');
+            if (!form) return;
+            var SAY = { escalar: 'Se cierra hoy como «Queda».', pausar: 'Se cierra hoy como «No se sigue».', seguir: 'Sigue abierto hasta la fecha que elijas.' };
+            Array.prototype.forEach.call(box.querySelectorAll('[data-ovdec]'), function (b) {
+              b.onclick = function () {
+                var dec = b.getAttribute('data-ovdec');
+                form.elements.namedItem('decision').value = dec;
+                until.hidden = dec !== 'seguir'; say.textContent = SAY[dec];
+                form.hidden = false; EDITING = true;
+              };
+            });
+            var cancel = box.querySelector('[data-ovcancel]');
+            if (cancel) cancel.onclick = function () { form.hidden = true; EDITING = false; };
+            form.onsubmit = function (e) {
+              e.preventDefault();
+              var fd = new FormData(form), dec = String(fd.get('decision') || ''), result = String(fd.get('result') || '').trim();
+              var body = { action: 'test_save', id: fd.get('id'), decision: dec };
+              if (result) body.result = result;
+              if (dec === 'seguir') { body.decision_until = String(fd.get('decision_until') || ''); if (!body.decision_until) { alert('Seguir midiendo pide la fecha hasta la que sigue.'); return; } }
+              else if (!result) { alert('Escribí el resultado real antes de cerrarlo.'); return; }
+              var btn = form.querySelector('button[type="submit"]'); btn.disabled = true;
+              api('POST', body).then(function (r) { if (!r.ok) throw new Error(r.error); EDITING = false; load(); })
+                .catch(function (err) { alert(err.message === 'bad_test' ? 'No se guardó: revisá el resultado y la fecha; sin emails.' : 'No se guardó: ' + err.message); btn.disabled = false; });
+            };
+          });
         }
         function wirePortada() {
           var old = TAB === 'resumen' && document.getElementById('pt-old');
@@ -1637,6 +1916,22 @@
           return last ? { last: last, ok: Math.abs(Number(last.hq_value) - Number(last.source_value)) < 0.01 } : null;
         }
         function cpmOf(r) { return r.impressions ? eur(Number(r.spent_eur || 0) / r.impressions * 1000) : '—'; }
+        // What is left to type, and which team it belongs to (29/11: the Overview
+        // lists the same items under «Para cargar»).
+        function cargaPending(d) {
+          if (!Array.isArray(d.budget_moves) || !Array.isArray(d.social_pieces) || !Array.isArray(d.cuadre)) return null;
+          var day = function (iso) { return dmy(iso + 'T12:00:00'); };
+          var b = budgetState(d), today = todayAms(), wk0 = weekStart(today), st = socialStale(d), out = [];
+          var since = d.social_pieces.filter(function (x) { return x.published_on >= PIECES_FROM; }).length;
+          var rescued = d.budget_moves.some(function (m) { return m.kind === 'rescue' && Math.abs(Number(m.amount_eur) - 11.55) < 0.005; });
+          var cuadreWeek = d.cuadre.some(function (c) { return c.checked_on >= wk0; });
+          if (today <= '2026-12-04') out.push({ done: false, owner: 'Redes', text: 'El atraso de Instagram desde el 23/11', sub: since + (since === 1 ? ' pieza cargada' : ' piezas cargadas') + ' hasta ahora, una fila por pieza' });
+          out.push({ done: !st.length, owner: 'Redes', text: 'Seguidores y la semana de la cuenta', sub: st.length ? st.map(function (n) { return n.name + (n.day ? ': último día cargado ' + day(n.day) : ': sin cargar'); }).join(' · ') + ', más abajo en «Seguidores y la semana de la cuenta»' : 'Al día' });
+          out.push({ done: rescued, owner: 'Marketing', text: 'El rescate de €11,55 del anuncio pausado', sub: rescued ? 'Cargado' : 'Un movimiento de saldo, tipo Rescate' });
+          out.push({ done: !!b, owner: 'Finance', text: 'La primera asignación del presupuesto', sub: b ? 'Desde el ' + day(b.from) : 'Sin ella no hay saldo' });
+          out.push({ done: cuadreWeek, owner: 'Marketing', text: 'El cuadre de esta semana', sub: cuadreWeek ? 'Hecho' : 'Lo gastado según HQ contra Ads Manager' });
+          return out;
+        }
         function tabCarga(d) {
           if (!Array.isArray(d.budget_moves) || !Array.isArray(d.social_pieces) || !Array.isArray(d.cuadre)) return '<div class="card"><p class="quiet" style="margin:0">Todavía no está activa: falta aplicar la migración hq_carga_diaria y publicar la función.</p></div>';
           var fl = function (label, input, cls) { return '<label class="f' + (cls ? ' ' + cls : '') + '"><span>' + label + '</span>' + input + '</label>'; };
@@ -1649,11 +1944,7 @@
           var cuadreWeek = d.cuadre.some(function (c) { return c.checked_on >= wk0; });
           var item = function (done, text, sub) { return '<li class="ck' + (done ? ' done' : '') + '"><span class="ck-box" aria-hidden="true">' + (done ? '✓' : '') + '</span><div>' + text + (sub ? '<small>' + sub + '</small>' : '') + '</div></li>'; };
           var html = '<h2>Pendiente</h2><div class="card"><ul class="ck-list">'
-            + (today <= '2026-12-04' ? item(false, 'El atraso de Instagram desde el 23/11', since + (since === 1 ? ' pieza cargada' : ' piezas cargadas') + ' hasta ahora, una fila por pieza') : '')
-            + (function () { var st = socialStale(d); return item(!st.length, 'Seguidores y la semana de la cuenta', st.length ? st.map(function (n) { return n.name + (n.day ? ': último día cargado ' + day(n.day) : ': sin cargar'); }).join(' · ') + ', más abajo en «Seguidores y la semana de la cuenta»' : 'Al día'); })()
-            + item(rescued, 'El rescate de €11,55 del anuncio pausado', rescued ? 'Cargado' : 'Un movimiento de saldo, tipo Rescate')
-            + item(!!b, 'La primera asignación del presupuesto', b ? 'Desde el ' + day(b.from) : 'Sin ella no hay saldo')
-            + item(cuadreWeek, 'El cuadre de esta semana', cuadreWeek ? 'Hecho' : 'Lo gastado según HQ contra Ads Manager')
+            + (cargaPending(d) || []).map(function (x) { return item(x.done, x.text + (x.done ? '' : ' <span class="ov-own">' + x.owner + '</span>'), x.sub); }).join('')
             + '</ul></div>';
 
           // Saldo de pauta
@@ -1837,8 +2128,8 @@
             + (function () {
               var inArch = TABS.some(function (t) { return t[3] && t[0] === TAB; }), open = ARCH_OPEN || inArch;
               return '<nav class="tabs" role="tablist">' + TABS.filter(function (t) { return !t[3]; }).map(function (t) { return '<button role="tab" data-tab="' + t[0] + '" aria-selected="' + (TAB === t[0]) + '"><i class="tdot" style="background:' + TEAM_C[t[0]] + '"></i>' + t[1] + '</button>'; }).join('')
-                + '<button type="button" class="arch-t" id="arch-t" aria-expanded="' + open + '">Archivo ' + (open ? '▾' : '▸') + '</button></nav>'
-                + (open ? '<div class="range team-sub arch-row" role="group" aria-label="Archivo">' + TABS.filter(function (t) { return t[3]; }).map(function (t) { return '<button data-tab="' + t[0] + '" aria-pressed="' + (TAB === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>' : '');
+                + '<button type="button" class="arch-t" id="arch-t" aria-expanded="' + open + '">Más ' + (open ? '▾' : '▸') + '</button></nav>'
+                + (open ? '<div class="range team-sub arch-row" role="group" aria-label="Más">' + TABS.filter(function (t) { return t[3]; }).map(function (t) { return '<button data-tab="' + t[0] + '" aria-pressed="' + (TAB === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>' : '');
             })()
             + '<div class="legend" aria-label="Código de colores"><span class="stp good">Va bien</span><span class="stp wait">En observación</span><span class="stp bad">Hay que actuar</span><span class="stp flat">Cerrado</span></div>'
             + (famWait ? '<p class="quiet" style="margin:4px 2px 10px">Cargando «Con familia»… Mientras tanto se ven los números de Externos.</p>' : '');
@@ -1881,6 +2172,7 @@
           wireCarga();
           wirePortada();
           wireTests();
+          wireOverview();
           wireHide();
           drawMap();
         }
@@ -3825,8 +4117,8 @@
         function tlDecision(c, today) {
           if (tlClosed(c)) {
             var on = c.closed_on ? ' · ' + day12(c.closed_on) : '';
-            if (c.decision === 'escalar') return chPill('good', 'Escalar' + on);
-            if (c.decision === 'pausar') return chPill('flat', 'Pausado' + on);
+            if (c.decision === 'escalar') return chPill('good', 'Queda' + on);
+            if (c.decision === 'pausar') return chPill('flat', 'No se sigue' + on);
             var v = TL_VERDICT[c.verdict] || ['flat', 'Cerrado'];
             return chPill(v[0], (c.status_label || v[1]) + on);
           }
@@ -3882,10 +4174,10 @@
           html += '<h2>Corriendo <small>' + G.run.length + ' · los que deciden antes, arriba</small></h2>'
             + '<div class="card">' + (G.run.length ? tlTable(G.run, today) : '<p class="quiet" style="margin:0">Ninguno corriendo.</p>')
             + (G.notest.length ? '<p class="quiet" style="margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line2)">' + G.notest.length + ' sin regla o sin fecha, no ' + plural(G.notest.length, 'es un test', 'son tests') + ' todavía: '
-              + G.notest.map(function (c) { return esc(c.title) + ' (' + tlMissing(c) + ')'; }).join(' · ') + '. Se completan en Carga diaria; mientras tanto esperan en Archivo → Tests archivados.</p>' : '') + '</div>';
+              + G.notest.map(function (c) { return esc(c.title) + ' (' + tlMissing(c) + ')'; }).join(' · ') + '. Se completan en Carga diaria; mientras tanto esperan en Más → Tests archivados.</p>' : '') + '</div>';
           html += '<h2>Cerrados en los últimos 14 días <small>' + G.closed.length + '</small></h2>'
             + '<div class="card">' + (G.closed.length ? tlTable(G.closed, today) : '<p class="quiet" style="margin:0">Ninguno.</p>') + '</div>';
-          html += '<p class="quiet" style="margin:2px 2px 0">La decisión es una de tres: escalar, pausar o seguir hasta una fecha. Los que se cerraron antes del 27/11 conservan su veredicto de entonces. Si un test se pausa con plata sin gastar, el rescate se anota en Carga diaria. Los cerrados hace más de 14 días pasan al Archivo.</p>';
+          html += '<p class="quiet" style="margin:2px 2px 0">La decisión es una de tres: queda, no se sigue o seguir midiendo hasta una fecha. Se toma desde Overview, cuando el test llega a su fecha, o en Carga diaria. Los que se cerraron antes del 27/11 conservan su veredicto de entonces. Si un test no se sigue y dejó plata sin gastar, el rescate se anota en Carga diaria. Los cerrados hace más de 14 días pasan a Más → Tests archivados.</p>';
           return html;
         }
         // Carga diaria → Tests: opening one, and closing or correcting one.
@@ -3913,13 +4205,13 @@
             + fl('Test', '<select id="tlpick"><option value="">— elegí uno —</option>' + opts + '</select>', 'wide')
             + '<form class="row mkf" id="tledit" hidden style="margin-top:12px"><input type="hidden" name="id" />'
             + fl('Resultado real', '<input name="result" maxlength="300" autocomplete="off" placeholder="3 % de quienes abren Hoy (1 de 31): lejos del 10 %" />', 'full')
-            + fl('Decisión', '<select name="decision"><option value="">Todavía no</option><option value="escalar">Escalar</option><option value="pausar">Pausar</option><option value="seguir">Seguir hasta…</option></select>')
+            + fl('Decisión', '<select name="decision"><option value="">Todavía no</option><option value="escalar">Queda</option><option value="pausar">No se sigue</option><option value="seguir">Seguir midiendo hasta…</option></select>')
             + fl('Seguir hasta', '<input name="decision_until" type="date" />')
             + fl('Empieza', '<input name="shipped_on" type="date" />')
             + fl('Decide el', '<input name="decide_on" type="date" />')
             + fl('Capa', '<select name="layer">' + layers + '</select>')
             + fl('Regla de corte', '<input name="cut_rule" maxlength="200" autocomplete="off" />', 'full')
-            + '<p class="quiet full" style="margin:0">Escalar o pausar lo cierra hoy. Seguir pide la fecha hasta la que sigue.</p>'
+            + '<p class="quiet full" style="margin:0">«Queda» o «No se sigue» lo cierran hoy. Seguir midiendo pide la fecha hasta la que sigue.</p>'
             + '<div class="full"><button class="primary" type="submit" id="tleditsave">Guardar</button> <button type="button" class="ghost" id="tlclear">Cancelar</button></div></form></div>';
         }
         function wireTests() {
