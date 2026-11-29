@@ -646,7 +646,7 @@
       .ov-bars { display:inline-flex; align-items:flex-end; gap:3px; height:28px; vertical-align:middle; }
       .ov-bars i { display:block; width:8px; background:#cfc4b2; border-radius:2px; }
       .ov-bars i.now { background:var(--ink); }
-      .ov-need { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; align-items:start; }
+      .ov-need { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; align-items:start; }
       @media (max-width:900px) { .ov-need { grid-template-columns:1fr; } }
       .ov-need h3 { margin:0; font-size:11px; letter-spacing:.09em; text-transform:uppercase; font-weight:500; }
       .ov-need .sub { font-size:13px; color:var(--ink2); margin:2px 0 6px; }
@@ -662,9 +662,7 @@
       .ov-load { display:flex; gap:10px; align-items:center; justify-content:space-between; border-top:1px solid var(--line2); padding:10px 0; }
       .ov-load b { font-weight:500; }
       .ov-own { display:inline-block; font-size:11.5px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--lagoon-soft); color:#2f5560; vertical-align:middle; }
-      .ov-know .news { border:0; border-radius:0; margin:0; background:none; }
-      .ov-know .news-head { display:none; }
-      .ov-know .news-item { padding:10px 0; border-bottom:0; border-top:1px solid var(--line2); }
+      .ov-alarm { margin:-2px 2px 12px; font-size:13px; }
       .ov-foot { font-size:13px; color:var(--ink2); border-top:1px solid var(--line2); padding-top:10px; margin:0; }
       .ov-soon { list-style:none; margin:6px 0 8px; padding:0; display:grid; gap:5px; }
       .ov-soon li { display:grid; grid-template-columns:36px minmax(0,1fr); gap:6px; color:var(--ink); }
@@ -1723,6 +1721,17 @@
           return '<p class="ov-read ov-today">Hoy ' + plural(outA, 'anda', 'andan') + ' ' + outA + ' ' + plural(outA, 'nidi', 'nidis') + ' de afuera y ' + famA + ' de familia, con las dos casas adentro; '
             + outP + ' de afuera ' + plural(outP, 'espera', 'esperan') + ' a la otra casa.</p>';
         }
+        // Novedades above everything on Overview (Maru, 29/11: «mejor que las novedades
+        // de para saber aparezcan arriba de todo así no me las pierdo nunca. las
+        // cierro manualmente cuando las leo»). The same block as on 28/11: «N
+        // novedades», «Cerrar todas», a ✕ on each, and the count goes down as she
+        // closes them. A contact rule broken in the last 24 h shows under it. With
+        // nothing new, nothing shows.
+        function ovTop(d) {
+          var al = d.contact_alarm;
+          return newsHtml(d.news || [])
+            + (al && al.last24 ? '<p class="ov-alarm"><span class="stp bad">' + al.last24 + ' ' + plural(al.last24, 'regla de contacto rota', 'reglas de contacto rotas') + ' en 24 h</span> <button class="link" type="button" data-tab="contactos">Ver en CRM</button></p>' : '');
+        }
         // A long name cut at a word, never in the middle of one.
         function ovShort(s, n) {
           s = String(s || ''); if (s.length <= n) return s;
@@ -1774,8 +1783,9 @@
           return 'Va ' + (share ? a[1] + ' (' + a[0] + ')' : a[0] + ' (' + a[1] + ')') + '.' + (b ? ' Antes, ' + (share ? b[1] : b[0]) + '.' : '');
         }
         // 3. ¿Qué necesita de vos? To decide (the tests that reach their date by
-        // tomorrow, closed from here, and then the plan's alerts), to load (what Carga
-        // diaria still misses, each with its team) and to know (news, alarms).
+        // tomorrow, closed from here, and then the plan's alerts) and to load (what
+        // Carga diaria still misses, each with its team). What happened (news, a
+        // broken contact rule) sits above everything since 29/11: ovTop().
         function ovNeeds(d, st, today) {
           var alerts = portadaAlerts(d, st), tomorrow = addDays(today, 1);
           var run = changesOut(d).filter(function (c) { return tlGroup(c, today) === 'run'; }).sort(function (a, b) { return String(tlDecide(a)).localeCompare(String(tlDecide(b))); });
@@ -1800,12 +1810,7 @@
           var load = '<div class="card"><h3>Para cargar · ' + loads.length + '</h3><div class="sub">' + (!pend ? 'Carga diaria todavía no está activa' : loads.length ? 'Cada pendiente dice de qué equipo es' : 'Está todo cargado') + '</div>'
             + loads.map(function (x) { return '<div class="ov-load"><div><b>' + x.text + '</b><br><span class="ov-own">' + x.owner + '</span></div><button type="button" class="ghost" data-tab="carga">Cargar</button></div>'; }).join('')
             + '</div>';
-          var news = d.news || [], al = d.contact_alarm;
-          var alarm = !al ? '' : al.last24
-            ? '<p class="ov-foot"><span class="stp bad">' + al.last24 + ' ' + plural(al.last24, 'regla de contacto rota', 'reglas de contacto rotas') + ' en 24 h</span> <button class="link" type="button" data-tab="contactos">Ver en CRM</button></p>'
-            : '<p class="ov-foot">Sin alarmas de contactos' + (al.week ? ' hoy; ' + al.week + ' ' + plural(al.week, 'cruce', 'cruces') + ' en 7 días.' : '.') + '</p>';
-          var know = '<div class="card ov-know"><h3>Para saber · ' + news.length + '</h3><div class="sub">' + (news.length ? 'Pasó y no pide nada' : 'Sin novedades') + '</div>' + newsHtml(news) + alarm + '</div>';
-          return '<div class="ov-need">' + decide + load + know + '</div>';
+          return '<div class="ov-need">' + decide + load + '</div>';
         }
         // What the Portada showed until 28/11 and is not above: the state of today,
         // the organic base and the ad balance. The two goal tiles are now the bars.
@@ -1829,7 +1834,7 @@
           var today = todayAms();
           return ovNow(d, st, today)
             + '<div class="room-q ov-q"><h2>¿Cómo vamos evolucionando?</h2><span>Los mismos números, semana por semana desde el lanzamiento</span></div>' + ovEvolution(d, st, today)
-            + '<div class="room-q ov-q"><h2>¿Qué necesita de vos?</h2><span>Lo que espera una decisión o una carga, y lo que pasó</span></div>' + ovNeeds(d, st, today)
+            + '<div class="room-q ov-q"><h2>¿Qué necesita de vos?</h2><span>Lo que espera una decisión o una carga</span></div>' + ovNeeds(d, st, today)
             + '<details class="nv-more pt-more"><summary>Más números de hoy: nidis andando, quién paga, base de teléfonos y saldo de pauta</summary>' + portadaOld(d, st) + nidisToday(d) + '</details>';
         }
         // A test is closed from the Overview in two taps: the decision, then «Confirmar»
@@ -2147,7 +2152,7 @@
             usar: function () { return usarGoal() + subNav('usar') + ({ fam: tabFamAll, uso: tabUso, ret: tabRet, avisos: tabAvisos })[subOf('usar')].apply(null, arguments); }
           };
           HID_SEEN = []; HID_N = {};
-          html += roomHead(TAB) + (ROOMS[TAB] || tabResumen)(d, st, s, gr, ser, prev) + hidFold();
+          html += (TAB === 'resumen' ? ovTop(d) : '') + roomHead(TAB) + (ROOMS[TAB] || tabResumen)(d, st, s, gr, ser, prev) + hidFold();
           html += '<h2>Accesos</h2><div class="links">'
             + '<a href="https://appstoreconnect.apple.com/apps/6774968835/analytics" target="_blank" rel="noopener">App Store Connect</a>'
             + '<a href="https://play.google.com/console/u/1/developers/6039865059263874705/app/4974103052168493706/app-dashboard" target="_blank" rel="noopener">Google Play</a>'
