@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /join/
+Disallow: /abrir/
+Disallow: /parar/
 
 Sitemap: https://nidi.life/sitemap.xml

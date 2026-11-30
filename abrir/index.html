@@ -5,7 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- «Abrir Nidi» from our mails (Producto, 30/11; Maru approved the link
          on 29/11 and the screens on 30/11). nidi.life/abrir/?r=<mail>&lang=<es|en>.
-         The trial-end mail uses r=mail-fin-prueba, the pause mail r=mail-pausa.
+         The trial-end mail uses r=mail-fin-prueba, the pause mail r=mail-pausa,
+         the second notice 48 h later r=mail-recordatorio with to=paywall
+         (30/11): then the app opens straight on the paywall
+         (nidi://paywall?entry_point=trial_reminder), where «No quiero
+         seguir» is too. Without to= it opens Today, as before.
          Why a page and not a link to the app: a nidi:// link does not work
          from mail clients, and a universal link (the AASA file) would open
          the app without loading anything here, so the tap would not be
@@ -39,9 +43,12 @@
         var store = ios
           ? "https://apps.apple.com/app/apple-store/id6774968835?pt=128973002&ct=" + (ref || "abrir") + "&mt=8"
           : "https://play.google.com/store/apps/details?id=life.nidi.app";
+        // Where in the app: Today, or the paywall for the second notice.
+        // Only known values; anything else is Today.
+        var to = /[?&]to=paywall(?:&|$)/i.test(q) ? "paywall?entry_point=trial_reminder" : "today";
         var open = android
-          ? "intent://today#Intent;scheme=nidi;package=life.nidi.app;S.browser_fallback_url=" + encodeURIComponent(store) + ";end"
-          : "nidi://today";
+          ? "intent://" + to + "#Intent;scheme=nidi;package=life.nidi.app;S.browser_fallback_url=" + encodeURIComponent(store) + ";end"
+          : "nidi://" + to;
         var url = "https://orqdnuikcdskmvorchly.supabase.co/functions/v1/site-view";
         var tracking = false, tz = null;
         try {
