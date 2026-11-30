@@ -885,10 +885,10 @@
           inp.focus();
         }
         // 2026-11-17: no request waits for ever (Maru saw "Cargando…" for good).
-        function api(method, body, part) {
+        function api(method, body, part, fresh) {
           var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
           var timer = ctl ? setTimeout(function () { ctl.abort(); }, 30000) : null;
-          return fetch(FN + (part ? '?part=' + part : ''), { method: method, headers: { 'x-hq-token': token || '', 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined, credentials: 'omit', cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+          return fetch(FN + (part ? '?part=' + part + (fresh ? '&fresh=1' : '') : ''), { method: method, headers: { 'x-hq-token': token || '', 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined, credentials: 'omit', cache: 'no-store', signal: ctl ? ctl.signal : undefined })
             .then(function (r) { if (timer) clearTimeout(timer); if (r.status === 401) throw new Error('unauthorized'); if (r.status === 503) throw new Error('no_token'); if (!r.ok) throw new Error('http_' + r.status); return r.json(); },
                   function (e) { if (timer) clearTimeout(timer); throw e; });
         }
@@ -896,6 +896,18 @@
         // then Familias, visits per link and Google Play, merged in when they
         // arrive. One load at a time; a second tap waits for the first.
         var LOADING = false, MORE = false;
+        // Since 30/11 the server keeps the numbers and recomputes them every 10
+        // minutes (nidi-app migration 20261130230000). as_of says when they were
+        // computed and what the server's clock said when it answered, so the
+        // header can say how old they are whatever this device's clock says.
+        // FRESH: «actualizar» was tapped, so this load and the parts that follow
+        // it ask the server to recompute first, as every load did before.
+        var ASOF = null, FRESH = false;
+        function agoNote() {
+          if (!ASOF) return '';
+          var min = Math.floor((ASOF.now - ASOF.at + (Date.now() - ASOF.got)) / 60000);
+          return min >= 1 ? ' (hace ' + min + ' min)' : '';
+        }
         // Con familia (2026-11-18): asked only when that button is tapped
         // (?part=family), so Externos, the usual view, loads with half the work.
         var FAM = null, FAM_LOADING = false;
@@ -906,7 +918,7 @@
         function loadFamily() {
           if (FAM_LOADING || FAM) return;
           FAM_LOADING = true;
-          api('GET', null, 'family').then(function (r) {
+          api('GET', null, 'family', FRESH).then(function (r) {
             FAM_LOADING = false;
             if (!r || !r.ok) return;
             FAM = r.family; mergeFamily();
@@ -915,7 +927,7 @@
         }
         function typing() { var a = document.activeElement; return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.id !== 'tok'; }
         function loadMore() {
-          api('GET', null, 'more').then(function (m) {
+          api('GET', null, 'more', FRESH).then(function (m) {
             if (!DATA || !m || !m.ok) return;
             DATA.play = m.play; DATA.roles = m.roles; DATA.web_refs = m.web_refs; MORE = true;
             // App Store ratings and their notifications come here, so the first screen never waits on Apple.
@@ -927,12 +939,14 @@
             if (DATA && !typing() && !EDITING) render();
           });
         }
-        function load() {
+        function load(fresh) {
           if (LOADING) return;
           LOADING = true;
+          FRESH = fresh === true;
           if (!DATA) app.innerHTML = '<p class="skeleton">Cargando…</p>';
-          api('GET', null, 'core').then(function (d) {
+          api('GET', null, 'core', FRESH).then(function (d) {
             LOADING = false;
+            ASOF = d && d.as_of && d.as_of.at && d.as_of.now ? { at: Date.parse(d.as_of.at), now: Date.parse(d.as_of.now), got: Date.now() } : null;
             var keep = DATA && MORE === true ? { play: DATA.play, roles: DATA.roles, web_refs: DATA.web_refs, appstore: DATA.appstore } : null;
             DATA = d;
             if (keep) { DATA.play = keep.play; DATA.roles = keep.roles; DATA.web_refs = keep.web_refs; if (keep.appstore && keep.appstore.length) DATA.appstore = keep.appstore; }
@@ -2126,7 +2140,7 @@
           var s = (st.views && st.views[VIEW]) || st;
           var gr = VIEW === 'with_family' && d.growth && d.growth.with_family ? d.growth.with_family : (d.growth || {});
           var all = s.series || [], ser = all.slice(-range), prev = all.slice(-range * 2, -range);
-          var html = '<header><div><h1>Nidi HQ</h1><div class="sub">Día ' + st.days_since_launch + ' · ' + esc(stamp(st.generated_at)) + ' · <button class="link" id="refresh">actualizar</button></div></div>'
+          var html = '<header><div><h1>Nidi HQ</h1><div class="sub">Día ' + st.days_since_launch + ' · ' + esc(stamp(st.generated_at)) + agoNote() + ' · <button class="link" id="refresh">actualizar</button></div></div>'
             + '<div class="controls"><div class="range" role="group" aria-label="A quién contar">'
             + [['outside', 'Externos'], ['with_family', 'Con familia']].map(function (o) { return '<button data-view="' + o[0] + '" aria-pressed="' + (VIEW === o[0]) + '">' + o[1] + '</button>'; }).join('')
             + '</div><div class="range" role="group" aria-label="Rango">' + [7, 14, 28].map(function (r) { return '<button data-range="' + r + '" aria-pressed="' + (r === range) + '">' + r + 'd</button>'; }).join('') + '</div></div></header>'
@@ -4260,7 +4274,7 @@
         }
 
         function wire() {
-          document.getElementById('refresh').onclick = load;
+          document.getElementById('refresh').onclick = function () { load(true); };
           document.getElementById('logout').onclick = function () { try { localStorage.removeItem(KEY); } catch (e) {} token = null; DATA = null; gate(); };
           Array.prototype.forEach.call(document.querySelectorAll('[data-range]'), function (b) { b.onclick = function () { range = Number(b.getAttribute('data-range')); try { localStorage.setItem(RANGE_KEY, String(range)); } catch (e) {} render(); }; });
 
