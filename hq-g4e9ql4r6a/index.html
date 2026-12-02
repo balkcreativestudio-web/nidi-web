@@ -2930,7 +2930,12 @@
           else stores.push('Google Play: llega cuando se conecten los informes de Play');
           var body = (rows ? '<div class="funnel">' + rows + '</div>' : '<p class="quiet">Nadie por ahora.</p>')
             + '<p class="quiet" style="margin-top:8px">' + esc(stores.join(' · ')) + '</p>';
-          var note = n + ' de ' + (l.people || 0) + ' ' + plural(l.people || 0, 'persona', 'personas') + ' · ' + (l.with_push || 0) + ' con notificaciones, que es como se detecta un borrado';
+          // 2/12 (Maru: «no entiendo esa conclusion»): it said «con notificaciones, que es como se detecta un borrado» as if it were a finding. It is a limit of the count.
+          var ppl = l.people || 0, wp = l.with_push || 0, noPush = Math.max(0, ppl - wp);
+          var note = n + ' de ' + ppl + ' ' + plural(ppl, 'persona', 'personas') + '. '
+            + (noPush > 0
+              ? 'Un borrado solo se nota en ' + (wp === 1 ? 'la 1 con notificaciones' : 'las ' + wp + ' con notificaciones') + '; en ' + (noPush === 1 ? 'la otra' : 'las otras ' + noPush) + ', a los 14 días sin abrir.'
+              : 'Todas tienen notificaciones, así que un borrado se nota enseguida.');
           return card('Se fueron', 'Personas de los nidis de esta vista que borraron la app (una notificación rebotó porque el teléfono ya no tiene Nidi) o que llevan 14 días sin abrirla. Abajo, lo que cuentan las tiendas, sin nombres. Quien no tiene notificaciones activas solo aparece por los 14 días.', body, note);
         }
         function famNow(active) {
