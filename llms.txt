@@ -15,14 +15,13 @@ Each home does its half when it suits them. Nobody needs to be online at the sam
 ## How a nidi starts
 
 1. Either home starts a nidi: a few words about themselves and the child, and a colour that stands for them.
-2. They send the other home an invitation link. The person invited installs Nidi and joins free.
+2. They send the other home an invitation link. The person invited installs Nidi and joins.
 3. Each home can have up to two adults. One person can be part of several nidis, for example one with each side of the family.
 
 ## Price
 
 - 7 free days, counted from the day the other home joins. No payment details.
-- Then the person who started the nidi chooses a monthly or yearly subscription. One subscription covers up to three nidis.
-- The people they invite never pay.
+- Then one home chooses a monthly or yearly subscription, and it covers both. One subscription covers up to three nidis.
 - If the subscription stops, the nidi pauses: nothing new can be added, and everything already shared stays in Memory.
 
 ## Privacy
@@ -65,14 +64,13 @@ Cada hogar hace su parte cuando puede. Nadie necesita estar conectado al mismo t
 ## Cómo empieza un nidi
 
 1. Cualquiera de los dos hogares empieza un nidi: unas palabras sobre sí y sobre el niño, y un color que lo representa.
-2. Envía al otro hogar un link de invitación. La persona invitada instala Nidi y se suma gratis.
+2. Envía al otro hogar un link de invitación. La persona invitada instala Nidi y se suma.
 3. En cada hogar puede haber hasta dos personas adultas. Una misma persona puede tener más de un nidi, por ejemplo uno con cada rama de la familia.
 
 ## Precio
 
 - 7 días gratis, desde el día en que se suma el otro hogar. Sin datos de pago.
-- Después, quien inició el nidi elige una suscripción mensual o anual. Una suscripción cubre hasta tres nidis.
-- Las personas que invita nunca pagan.
+- Después, un solo hogar elige una suscripción mensual o anual, y cubre a los dos. Una suscripción cubre hasta tres nidis.
 - Si se deja la suscripción, el nidi queda en pausa: no se puede sumar nada nuevo y todo lo compartido sigue en Recuerdos.
 
 ## Privacidad
