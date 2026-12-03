@@ -647,7 +647,7 @@ TEMPLATE = r'''<!doctype html>
             <h2 class="rv">[[Three steps, and then it's&nbsp;*every day.* ||| Tres pasos, y después es&nbsp;*todos los días.*]]</h2>
             <div class="steps">
               <div class="step rv"><p class="eyebrow">[[First ||| Primero]]</p><h3>[[Start your nidi ||| Empieza tu nidi]]</h3><p>[[Tell Nidi a little about yourself and the child, and pick the colour that will stand for you. ||| Cuéntale a Nidi un poco sobre ti y sobre el niño, y elige el color que va a ser tuyo.]]</p></div>
-              <div class="step rv"><p class="eyebrow">[[Then ||| Después]]</p><h3>[[Invite the other home ||| Invita al otro hogar]]</h3><p>[[Send an invitation to someone far away. They join free and never pay for it. ||| Envía una invitación a alguien que está lejos. Se suma gratis y nunca paga.]]</p></div>
+              <div class="step rv"><p class="eyebrow">[[Then ||| Después]]</p><h3>[[Invite the other home ||| Invita al otro hogar]]</h3><p>[[Send an invitation to someone far away. One home pays for both. ||| Envía una invitación a alguien que está lejos. Un solo hogar paga por los dos.]]</p></div>
               <div class="step rv"><p class="eyebrow">[[Every day ||| Todos los días]]</p><h3>[[Do something together ||| Hagan algo juntos]]</h3><p>[[Cook the same recipe. Leave a good morning in your own voice. ||| Cocina la misma receta. Deja un buen día con tu propia voz.]]</p></div>
             </div>
           </div>
@@ -745,7 +745,7 @@ TEMPLATE = r'''<!doctype html>
           <div class="free-list">
             <div class="free-item rv"><h4>[[7 free days ||| 7 días gratis]]</h4><p>[[Counted from the day the other home joins. No payment details. ||| Desde el día en que se suma el otro hogar. Sin datos de pago.]]</p></div>
             <div class="free-item rv"><h4>[[To keep sharing… ||| Para seguir compartiendo…]]</h4><p>[[One subscription covers up to three nidis. ||| Una suscripción cubre hasta tres nidis.]]</p></div>
-            <div class="free-item rv"><h4>[[Only one person pays ||| Paga una sola persona]]</h4><p>[[Only the person who starts a nidi pays. The people they invite never do. ||| Paga solo quien inicia el nidi. Las personas que invita nunca pagan.]]</p></div>
+            <div class="free-item rv"><h4>[[One home pays for both ||| Un solo hogar paga por los dos]]</h4><p>[[The other home uses Nidi without a subscription. ||| El otro hogar usa Nidi sin suscribirse.]]</p></div>
           </div>
         </div>
       </section>
@@ -776,8 +776,8 @@ TEMPLATE = r'''<!doctype html>
           <p class="eyebrow rv">[[Questions ||| Preguntas]]</p>
           <h2 class="rv">[[A few things you might be&nbsp;*wondering.* ||| Lo que quizás te estés&nbsp;*preguntando.*]]</h2>
           <div class="faq rv">
-            <details><summary>[[Is Nidi free? ||| ¿Nidi es gratis?]]</summary><div>[[7 free days, with no payment details. Then the person who started the nidi chooses a monthly or yearly subscription, and the people they invite never pay. ||| 7 días gratis, sin ingresar datos de pago. Después, quien inició el nidi elige una suscripción mensual o anual, y las personas que invita nunca pagan.]]</div></details>
-            <details><summary>[[Does the other home need the app? ||| ¿El otro hogar necesita la app?]]</summary><div>[[Yes. They install Nidi, sign in with a code sent to their email, and join with your invitation. It is free for them. ||| Sí. Instalan Nidi, entran con un código que les llega por email y se suman con tu invitación. Para ellos es gratis.]]</div></details>
+            <details><summary>[[Is Nidi free? ||| ¿Nidi es gratis?]]</summary><div>[[7 free days, with no payment details. Then one home chooses a monthly or yearly subscription, and it covers both. ||| 7 días gratis, sin ingresar datos de pago. Después, un solo hogar elige una suscripción mensual o anual, y cubre a los dos.]]</div></details>
+            <details><summary>[[Does the other home need the app? ||| ¿El otro hogar necesita la app?]]</summary><div>[[Yes. They install Nidi, sign in with a code sent to their email, and join with your invitation. ||| Sí. Instalan Nidi, entran con un código que les llega por email y se suman con tu invitación.]]</div></details>
             <details><summary>[[Who can see what we share? ||| ¿Quién ve lo que compartimos?]]</summary><div>[[Only the people in your nidi. Nothing is public or searchable. ||| Solo las personas de tu nidi. Nada es público ni aparece en búsquedas.]]</div></details>
             <details><summary>[[What languages does it speak? ||| ¿En qué idiomas está?]]</summary><div>[[English and Spanish, each person in their own language. ||| Español e inglés, cada persona en su idioma.]]</div></details>
             <details><summary>[[How old is the child? ||| ¿Para qué edades es?]]</summary><div>[[From the first months to six years old, with activities chosen for their age. Up to three, the home where they grow up also keeps their firsts. ||| Desde los primeros meses hasta los seis años, con actividades elegidas para cada edad. Hasta los tres, el hogar donde crecen también guarda sus primeras veces.]]</div></details>
