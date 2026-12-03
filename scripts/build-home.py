@@ -1072,13 +1072,13 @@ def expand(html, lang):
 
 META = {
     'en': dict(
-        title='Nidi. Grow close. From anywhere.',
-        desc='Nidi connects two homes: the one where a child is growing up, and one far away. Voice, photo, video and text, and small things to do together, kept in Memory.',
+        title='Nidi: Long Distance Family app, for families far apart',
+        desc='The app for families who live far apart. Voices, photos, videos and small things to do together with grandparents, aunts and uncles. For kids 0 to 6.',
         og_locale='en_GB', og_alt='Nidi: Grow close. From anywhere.',
         path='/', privacy='/privacy/', terms='/terms/', support='/support/'),
     'es': dict(
-        title='Nidi. Crece cerca. Desde donde estés.',
-        desc='Nidi une dos hogares: el de un niño que crece y otro que está lejos. Voz, foto, video y texto, y cosas simples para hacer juntos, guardadas en Recuerdos.',
+        title='Nidi: familia a distancia. La app para familias que viven lejos',
+        desc='La app para familias que viven lejos. Voces, fotos, videos y cosas simples para hacer juntos con abuelos y tíos. Para niños de 0 a 6 años.',
         og_locale='es_AR', og_alt='Nidi: Crece cerca. Desde donde estés.',
         path='/es/', privacy='/privacidad/', terms='/terminos/', support='/soporte/'),
 }
