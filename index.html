@@ -37,7 +37,7 @@
         {"@type":"WebSite","@id":"https://nidi.life/#site","url":"https://nidi.life/","name":"Nidi","inLanguage":["en","es"],"publisher":{"@id":"https://nidi.life/#org"}},
         {"@type":"WebPage","url":"https://nidi.life/","name":"Nidi: Long Distance Family app, for families far apart","description":"The app for families who live far apart. Voices, photos, videos and small things to do together with grandparents, aunts and uncles. For kids 0 to 6.","inLanguage":"en","isPartOf":{"@id":"https://nidi.life/#site"}},
         {"@type":"MobileApplication","@id":"https://nidi.life/#app","name":"Nidi: Long Distance Family","operatingSystem":"iOS, Android","applicationCategory":"LifestyleApplication","author":{"@id":"https://nidi.life/#org"},"url":"https://nidi.life/","downloadUrl":["https://apps.apple.com/app/id6774968835","https://play.google.com/store/apps/details?id=life.nidi.app"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},
-        {"@type":"FAQPage","@id":"https://nidi.life/#faq","inLanguage":"en","isPartOf":{"@id":"https://nidi.life/#site"},"mainEntity":[{"@type":"Question","name":"Is Nidi free?","acceptedAnswer":{"@type":"Answer","text":"A 7-day free trial. Then one home chooses a monthly or yearly subscription, and it covers both."}},{"@type":"Question","name":"How is Nidi different from a video call?","acceptedAnswer":{"@type":"Answer","text":"A call needs everyone free at the same moment, and a small child rarely sits still for one. In Nidi each home does its half when it suits them. For example, both homes look for something red outside and send a photo, and each one sees what the other found. It all stays in Memory."}},{"@type":"Question","name":"Does the child use the phone?","acceptedAnswer":{"@type":"Answer","text":"No. The adults in each home use Nidi; the child has no account. They do the activity, like looking for something red outside, and an adult takes the photo or records it. What arrives from the other home, you show them whenever you like."}},{"@type":"Question","name":"How does the other home join?","acceptedAnswer":{"@type":"Answer","text":"From the app you send them a link, on WhatsApp or by text, or Nidi emails it to them. They tap it, install Nidi and sign in with a code sent to their email. It's free for the other home: one home pays for both."}},{"@type":"Question","name":"Who can see what we share?","acceptedAnswer":{"@type":"Answer","text":"Only the people in your nidi. Nothing is public or searchable."}},{"@type":"Question","name":"What languages does it speak?","acceptedAnswer":{"@type":"Answer","text":"English and Spanish, each person in their own language."}},{"@type":"Question","name":"How old is the child?","acceptedAnswer":{"@type":"Answer","text":"From the first months to six years old, with activities chosen for their age. Up to three, the home where they grow up also keeps their firsts."}},{"@type":"Question","name":"What happens if we stop the subscription?","acceptedAnswer":{"@type":"Answer","text":"The nidi pauses for now and nothing new can be added, but everything already shared stays in Memory for anyone in it. You can manage or cancel a subscription anytime: on iPhone in Settings, on Android in Google Play."}}]}
+        {"@type":"FAQPage","@id":"https://nidi.life/#faq","inLanguage":"en","isPartOf":{"@id":"https://nidi.life/#site"},"mainEntity":[{"@type":"Question","name":"Is Nidi free?","acceptedAnswer":{"@type":"Answer","text":"A 7-day free trial, counted from the day the other home joins, and it doesn't end until one home has shared something and the other has answered, three times. Then one home chooses a monthly or yearly subscription, and it covers both. One subscription covers up to three nidis."}},{"@type":"Question","name":"How is Nidi different from a video call?","acceptedAnswer":{"@type":"Answer","text":"A call needs everyone free at the same moment, and a small child rarely sits still for one. In Nidi each home does its half when it suits them. For example, both homes look for something red outside and send a photo, and each one sees what the other found. It all stays in Memory."}},{"@type":"Question","name":"Does the child use the phone?","acceptedAnswer":{"@type":"Answer","text":"No. The adults in each home use Nidi; the child has no account. They do the activity, like looking for something red outside, and an adult takes the photo or records it. What arrives from the other home, you show them whenever you like."}},{"@type":"Question","name":"How does the other home join?","acceptedAnswer":{"@type":"Answer","text":"From the app you send them a link, on WhatsApp or by text, or Nidi emails it to them. They tap it, install Nidi and sign in with a code sent to their email. It's free for the other home: one home pays for both."}},{"@type":"Question","name":"Who can see what we share?","acceptedAnswer":{"@type":"Answer","text":"Only the people in your nidi. Nothing is public or searchable."}},{"@type":"Question","name":"What languages does it speak?","acceptedAnswer":{"@type":"Answer","text":"English and Spanish, each person in their own language."}},{"@type":"Question","name":"How old is the child?","acceptedAnswer":{"@type":"Answer","text":"From the first months to six years old, with activities chosen for their age. Up to three, the home where they grow up also keeps their firsts."}},{"@type":"Question","name":"What happens if we stop the subscription?","acceptedAnswer":{"@type":"Answer","text":"The nidi pauses for now and nothing new can be added, but everything already shared stays in Memory for anyone in it. You can manage or cancel a subscription anytime: on iPhone in Settings, on Android in Google Play."}}]}
       ]}
     </script>
     <script>
@@ -102,7 +102,7 @@
         overflow-x: hidden;
       }
       img, svg { display: block; max-width: 100%; }
-      .hero-grid > *, .split > *, .row > *, .arrival-grid > *, .free-grid > * { min-width: 0; }
+      .hero-grid > *, .split > *, .row > *, .arrival-grid > * { min-width: 0; }
       a { color: inherit; }
       em { font-style: italic; }
       :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
@@ -423,15 +423,6 @@
       .who p { color: var(--ink2); max-width: 24em; }
       @media (min-width: 900px) { .who-grid { grid-template-columns: repeat(3, 1fr); gap: 56px; } }
 
-      /* ── Free to start ────────────────────────────────────────────── */
-      .free-grid { display: grid; gap: 48px; }
-      @media (min-width: 900px) { .free-grid { grid-template-columns: 5fr 7fr; gap: 96px; } }
-      .free-list { display: grid; gap: 0; }
-      .free-item { padding: 26px 0; border-top: 1px solid var(--line); }
-      .free-item:first-child { border-top: 0; padding-top: 0; }
-      .free-item h4 { margin-bottom: 8px; }
-      .free-item p { color: var(--ink2); max-width: 32em; }
-
       /* ── Why ──────────────────────────────────────────────────────── */
       .why-body { max-width: 680px; margin-top: 44px; display: grid; gap: 22px; font-size: clamp(19px, 1.9vw, 22px); line-height: 1.6; }
       .why-turn { margin-top: 64px; position: relative; max-width: 820px; }
@@ -709,21 +700,6 @@
         </div>
       </section>
 
-      <!-- 10. FREE TO START ─────────────────────────────────────── -->
-      <section class="bg-cream" id="free">
-        <div class="wrap free-grid">
-          <div>
-            <p class="eyebrow rv">Free to start</p>
-            <h2 class="rv">Try it for 7 days, with nothing to&nbsp;<em>pay.</em></h2>
-          </div>
-          <div class="free-list">
-            <div class="free-item rv"><h4>7 free days</h4><p>Counted from the day the other home joins.</p></div>
-            <div class="free-item rv"><h4>To keep sharing…</h4><p>One subscription covers up to three nidis.</p></div>
-            <div class="free-item rv"><h4>One home pays for both</h4><p>The other home uses Nidi without a subscription.</p></div>
-          </div>
-        </div>
-      </section>
-
       <!-- 2b. HER WORDS ────────────────────────────────────────── -->
       <section class="bg-ink stand" id="words">
         <div class="wrap">
@@ -769,7 +745,7 @@
           <p class="eyebrow rv">Questions</p>
           <h2 class="rv">A few things you might be&nbsp;<em>wondering.</em></h2>
           <div class="faq rv">
-            <details><summary>Is Nidi free?</summary><div>A 7-day free trial. Then one home chooses a monthly or yearly subscription, and it covers both.</div></details>
+            <details><summary>Is Nidi free?</summary><div>A 7-day free trial, counted from the day the other home joins, and it doesn't end until one home has shared something and the other has answered, three times. Then one home chooses a monthly or yearly subscription, and it covers both. One subscription covers up to three nidis.</div></details>
             <details><summary>How is Nidi different from a video call?</summary><div>A call needs everyone free at the same moment, and a small child rarely sits still for one. In Nidi each home does its half when it suits them. For example, both homes look for something red outside and send a photo, and each one sees what the other found. It all stays in Memory.</div></details>
             <details><summary>Does the child use the phone?</summary><div>No. The adults in each home use Nidi; the child has no account. They do the activity, like looking for something red outside, and an adult takes the photo or records it. What arrives from the other home, you show them whenever you like.</div></details>
             <details><summary>How does the other home join?</summary><div>From the app you send them a link, on WhatsApp or by text, or Nidi emails it to them. They tap it, install Nidi and sign in with a code sent to their email. It's free for the other home: one home pays for both.</div></details>

@@ -20,7 +20,7 @@ Each home does its half when it suits them. Nobody needs to be online at the sam
 
 ## Price
 
-- A 7-day free trial, counted from the day the other home joins.
+- A 7-day free trial, counted from the day the other home joins. It doesn't end until one home has shared something and the other has answered, three times.
 - Then one home chooses a monthly or yearly subscription, and it covers both. One subscription covers up to three nidis.
 - If the subscription stops, the nidi pauses: nothing new can be added, and everything already shared stays in Memory.
 
@@ -69,7 +69,7 @@ Cada hogar hace su parte cuando puede. Nadie necesita estar conectado al mismo t
 
 ## Precio
 
-- 7 días de prueba gratis, desde el día en que se suma el otro hogar.
+- 7 días de prueba gratis, desde el día en que se suma el otro hogar. No termina hasta que un hogar compartió algo y el otro le contestó, tres veces.
 - Después, un solo hogar elige una suscripción mensual o anual, y cubre a los dos. Una suscripción cubre hasta tres nidis.
 - Si se deja la suscripción, el nidi queda en pausa: no se puede sumar nada nuevo y todo lo compartido sigue en Recuerdos.
 
