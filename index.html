@@ -37,7 +37,7 @@
         {"@type":"WebSite","@id":"https://nidi.life/#site","url":"https://nidi.life/","name":"Nidi","inLanguage":["en","es"],"publisher":{"@id":"https://nidi.life/#org"}},
         {"@type":"WebPage","url":"https://nidi.life/","name":"Nidi: Long Distance Family app, for families far apart","description":"The app for families who live far apart. Voices, photos, videos and small things to do together with grandparents, aunts and uncles. For kids 0 to 6.","inLanguage":"en","isPartOf":{"@id":"https://nidi.life/#site"}},
         {"@type":"MobileApplication","@id":"https://nidi.life/#app","name":"Nidi: Long Distance Family","operatingSystem":"iOS, Android","applicationCategory":"LifestyleApplication","author":{"@id":"https://nidi.life/#org"},"url":"https://nidi.life/","downloadUrl":["https://apps.apple.com/app/id6774968835","https://play.google.com/store/apps/details?id=life.nidi.app"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},
-        {"@type":"FAQPage","@id":"https://nidi.life/#faq","inLanguage":"en","isPartOf":{"@id":"https://nidi.life/#site"},"mainEntity":[{"@type":"Question","name":"Is Nidi free?","acceptedAnswer":{"@type":"Answer","text":"A 7-day free trial. Then one home chooses a monthly or yearly subscription, and it covers both."}},{"@type":"Question","name":"How is Nidi different from a video call?","acceptedAnswer":{"@type":"Answer","text":"A call needs everyone free at the same moment, and a small child rarely sits still for one. In Nidi each home does its half when it suits them. For example, both homes look for something red outside and send a photo, and each one sees what the other found. It all stays in Memory."}},{"@type":"Question","name":"Does the other home need the app?","acceptedAnswer":{"@type":"Answer","text":"Yes. They install Nidi, sign in with a code sent to their email, and join with your invitation."}},{"@type":"Question","name":"Who can see what we share?","acceptedAnswer":{"@type":"Answer","text":"Only the people in your nidi. Nothing is public or searchable."}},{"@type":"Question","name":"What languages does it speak?","acceptedAnswer":{"@type":"Answer","text":"English and Spanish, each person in their own language."}},{"@type":"Question","name":"How old is the child?","acceptedAnswer":{"@type":"Answer","text":"From the first months to six years old, with activities chosen for their age. Up to three, the home where they grow up also keeps their firsts."}},{"@type":"Question","name":"What happens if we stop the subscription?","acceptedAnswer":{"@type":"Answer","text":"The nidi pauses for now and nothing new can be added, but everything already shared stays in Memory for anyone in it. You can manage or cancel a subscription anytime: on iPhone in Settings, on Android in Google Play."}}]}
+        {"@type":"FAQPage","@id":"https://nidi.life/#faq","inLanguage":"en","isPartOf":{"@id":"https://nidi.life/#site"},"mainEntity":[{"@type":"Question","name":"Is Nidi free?","acceptedAnswer":{"@type":"Answer","text":"A 7-day free trial. Then one home chooses a monthly or yearly subscription, and it covers both."}},{"@type":"Question","name":"How is Nidi different from a video call?","acceptedAnswer":{"@type":"Answer","text":"A call needs everyone free at the same moment, and a small child rarely sits still for one. In Nidi each home does its half when it suits them. For example, both homes look for something red outside and send a photo, and each one sees what the other found. It all stays in Memory."}},{"@type":"Question","name":"Does the child use the phone?","acceptedAnswer":{"@type":"Answer","text":"No. The adults in each home use Nidi; the child has no account. They do the activity, like looking for something red outside, and an adult takes the photo or records it. What arrives from the other home, you show them whenever you like."}},{"@type":"Question","name":"How does the other home join?","acceptedAnswer":{"@type":"Answer","text":"From the app you send them a link, on WhatsApp or by text, or Nidi emails it to them. They tap it, install Nidi and sign in with a code sent to their email. It's free for the other home: one home pays for both."}},{"@type":"Question","name":"Who can see what we share?","acceptedAnswer":{"@type":"Answer","text":"Only the people in your nidi. Nothing is public or searchable."}},{"@type":"Question","name":"What languages does it speak?","acceptedAnswer":{"@type":"Answer","text":"English and Spanish, each person in their own language."}},{"@type":"Question","name":"How old is the child?","acceptedAnswer":{"@type":"Answer","text":"From the first months to six years old, with activities chosen for their age. Up to three, the home where they grow up also keeps their firsts."}},{"@type":"Question","name":"What happens if we stop the subscription?","acceptedAnswer":{"@type":"Answer","text":"The nidi pauses for now and nothing new can be added, but everything already shared stays in Memory for anyone in it. You can manage or cancel a subscription anytime: on iPhone in Settings, on Android in Google Play."}}]}
       ]}
     </script>
     <script>
@@ -255,11 +255,19 @@
       .resolve { margin-top: 36px; font-size: 20px; max-width: 28em; }
 
       /* ── How it works ─────────────────────────────────────────────── */
-      .steps { margin-top: 44px; display: grid; gap: 0; }
-      .step { padding: 28px 0; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+      /* Three rows across the page, number, name and what you do (Maru,
+         5/12: the structure of HAND's steps, not their look). */
+      #how h2 { max-width: 15em; }
+      .steps { list-style: none; margin: 48px 0 0; padding: 0; border-bottom: 1px solid var(--line); }
+      .step { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; row-gap: 6px; padding: 24px 0; border-top: 1px solid var(--line); }
+      .step-n { grid-row: span 2; font-family: var(--serif); font-size: 48px; line-height: 0.9; }
       .step h3 { font-size: clamp(25px, 2.6vw, 32px); }
       .step p { color: var(--ink2); max-width: 30em; }
-      .photo.tall { max-width: 460px; }
+      @media (min-width: 900px) {
+        .steps { margin-top: 64px; }
+        .step { grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 48px; align-items: center; padding: 36px 0; }
+        .step-n { grid-row: auto; font-size: 96px; }
+      }
 
       /* ── Arrival: the orb, opened ────────────────────────────────── */
       .arrival { background: var(--cream); overflow: hidden; }
@@ -573,17 +581,14 @@
 
       <!-- 4. HOW IT WORKS ───────────────────────────────────────── -->
       <section class="bg-cream" id="how">
-        <div class="wrap split flip">
-          <div class="photo tall rv"><img src="/assets/photos/hands-flour.jpg" width="1000" height="1896" loading="lazy" alt="Two pairs of hands working with flour on a kitchen table, by a window." /></div>
-          <div>
-            <p class="eyebrow rv">How it works</p>
-            <h2 class="rv">Three steps, and then it's&nbsp;<em>every day.</em></h2>
-            <div class="steps">
-              <div class="step rv"><p class="eyebrow">First</p><h3>Start your nidi</h3><p>Tell Nidi a little about yourself and the child, and pick the colour that will stand for you.</p></div>
-              <div class="step rv"><p class="eyebrow">Then</p><h3>Invite the other home</h3><p>Send an invitation to someone far away. One home pays for both.</p></div>
-              <div class="step rv"><p class="eyebrow">Every day</p><h3>Do something together</h3><p>Cook the same recipe. Leave a good morning in your own voice.</p></div>
-            </div>
-          </div>
+        <div class="wrap">
+          <p class="eyebrow rv">How it works</p>
+          <h2 class="rv">Three steps, and then it's&nbsp;<em>every day.</em></h2>
+          <ol class="steps" role="list">
+            <li class="step rv"><span class="step-n" aria-hidden="true">1</span><h3>Start your nidi</h3><p>Tell Nidi a little about yourself and the child, and pick the colour that will stand for you.</p></li>
+            <li class="step rv"><span class="step-n" aria-hidden="true">2</span><h3>Invite the other home</h3><p>Send an invitation to someone far away. One home pays for both.</p></li>
+            <li class="step rv"><span class="step-n" aria-hidden="true">3</span><h3>Do something together</h3><p>Cook the same recipe. Leave a good morning in your own voice.</p></li>
+          </ol>
         </div>
       </section>
 
@@ -766,7 +771,8 @@
           <div class="faq rv">
             <details><summary>Is Nidi free?</summary><div>A 7-day free trial. Then one home chooses a monthly or yearly subscription, and it covers both.</div></details>
             <details><summary>How is Nidi different from a video call?</summary><div>A call needs everyone free at the same moment, and a small child rarely sits still for one. In Nidi each home does its half when it suits them. For example, both homes look for something red outside and send a photo, and each one sees what the other found. It all stays in Memory.</div></details>
-            <details><summary>Does the other home need the app?</summary><div>Yes. They install Nidi, sign in with a code sent to their email, and join with your invitation.</div></details>
+            <details><summary>Does the child use the phone?</summary><div>No. The adults in each home use Nidi; the child has no account. They do the activity, like looking for something red outside, and an adult takes the photo or records it. What arrives from the other home, you show them whenever you like.</div></details>
+            <details><summary>How does the other home join?</summary><div>From the app you send them a link, on WhatsApp or by text, or Nidi emails it to them. They tap it, install Nidi and sign in with a code sent to their email. It's free for the other home: one home pays for both.</div></details>
             <details><summary>Who can see what we share?</summary><div>Only the people in your nidi. Nothing is public or searchable.</div></details>
             <details><summary>What languages does it speak?</summary><div>English and Spanish, each person in their own language.</div></details>
             <details><summary>How old is the child?</summary><div>From the first months to six years old, with activities chosen for their age. Up to three, the home where they grow up also keeps their firsts.</div></details>
