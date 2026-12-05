@@ -336,6 +336,14 @@
       .tour-item .screen { width: 100%; margin: 0; border-radius: 36px; }
       .tour-item h3 { margin-top: 28px; font-size: clamp(24px, 2.3vw, 30px); }
       .tour-item p { margin-top: 8px; color: var(--ink2); }
+      /* Alive, as in the app: phones rise one after another, Today's orb
+         breathes over the screenshot (same honey, same 2.5 s breath), and
+         Memory's polaroids land after their phone. */
+      .tour .screen { position: relative; }
+      .tour-orb { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: auto; aspect-ratio: 1; margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); --c: var(--honey); }
+      .js .tour .mem.in .p3 { transition-delay: 0.6s; } .js .tour .mem.in .p2 { transition-delay: 1.05s; } .js .tour .mem.in .p1 { transition-delay: 1.5s; }
+      .tour-item { transition: transform 0.5s var(--ease-out); }
+      @media (hover: hover) and (min-width: 900px) { .tour-item:hover { transform: translateY(-8px); } }
       @media (max-width: 899px) {
         .tour { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(72%, 280px); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -24px; padding: 0 24px 8px; scroll-padding-inline: 24px; scrollbar-width: none; }
         .tour::-webkit-scrollbar { display: none; }
@@ -573,17 +581,17 @@
           </div>
           <ol class="tour" role="list">
             <li class="tour-item">
-              <div class="screen rv"><img src="/assets/screens/en-bea-today.jpg" width="720" height="1566" loading="lazy" alt="Nidi's Today screen: “Mist in Madrid.”, an orb and today's activity, “The thing you keep picking up”." /></div>
-              <h3 class="rv">Today</h3>
-              <p class="rv">Each day, a new activity, and the weather in the other home.</p>
+              <div class="screen rv" style="--d: 0.00s"><img src="/assets/screens/en-bea-today.jpg" width="720" height="1566" loading="lazy" alt="Nidi's Today screen: “Mist in Madrid.”, an orb and today's activity, “The thing you keep picking up”." /><div class="orb on-cream breathes tour-orb" aria-hidden="true" style="--x: 50%; --y: 43.36%; --s: 61.8%"></div></div>
+              <h3 class="rv" style="--d: 0.08s">Today</h3>
+              <p class="rv" style="--d: 0.12s">Each day, a new activity, and the weather in the other home.</p>
             </li>
             <li class="tour-item">
-              <div class="screen rv"><img src="/assets/screens/en-bea-activities.jpg" width="720" height="1566" loading="lazy" alt="Nidi's activities: cards such as “A story about a trip”, with a label above each." /></div>
-              <h3 class="rv">Activities</h3>
-              <p class="rv">Simple things, chosen for their age. Some are done the same way in each home.</p>
+              <div class="screen rv" style="--d: 0.15s"><img src="/assets/screens/en-bea-activities.jpg" width="720" height="1566" loading="lazy" alt="Nidi's activities: cards such as “A story about a trip”, with a label above each." /></div>
+              <h3 class="rv" style="--d: 0.23s">Activities</h3>
+              <p class="rv" style="--d: 0.27s">Simple things, chosen for their age. Some are done the same way in each home.</p>
             </li>
             <li class="tour-item">
-              <div class="screen mock mem rv" role="img" aria-label="Memory: the moments worth keeping, three printed photos stacked one over another">
+              <div class="screen mock mem rv" style="--d: 0.30s" role="img" aria-label="Memory: the moments worth keeping, three printed photos stacked one over another">
                 <div class="m-status"><span>15:21</span><i></i></div>
                 <p class="m-title mem-title">The moments worth keeping</p>
                 <p class="mem-sub">Take a look back at what you've shared</p>
@@ -592,8 +600,8 @@
                 <div class="print p2"><img src="/assets/photos/mem-home.jpg" alt="" width="520" height="780" loading="lazy" /></div>
                 <div class="print p1"><img src="/assets/photos/mem-sky.jpg" alt="" width="520" height="780" loading="lazy" /></div>
               </div>
-              <h3 class="rv">Memory</h3>
-              <p class="rv">Photos, videos, voice notes and messages from both homes, kept by date.</p>
+              <h3 class="rv" style="--d: 0.38s">Memory</h3>
+              <p class="rv" style="--d: 0.42s">Photos, videos, voice notes and messages from both homes, kept by date.</p>
             </li>
           </ol>
         </div>
