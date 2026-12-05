@@ -283,7 +283,6 @@
       .p-tabs span, .p-tabs b { flex: 1 1 0; min-width: 0; text-align: center; }
       .p-tabs b { background: var(--ink); color: var(--paper); border-radius: 999px; height: 40px; display: grid; place-items: center; font-weight: 500; }
       .p-whisper { margin-top: 26px; font-size: 28px; line-height: 1.08; letter-spacing: -0.045em; max-width: 9em; }
-      .p-label { margin-top: 26px; font-weight: 500; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink2); }
       .p-orb { position: absolute; left: 50%; top: 58%; width: 62%; aspect-ratio: 1; margin: -31% 0 0 -31%; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 50%; }
       .p-orb .orb { --size: 100%; width: 100%; height: 100%; }
       .p-grow { position: absolute; left: 50%; top: 58%; width: 62%; aspect-ratio: 1; margin: -31% 0 0 -31%; transform: scale(0.0001); pointer-events: none; z-index: 1; }
@@ -350,8 +349,11 @@
       .m-photo { position: absolute; left: 8cqw; right: 8cqw; top: 50cqw; border-radius: 3cqw; overflow: hidden; box-shadow: 0 2cqw 6cqw rgba(42, 36, 29, 0.18); }
       .m-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
       .m-line { position: absolute; left: 8cqw; right: 8cqw; top: 163cqw; font-family: var(--serif); font-style: italic; font-size: 5.4cqw; }
-      .m-reply { position: absolute; left: 6cqw; right: 6cqw; bottom: 9cqw; height: 16cqw; border-radius: 5cqw; background: var(--paper); box-shadow: 0 1cqw 3cqw rgba(42, 36, 29, 0.08); display: flex; align-items: center; justify-content: space-between; padding: 0 3.5cqw 0 5cqw; font-size: 4.2cqw; }
-      .m-reply b { width: 10cqw; height: 10cqw; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-weight: 300; font-size: 5cqw; }
+      .m-reply { position: absolute; left: 6cqw; right: 6cqw; bottom: 9cqw; height: 19cqw; border-radius: 5cqw; background: var(--paper); box-shadow: 0 1cqw 3cqw rgba(42, 36, 29, 0.08); display: flex; align-items: center; justify-content: space-between; padding: 0 5cqw 0 5cqw; font-family: var(--serif); font-style: italic; font-size: 4.4cqw; color: var(--ink2); }
+      .m-reply span { display: flex; flex-direction: column; gap: 1.2cqw; }
+      .m-who { display: flex; align-items: center; gap: 1.6cqw; font-family: var(--sans); font-style: normal; font-weight: 500; font-size: 2.8cqw; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink2); }
+      .m-who::before { content: ""; width: 2.2cqw; height: 2.2cqw; border-radius: 50%; background: var(--honey); }
+      .m-reply b { width: 5.4cqw; height: 5.4cqw; color: var(--ink2); }
       /* Memory's entry screen, to Lola's own canvas (440 wide): the same
          title, the same three slots and rotations, the same polaroid. */
       .mem { --u: calc(100cqw / 440); }
@@ -540,7 +542,7 @@
             </div>
             </div>
           </div>
-          <div class="hero-phone"><img src="/assets/screens/es-rosa-today.jpg" width="720" height="1600" fetchpriority="high" alt="La pantalla Hoy de Nidi: una línea sobre el otro hogar, una burbuja verde y la actividad del día." /></div>
+          <div class="hero-phone"><img src="/assets/screens/es-bea-today-waiting.jpg" width="720" height="1566" fetchpriority="high" alt="La pantalla Hoy de Nidi: «Ana te dejó dos momentos.», una burbuja del color de Ana y la actividad del día." /></div>
         </div>
       </section>
 
@@ -594,11 +596,11 @@
           <div class="rows">
             <div class="row">
               <div class="copy"><p class="eyebrow rv">Hoy</p><h3 class="rv">Una línea sobre el <em>otro</em> hogar.</h3><p class="rv">Hoy empieza con cómo es el día donde están ellos: su hora, su cielo. Y cuando quieras, envías algo de tu día.</p></div>
-              <div class="screen rv"><img src="/assets/screens/es-ana-today-arrived.jpg" width="720" height="1566" loading="lazy" alt="La pantalla Hoy de Nidi: una línea sobre el otro hogar y una burbuja verde esperando que la abras." /></div>
+              <div class="screen rv"><img src="/assets/screens/es-bea-today.jpg" width="720" height="1566" loading="lazy" alt="La pantalla Hoy de Nidi: «Hay neblina en Madrid.», una burbuja y la actividad del día, «Lo que no sueltas»." /></div>
             </div>
             <div class="row flip">
               <div class="copy"><p class="eyebrow rv">Actividades</p><h3 class="rv">Cosas simples, elegidas para <em>su edad.</em></h3><p class="rv">Algunas son para hacer por tu cuenta, otras se hacen igual en cada hogar y otras, para la próxima llamada.</p></div>
-              <div class="screen rv"><img src="/assets/screens/es-bea-activities.jpg" width="720" height="1566" loading="lazy" alt="Las actividades de Nidi: tarjetas como Leer la misma página, con una etiqueta arriba de cada una." /></div>
+              <div class="screen rv"><img src="/assets/screens/es-bea-activities.jpg" width="720" height="1566" loading="lazy" alt="Las actividades de Nidi: tarjetas como «Qué notaste de ellos esta semana», con una etiqueta arriba de cada una." /></div>
             </div>
             <div class="row">
               <div class="copy"><p class="eyebrow rv">Compartir</p><h3 class="rv">Una foto, un video, una voz o unas <em>palabras.</em></h3><p class="rv">Lo que entre en el momento. Un video dura hasta 15 segundos: lo grabas ahí mismo o lo eliges de tu galería, y en el otro hogar se abre grande, con sonido. Todo queda guardado, para los dos hogares.</p></div>
@@ -609,7 +611,7 @@
                   <p class="m-meta">De Bea · Hoy a las 15:03</p>
                   <div class="m-photo"><img src="/assets/photos/recv-hands.jpg" alt="" width="700" height="875" loading="lazy" /></div>
                   <p class="m-line">el abuelo y su mano favorita.</p>
-                  <div class="m-reply"><span>Cuando quieras, contéstale.</span><b aria-hidden="true">→</b></div>
+                  <div class="m-reply"><span><i class="m-who">Ana</i>¿Le quieres contestar?</span><b aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5l4 4L8 20H4v-4L16.5 3.5z"/></svg></b></div>
                 </div>
                 <div class="screen mock compose front" role="img" aria-label="Mandando la foto de una perra dormida en un sillón al sol, con una línea escrita debajo">
                   <div class="m-status"><span>15:24</span><i></i></div>
@@ -651,8 +653,7 @@
             <div class="p-idle">
               <div class="p-status" aria-hidden="true"><span>15:03</span><i></i></div>
               <div class="p-greet"><span class="av" aria-hidden="true">A</span><span class="gr">Buenas tardes, Ana.</span></div>
-              <p class="p-whisper">Media mañana para Bea en Buenos Aires.</p>
-              <p class="p-label">Algo llegó para ti</p>
+              <p class="p-whisper">Bea te dejó un audio.</p>
               <div class="p-tabs" aria-hidden="true"><b>Hoy</b><span>Actividades</span><span>Recuerdos</span></div>
             </div>
             <div class="p-grow" aria-hidden="true"><div class="orb"></div></div>
