@@ -36,7 +36,7 @@
         {"@type":"WebSite","@id":"https://nidi.life/#site","url":"https://nidi.life/","name":"Nidi","inLanguage":["en","es"],"publisher":{"@id":"https://nidi.life/#org"}},
         {"@type":"WebPage","url":"https://nidi.life/es/","name":"Nidi: familia a distancia. La app para familias que viven lejos","description":"La app para familias que viven lejos. Voces, fotos, videos y cosas simples para hacer juntos con abuelos y tíos. Para niños de 0 a 6 años.","inLanguage":"es","isPartOf":{"@id":"https://nidi.life/#site"}},
         {"@type":"MobileApplication","@id":"https://nidi.life/#app","name":"Nidi: Familia a distancia","operatingSystem":"iOS, Android","applicationCategory":"LifestyleApplication","author":{"@id":"https://nidi.life/#org"},"url":"https://nidi.life/es/","downloadUrl":["https://apps.apple.com/app/id6774968835","https://play.google.com/store/apps/details?id=life.nidi.app"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},
-        {"@type":"FAQPage","@id":"https://nidi.life/es/#faq","inLanguage":"es","isPartOf":{"@id":"https://nidi.life/#site"},"mainEntity":[{"@type":"Question","name":"¿Nidi es gratis?","acceptedAnswer":{"@type":"Answer","text":"7 días de prueba gratis. Después, un solo hogar elige una suscripción mensual o anual, y cubre a los dos."}},{"@type":"Question","name":"¿En qué se diferencia de una videollamada?","acceptedAnswer":{"@type":"Answer","text":"Una llamada necesita que todos estén libres al mismo tiempo, y un niño pequeño casi nunca se queda quieto frente a una pantalla. En Nidi cada hogar hace su parte cuando puede. Por ejemplo, los dos hogares buscan algo rojo afuera y envían una foto, y cada uno ve lo que encontró el otro. Todo queda en Recuerdos."}},{"@type":"Question","name":"¿El otro hogar necesita la app?","acceptedAnswer":{"@type":"Answer","text":"Sí. Instalan Nidi, entran con un código que les llega por email y se suman con tu invitación."}},{"@type":"Question","name":"¿Quién ve lo que compartimos?","acceptedAnswer":{"@type":"Answer","text":"Solo las personas de tu nidi. Nada es público ni aparece en búsquedas."}},{"@type":"Question","name":"¿En qué idiomas está?","acceptedAnswer":{"@type":"Answer","text":"Español e inglés, cada persona en su idioma."}},{"@type":"Question","name":"¿Para qué edades es?","acceptedAnswer":{"@type":"Answer","text":"Desde los primeros meses hasta los seis años, con actividades elegidas para cada edad. Hasta los tres, el hogar donde crecen también guarda sus primeras veces."}},{"@type":"Question","name":"¿Qué pasa si dejamos la suscripción?","acceptedAnswer":{"@type":"Answer","text":"El nidi queda en pausa, por ahora, y no se puede sumar nada nuevo, pero todo lo compartido sigue en Recuerdos para cualquiera del nidi. La suscripción la manejas o la cancelas cuando quieras: en el iPhone desde Ajustes, en Android desde Google Play."}}]}
+        {"@type":"FAQPage","@id":"https://nidi.life/es/#faq","inLanguage":"es","isPartOf":{"@id":"https://nidi.life/#site"},"mainEntity":[{"@type":"Question","name":"¿Nidi es gratis?","acceptedAnswer":{"@type":"Answer","text":"7 días de prueba gratis. Después, un solo hogar elige una suscripción mensual o anual, y cubre a los dos."}},{"@type":"Question","name":"¿En qué se diferencia de una videollamada?","acceptedAnswer":{"@type":"Answer","text":"Una llamada necesita que todos estén libres al mismo tiempo, y un niño pequeño casi nunca se queda quieto frente a una pantalla. En Nidi cada hogar hace su parte cuando puede. Por ejemplo, los dos hogares buscan algo rojo afuera y envían una foto, y cada uno ve lo que encontró el otro. Todo queda en Recuerdos."}},{"@type":"Question","name":"¿El niño usa el celular?","acceptedAnswer":{"@type":"Answer","text":"No. Nidi lo usan los adultos de cada hogar; el niño no tiene cuenta. Él hace la actividad, como buscar algo rojo afuera, y un adulto saca la foto o lo graba. Lo que llega del otro hogar se lo muestras cuando quieras."}},{"@type":"Question","name":"¿Cómo se suma el otro hogar?","acceptedAnswer":{"@type":"Answer","text":"Desde la app le mandas un link, por WhatsApp o por mensaje, o Nidi se lo manda por mail. Lo toca, instala Nidi y entra con un código que le llega por email. Para el otro hogar es gratis: un solo hogar paga por los dos."}},{"@type":"Question","name":"¿Quién ve lo que compartimos?","acceptedAnswer":{"@type":"Answer","text":"Solo las personas de tu nidi. Nada es público ni aparece en búsquedas."}},{"@type":"Question","name":"¿En qué idiomas está?","acceptedAnswer":{"@type":"Answer","text":"Español e inglés, cada persona en su idioma."}},{"@type":"Question","name":"¿Para qué edades es?","acceptedAnswer":{"@type":"Answer","text":"Desde los primeros meses hasta los seis años, con actividades elegidas para cada edad. Hasta los tres, el hogar donde crecen también guarda sus primeras veces."}},{"@type":"Question","name":"¿Qué pasa si dejamos la suscripción?","acceptedAnswer":{"@type":"Answer","text":"El nidi queda en pausa, por ahora, y no se puede sumar nada nuevo, pero todo lo compartido sigue en Recuerdos para cualquiera del nidi. La suscripción la manejas o la cancelas cuando quieras: en el iPhone desde Ajustes, en Android desde Google Play."}}]}
       ]}
     </script>
     <script>
@@ -254,11 +254,19 @@
       .resolve { margin-top: 36px; font-size: 20px; max-width: 28em; }
 
       /* ── How it works ─────────────────────────────────────────────── */
-      .steps { margin-top: 44px; display: grid; gap: 0; }
-      .step { padding: 28px 0; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+      /* Three rows across the page, number, name and what you do (Maru,
+         5/12: the structure of HAND's steps, not their look). */
+      #how h2 { max-width: 15em; }
+      .steps { list-style: none; margin: 48px 0 0; padding: 0; border-bottom: 1px solid var(--line); }
+      .step { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; row-gap: 6px; padding: 24px 0; border-top: 1px solid var(--line); }
+      .step-n { grid-row: span 2; font-family: var(--serif); font-size: 48px; line-height: 0.9; }
       .step h3 { font-size: clamp(25px, 2.6vw, 32px); }
       .step p { color: var(--ink2); max-width: 30em; }
-      .photo.tall { max-width: 460px; }
+      @media (min-width: 900px) {
+        .steps { margin-top: 64px; }
+        .step { grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 48px; align-items: center; padding: 36px 0; }
+        .step-n { grid-row: auto; font-size: 96px; }
+      }
 
       /* ── Arrival: the orb, opened ────────────────────────────────── */
       .arrival { background: var(--cream); overflow: hidden; }
@@ -572,17 +580,14 @@
 
       <!-- 4. HOW IT WORKS ───────────────────────────────────────── -->
       <section class="bg-cream" id="how">
-        <div class="wrap split flip">
-          <div class="photo tall rv"><img src="/assets/photos/hands-flour.jpg" width="1000" height="1896" loading="lazy" alt="Dos pares de manos trabajando con harina en una mesa de cocina, junto a una ventana." /></div>
-          <div>
-            <p class="eyebrow rv">Cómo funciona</p>
-            <h2 class="rv">Tres pasos, y después es&nbsp;<em>todos los días.</em></h2>
-            <div class="steps">
-              <div class="step rv"><p class="eyebrow">Primero</p><h3>Empieza tu nidi</h3><p>Cuéntale a Nidi un poco sobre ti y sobre el niño, y elige el color que va a ser tuyo.</p></div>
-              <div class="step rv"><p class="eyebrow">Después</p><h3>Invita al otro hogar</h3><p>Envía una invitación a alguien que está lejos. Un solo hogar paga por los dos.</p></div>
-              <div class="step rv"><p class="eyebrow">Todos los días</p><h3>Hagan algo juntos</h3><p>Cocina la misma receta. Deja un buen día con tu propia voz.</p></div>
-            </div>
-          </div>
+        <div class="wrap">
+          <p class="eyebrow rv">Cómo funciona</p>
+          <h2 class="rv">Tres pasos, y después es&nbsp;<em>todos los días.</em></h2>
+          <ol class="steps" role="list">
+            <li class="step rv"><span class="step-n" aria-hidden="true">1</span><h3>Empieza tu nidi</h3><p>Cuéntale a Nidi un poco sobre ti y sobre el niño, y elige el color que va a ser tuyo.</p></li>
+            <li class="step rv"><span class="step-n" aria-hidden="true">2</span><h3>Invita al otro hogar</h3><p>Envía una invitación a alguien que está lejos. Un solo hogar paga por los dos.</p></li>
+            <li class="step rv"><span class="step-n" aria-hidden="true">3</span><h3>Hagan algo juntos</h3><p>Cocina la misma receta. Deja un buen día con tu propia voz.</p></li>
+          </ol>
         </div>
       </section>
 
@@ -765,7 +770,8 @@
           <div class="faq rv">
             <details><summary>¿Nidi es gratis?</summary><div>7 días de prueba gratis. Después, un solo hogar elige una suscripción mensual o anual, y cubre a los dos.</div></details>
             <details><summary>¿En qué se diferencia de una videollamada?</summary><div>Una llamada necesita que todos estén libres al mismo tiempo, y un niño pequeño casi nunca se queda quieto frente a una pantalla. En Nidi cada hogar hace su parte cuando puede. Por ejemplo, los dos hogares buscan algo rojo afuera y envían una foto, y cada uno ve lo que encontró el otro. Todo queda en Recuerdos.</div></details>
-            <details><summary>¿El otro hogar necesita la app?</summary><div>Sí. Instalan Nidi, entran con un código que les llega por email y se suman con tu invitación.</div></details>
+            <details><summary>¿El niño usa el celular?</summary><div>No. Nidi lo usan los adultos de cada hogar; el niño no tiene cuenta. Él hace la actividad, como buscar algo rojo afuera, y un adulto saca la foto o lo graba. Lo que llega del otro hogar se lo muestras cuando quieras.</div></details>
+            <details><summary>¿Cómo se suma el otro hogar?</summary><div>Desde la app le mandas un link, por WhatsApp o por mensaje, o Nidi se lo manda por mail. Lo toca, instala Nidi y entra con un código que le llega por email. Para el otro hogar es gratis: un solo hogar paga por los dos.</div></details>
             <details><summary>¿Quién ve lo que compartimos?</summary><div>Solo las personas de tu nidi. Nada es público ni aparece en búsquedas.</div></details>
             <details><summary>¿En qué idiomas está?</summary><div>Español e inglés, cada persona en su idioma.</div></details>
             <details><summary>¿Para qué edades es?</summary><div>Desde los primeros meses hasta los seis años, con actividades elegidas para cada edad. Hasta los tres, el hogar donde crecen también guarda sus primeras veces.</div></details>
