@@ -132,6 +132,14 @@
           try { queued = !!(navigator.sendBeacon && navigator.sendBeacon(url, JSON.stringify(o))); } catch (e) {}
           if (!queued) send({ click: "whatsapp" });
         });
+        // A press link (2026-12-06): the La Nación link in «La hizo María…». Which outlet, nothing else;
+        // it goes to its own table (site_press_taps), apart from the WhatsApp and store taps.
+        document.addEventListener("click", function (e) {
+          var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+          if (!a) return;
+          var pr = /^https:\/\/(www\.)?lanacion\.com\.ar\//.test(a.href) ? "la_nacion" : /^https:\/\/(www\.)?elnuevodia\.com\//.test(a.href) ? "el_nuevo_dia" : null;
+          if (pr) send({ click: pr });
+        }, true);
       })();
     </script>
   </body>

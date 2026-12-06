@@ -390,5 +390,28 @@
         <a href="/prensa/" lang="es" aria-current="page">ES</a>
       </nav>
     </footer>
+    <!-- Press links (2026-12-06): a tap on a clipping is counted, which outlet and nothing else,
+         in its own table (site_press_taps). Visits to this page are still not counted. Same rules
+         as the home: no cookie, no identifier, and nidi.life/?notrack turns it off on a device. -->
+    <script>
+      (function () {
+        try {
+          if (location.hostname.replace(/^www\./, "") !== "nidi.life") return;
+          if (location.search.indexOf("notrack") > -1) localStorage.setItem("nidi-notrack", "1");
+          if (localStorage.getItem("nidi-notrack")) return;
+        } catch (e) { return; }
+        var m = location.search.match(/[?&]ref=([a-z0-9_-]{1,40})(?:&|$)/i);
+        var ref = m ? m[1].toLowerCase() : null;
+        var tz = null;
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || null; } catch (e) {}
+        document.addEventListener("click", function (e) {
+          var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+          if (!a) return;
+          var pr = /^https:\/\/(www\.)?lanacion\.com\.ar\//.test(a.href) ? "la_nacion" : /^https:\/\/(www\.)?elnuevodia\.com\//.test(a.href) ? "el_nuevo_dia" : null;
+          if (!pr) return;
+          try { fetch("https://orqdnuikcdskmvorchly.supabase.co/functions/v1/site-view", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ click: pr, path: location.pathname, lang: "es", ref: ref, tz: tz }), credentials: "omit", keepalive: true, mode: "cors" }).catch(function () {}); } catch (e) {}
+        }, true);
+      })();
+    </script>
   </body>
 </html>
