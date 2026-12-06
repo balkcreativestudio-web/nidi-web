@@ -932,6 +932,10 @@
             if (!a) return;
             var t = /^https:\/\/apps\.apple\.com\//.test(a.href) ? "app_store" : /^https:\/\/play\.google\.com\/store\//.test(a.href) ? "google_play" : null;
             if (t) send({ click: t });
+            // A press link (2026-12-06): which outlet, on which page, nothing else. It goes to its own
+            // table (site_press_taps), so the store-tap counts stay as they are.
+            var pr = /^https:\/\/(www\.)?lanacion\.com\.ar\//.test(a.href) ? "la_nacion" : /^https:\/\/(www\.)?elnuevodia\.com\//.test(a.href) ? "el_nuevo_dia" : null;
+            if (pr) send({ click: pr });
           }, true);
         } catch (e) {}
       })();
