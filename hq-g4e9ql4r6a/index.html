@@ -667,6 +667,28 @@
       .ov-soon { list-style:none; margin:6px 0 8px; padding:0; display:grid; gap:5px; }
       .ov-soon li { display:grid; grid-template-columns:36px minmax(0,1fr); gap:6px; color:var(--ink); }
       .ov-soon li span { color:var(--ink2); font-variant-numeric:tabular-nums; }
+      .ov-need.one { grid-template-columns:1fr; margin-bottom:18px; }
+      /* ¿Quién se movió? (8/12) */
+      .room-q .mv-ctl { justify-content:flex-end; }
+      details .mv-ctl { justify-content:flex-start; margin:10px 0 12px; }
+      .mv-sum { font-size:14px; margin:0 0 6px; }
+      .mv-row { border-top:1px solid var(--line2); padding:4px 0 10px; }
+      .mv-head { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; width:100%; min-height:40px; padding:4px 0; text-align:left; font:inherit; color:inherit; background:none; border:0; box-sizing:border-box; }
+      button.mv-head { cursor:pointer; }
+      button.mv-head:hover .mv-name { text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px; }
+      .mv-name { font-weight:500; flex:1 1 auto; min-width:0; }
+      .mv-ago { font-size:13px; color:var(--ink2); white-space:nowrap; font-variant-numeric:tabular-nums; }
+      .mv-car { color:var(--ink3); width:12px; text-align:center; }
+      .mv-r { display:inline-flex; align-items:center; gap:10px; margin-left:auto; white-space:nowrap; }
+      .mv-sub { display:flex; flex-wrap:wrap; gap:3px 16px; font-size:13px; color:var(--ink2); }
+      .mv-sub .jh { margin-right:2px; }
+      .mv-open { margin-top:10px; padding:4px 12px 8px; border:1px solid var(--line); border-radius:12px; }
+      .mv-cut { margin:8px 0 0; font-size:13px; }
+      .mv-more { display:inline-block; margin:6px 0 2px; }
+      .mv-foot { margin:12px 0 0; padding-top:10px; border-top:1px solid var(--line2); font-size:13px; }
+      @media (max-width:560px) { .room-q .mv-ctl { justify-content:flex-start; } .j-row { grid-template-columns:40px 20px 70px 1fr; } }
+      .legend-foot { margin:30px 0 0; align-items:center; }
+      .legend-k { font-size:12px; color:var(--ink3); margin-right:4px; }
     </style>
   </head>
   <body>
@@ -951,6 +973,7 @@
             DATA = d;
             if (keep) { DATA.play = keep.play; DATA.roles = keep.roles; DATA.web_refs = keep.web_refs; if (keep.appstore && keep.appstore.length) DATA.appstore = keep.appstore; }
             FAM = null; // a refresh asks Con familia again, only if it is the view shown
+            if (FRESH) MV.cache = {}; // «actualizar» reopens each Recorrido from the server
             render();
             loadMore();
           }).catch(function (e) {
@@ -1199,6 +1222,11 @@
         var TABS = [['resumen', 'Overview', 'Dirección'], ['llegar', 'Acquisition', 'Marketing'], ['entrar', 'Activation', 'Producto'], ['usar', 'Retention', 'Producto'], ['plata', 'Finance', 'Finance'], ['redes', 'Social', 'Redes Sociales'], ['tests', 'Tests', 'todos'],
           ['carga', 'Carga diaria', 'todos', 1], ['contactos', 'CRM', 'HQ', 1], ['errores', 'Bugs', 'IT', 1], ['meses', 'History', 'historial', 1],
           ['ov_antes', 'Antes en Overview', 'Dirección', 1], ['so_antes', 'Antes en Social', 'Redes Sociales', 1], ['tests_arch', 'Tests archivados', 'todos', 1]];
+        // The tabs where Externos / Con familia and 7, 14, 28 days change the whole
+        // page, so their buttons sit in the header (8/12). Checked tab by tab with
+        // the real numbers: the others read neither, except the Overview and
+        // Acquisition, which carry them beside the part that follows them.
+        var HDR_VIEW = ['entrar', 'usar', 'plata', 'tests', 'tests_arch', 'ov_antes'], HDR_RANGE = ['usar', 'ov_antes'];
         var ARCH_OPEN = false;
         try { ARCH_OPEN = localStorage.getItem('nidi-hq-arch') === '1'; } catch (e) {}
         // The name of a tab is written once, here: Resumen's cards read it from TABS so the
@@ -1606,7 +1634,7 @@
           }
           // A1: the test that decides on its date
           var a1 = changesOut(d).filter(function (c) { return c.metric === 'invite_leave_first'; })[0];
-          if (a1 && a1.decide_on && near(a1.decide_on)) out.push({ cls: 'wait', when: dmy(a1.decide_on + 'T12:00:00'), what: 'A1 · dejar algo antes de invitar', text: 'Decide el test «' + (a1.title || 'invite-leave-first') + '». Meta del plan: 3 de cada 5 creadores dejan algo antes de invitar. El detalle está en Tests.' });
+          if (a1 && a1.decide_on && near(a1.decide_on)) out.push({ cls: 'wait', when: dmy(a1.decide_on + 'T12:00:00'), what: 'A1 · dejar algo antes de invitar', text: 'Decide el test «' + (a1.title || 'invite-leave-first') + '». Meta del plan: 3 de cada 5 creadores dejan algo antes de invitar. El detalle está más abajo, en Corriendo.' });
           // Freno por anuncio: €8 without phones, or 4 % or less of opens ending in a phone
           (d.marketing || []).forEach(function (r) {
             // the dates decide the state, as in Acquisition: an ad past its last day is not cut again
@@ -1796,17 +1824,115 @@
           if (!a) return c.after && Number(c.after.den) === 0 ? 'Sin casos todavía.' : (c.result ? esc(c.result) : 'Todavía sin medición.');
           return 'Va ' + (share ? a[1] + ' (' + a[0] + ')' : a[0] + ' (' + a[1] + ')') + '.' + (b ? ' Antes, ' + (share ? b[1] : b[0]) + '.' : '');
         }
-        // 3. ¿Qué necesita de vos? To decide (the tests that reach their date by
-        // tomorrow, closed from here, and then the plan's alerts) and to load (what
-        // Carga diaria still misses, each with its team). What happened (news, a
-        // broken contact rule) sits above everything since 29/11: ovTop().
-        function ovNeeds(d, st, today) {
+        // 3. ¿Quién se movió? (8/12, Maru: «sacar el ¿Qué necesita de vos? de la
+        // primera página», «agregar el trackeo de usuarios para ver sus movimientos
+        // donde estaba»). One row per nidi that moved in the chosen days, the latest
+        // first: when each home last opened Nidi and when the last moment came. A
+        // tap opens that family's Recorrido (the same one as CRM), cut to those
+        // days. Externos / Con familia and 7, 14 or 28 days sit on this section,
+        // because the numbers above it are the week's goals and never change with
+        // them (Maru, same day: «si pongo externos o con familia no hay cambio»).
+        // «Para decidir» went to Tests; «Para cargar» was already in Carga diaria.
+        var MV = { open: null, busy: null, err: '', cache: {}, all: false, more: false };
+        // people_detail has one row per person and «with» lists everyone they share
+        // a nidi with («Nathalia, Valeria»), the invitee of a waiting nidi included.
+        // A first name alone repeats (two Marias, two Juans), so the pair decides.
+        function mvPerson(ppl, name, other) {
+          if (!name) return null;
+          var hit = ppl.filter(function (p) {
+            if (p.name !== name) return false;
+            var w = p.with ? String(p.with).split(/\s*,\s*/) : [];
+            return other ? w.indexOf(other) >= 0 : !w.length;
+          });
+          return hit.sort(function (a, b) { return (Date.parse(b.last_open) || 0) - (Date.parse(a.last_open) || 0); })[0] || null;
+        }
+        function mvRows(d, st, s) {
+          var ppl = st.people_detail || [], ids = {};
+          (Array.isArray(d.nidis_today) ? d.nidis_today : []).forEach(function (n) { ids[n.created_at] = n.id; });
+          var since = Date.now() - range * 864e5;
+          return (s.nidis || []).map(function (n) {
+            var pa = mvPerson(ppl, n.a, n.b || n.invitee || null), pb = n.b ? mvPerson(ppl, n.b, n.a) : null;
+            var ta = pa ? Date.parse(pa.last_open) || 0 : 0, tb = pb ? Date.parse(pb.last_open) || 0 : 0, tm = Date.parse(n.last_moment) || 0;
+            var last = Math.max(ta, tb, tm);
+            var state = n.status !== 'active' ? 'wait' : ta >= since && tb >= since ? 'both' : 'one';
+            return { n: n, id: ids[n.created_at] || null, pa: pa, pb: pb, ta: ta, tb: tb, tm: tm, last: last, state: state };
+          }).filter(function (r) { return r.last >= since; }).sort(function (x, y) { return y.last - x.last; });
+        }
+        function mvAgo(t) { return t ? 'hace ' + hoursWord((Date.now() - t) / 36e5) : ''; }
+        function mvCtl() {
+          return '<div class="controls mv-ctl"><div class="range" role="group" aria-label="A quién contar">'
+            + [['outside', 'Externos'], ['with_family', 'Con familia']].map(function (o) { return '<button data-view="' + o[0] + '" aria-pressed="' + (VIEW === o[0]) + '">' + o[1] + '</button>'; }).join('')
+            + '</div><div class="range" role="group" aria-label="Días">' + [7, 14, 28].map(function (r) { return '<button data-range="' + r + '" aria-pressed="' + (r === range) + '">' + r + 'd</button>'; }).join('') + '</div></div>';
+        }
+        // The Recorrido as CRM draws it, with only what happened in the chosen days.
+        function mvTimeline(j) {
+          var since = Date.now() - range * 864e5;
+          var cut = MV.all ? j : Object.assign({}, j, { items: (j.items || []).filter(function (i) { return (Date.parse(i.at) || 0) >= since; }) });
+          return '<p class="quiet mv-cut">' + (MV.all ? 'Todo el recorrido, desde que llegaron. <button class="link" type="button" data-mvall="0">Solo los últimos ' + range + ' días</button>' : 'Lo de los últimos ' + range + ' días, lo más nuevo arriba. <button class="link" type="button" data-mvall="1">Ver todo el recorrido</button>') + '</p>'
+            + jTimeline(cut);
+        }
+        function ovMoves(d, st, s, famWait) {
+          var rows = mvRows(d, st, s), fam = VIEW === 'with_family';
+          var both = rows.filter(function (r) { return r.state === 'both'; }).length, one = rows.filter(function (r) { return r.state === 'one'; }).length, wait = rows.length - both - one;
+          var who = fam ? 'de afuera y de familia' : 'de afuera';
+          var parts = [];
+          if (both) parts.push(both + ' con los dos hogares');
+          if (one) parts.push(one + ' de un solo lado');
+          if (wait) parts.push(wait + ' ' + plural(wait, 'que espera', 'que esperan') + ' al otro hogar');
+          var sum = rows.length
+            ? 'En los últimos ' + range + ' días se ' + plural(rows.length, 'movió', 'movieron') + ' ' + rows.length + ' ' + plural(rows.length, 'familia', 'familias') + ' ' + who + ': ' + parts.join(', ').replace(/, ([^,]*)$/, ' y $1') + '.'
+            : 'Nadie ' + who + ' se movió en los últimos ' + range + ' días.';
+          var LIMIT = 10, shown = MV.more ? rows : rows.slice(0, LIMIT);
+          var PILL = { both: ['good', 'Van los dos'], one: ['wait', 'De un solo lado'], wait: ['wait', 'Espera al otro hogar'] };
+          var list = shown.map(function (r) {
+            var n = r.n, isFam = n.grp === 'family', open = MV.open && MV.open === r.id, can = !!r.id && !isFam;
+            var homeA = jHome('A') + ' ' + esc(n.a) + ' ' + (r.ta ? 'entró ' + mvAgo(r.ta) : 'no entró todavía');
+            var homeB = n.b ? jHome('B') + ' ' + esc(n.b) + ' ' + (r.tb ? 'entró ' + mvAgo(r.tb) : 'no entró todavía') : jHome('B') + ' ' + esc(n.invitee || 'el otro hogar') + ' todavía no entró';
+            var head = '<span class="mv-name">' + esc(n.a) + (n.b ? ' + ' + esc(n.b) : ' → ' + esc(n.invitee || 'el otro hogar')) + (isFam ? ' <span class="pill">familia</span>' : '') + '</span>'
+              + '<span class="mv-r"><span class="stp ' + PILL[r.state][0] + '">' + PILL[r.state][1] + '</span><span class="mv-ago">' + mvAgo(r.last) + '</span>' + (can ? '<span class="mv-car" aria-hidden="true">' + (open ? '▾' : '▸') + '</span>' : '<span class="mv-car"></span>') + '</span>';
+            var body = '';
+            if (open) {
+              if (MV.busy === r.id) body = '<p class="quiet">Cargando el recorrido…</p>';
+              else if (MV.err) body = '<p class="warn">' + esc(MV.err) + '</p>';
+              else if (MV.cache[r.id]) body = mvTimeline(MV.cache[r.id]);
+            }
+            return '<div class="mv-row' + (open ? ' on' : '') + '">'
+              + (can ? '<button class="mv-head" type="button" data-mvopen="' + esc(r.id) + '" aria-expanded="' + open + '">' + head + '</button>' : '<div class="mv-head">' + head + '</div>')
+              + '<div class="mv-sub"><span>' + homeA + '</span><span>' + homeB + '</span><span>' + (r.tm ? 'último momento ' + mvAgo(r.tm) : 'sin momentos todavía') + '</span></div>'
+              + (body ? '<div class="mv-open">' + body + '</div>' : '') + '</div>';
+          }).join('');
+          var moreBtn = rows.length > LIMIT ? '<button class="link mv-more" type="button" data-mvmore="1">' + (MV.more ? 'Ver solo las ' + LIMIT + ' más recientes' : 'Ver ' + plural(rows.length - LIMIT, 'la que falta', 'las ' + (rows.length - LIMIT) + ' que faltan')) + '</button>' : '';
+          var def = 'Una fila por nidi donde alguien abrió Nidi o llegó un momento en los últimos ' + range + ' días, lo más reciente arriba. Debajo de cada familia, cuándo entró a Nidi cada hogar (A = el que armó el nidi, B = el otro) y cuándo llegó el último momento. «Van los dos» quiere decir que los dos hogares entraron en esos días; «de un solo lado», que entró uno. Al tocar una familia se abre su recorrido, el mismo de CRM: lo que hizo cada persona y lo que le mandamos, cortado a esos días. Las familias de Maru se ven con «Con familia», sin recorrido. Quien todavía no armó un nidi está en Activation.';
+          return '<div class="room-q ov-q"><h2>¿Quién se movió?</h2>' + mvCtl() + '</div>'
+            + (famWait ? '<p class="quiet" style="margin:-4px 2px 10px">Cargando «Con familia»… Mientras tanto se ven las familias de afuera.</p>' : '')
+            + card('Movimientos de cada familia', def, '<p class="mv-sum">' + sum + '</p>' + (list ? '<div class="mv-list">' + list + '</div>' + moreBtn : '')
+              + '<p class="quiet mv-foot">¿Buscás a alguien que no está acá? <button class="link" type="button" data-tab="contactos">Buscar por nombre o email en CRM</button></p>');
+        }
+        function wireMoves() {
+          Array.prototype.forEach.call(document.querySelectorAll('[data-mvopen]'), function (b) { b.onclick = function () {
+            var id = b.getAttribute('data-mvopen');
+            if (MV.open === id) { MV.open = null; MV.err = ''; render(); return; }
+            MV.open = id; MV.err = ''; MV.all = false;
+            if (MV.cache[id]) { render(); return; }
+            MV.busy = id; render();
+            api('POST', { action: 'journey', relationship_id: id }).then(function (r) {
+              if (!r.ok) throw new Error(r.error);
+              MV.cache[id] = r.journey; MV.busy = null; render();
+            }).catch(function (err) { MV.busy = null; MV.err = 'No se pudo abrir el recorrido: ' + err.message; render(); });
+          }; });
+          Array.prototype.forEach.call(document.querySelectorAll('[data-mvall]'), function (b) { b.onclick = function () { MV.all = b.getAttribute('data-mvall') === '1'; render(); }; });
+          Array.prototype.forEach.call(document.querySelectorAll('[data-mvmore]'), function (b) { b.onclick = function () { MV.more = !MV.more; render(); }; });
+        }
+        // Tests → «Para decidir» (was on the Overview until 8/12): the tests that
+        // reach their date by tomorrow, closed from here in two taps, and then the
+        // plan's alerts. The ones due later are in the table below, by date.
+        function tlDue(d, st, today) {
           var alerts = portadaAlerts(d, st), tomorrow = addDays(today, 1);
           var run = changesOut(d).filter(function (c) { return tlGroup(c, today) === 'run'; }).sort(function (a, b) { return String(tlDecide(a)).localeCompare(String(tlDecide(b))); });
           var due = run.filter(function (c) { return tlDecide(c) <= tomorrow; });
-          var soon = run.filter(function (c) { var dd = tlDecide(c); return dd > tomorrow && dd <= addDays(today, 7); });
+          if (!due.length && !alerts.length) return '';
           var planSub = alerts.length ? alerts.length + ' ' + plural(alerts.length, 'alerta', 'alertas') + ' del plan' : '';
-          var decide = '<div class="card"><h3>Para decidir · ' + (alerts.length + due.length) + '</h3><div class="sub">' + (due.length ? plural(due.length, 'Un test llega', due.length + ' tests llegan') + ' a su fecha hasta mañana' + (planSub ? ' · ' + planSub : '') : planSub || 'Nada pide una decisión hoy') + '</div>'
+          var decide = '<div class="card"><h3>Para decidir · ' + (alerts.length + due.length) + '</h3><div class="sub">' + (due.length ? plural(due.length, 'Un test llegó', due.length + ' tests llegaron') + ' a su fecha o ' + plural(due.length, 'llega', 'llegan') + ' mañana' + (planSub ? ' · ' + planSub : '') : planSub) + '</div>'
             + due.map(function (c) {
               return '<div class="ov-it" data-ovtest="' + esc(c.id) + '"><b>' + esc(c.title) + '</b> ' + tlDecision(c, today)
                 + '<div class="rule">Regla: ' + esc(c.cut_rule) + '</div><div class="res">' + ovGoing(c) + '</div>'
@@ -1818,13 +1944,8 @@
                 + '<div><button class="primary" type="submit">Confirmar</button> <button type="button" class="ghost" data-ovcancel="1">Cancelar</button></div></form></div>';
             }).join('')
             + alerts.map(function (a) { return '<div class="ov-it"><span class="stp ' + a.cls + '">' + esc(a.what) + '</span> <span class="quiet">' + esc(a.when) + '</span><div class="rule">' + esc(a.text) + '</div></div>'; }).join('')
-            + (soon.length ? '<div class="ov-foot">En los 7 días que siguen ' + plural(soon.length, 'vence', 'vencen') + ' ' + soon.length + ' más:<ul class="ov-soon">' + soon.map(function (c) { return '<li><span>' + day12(tlDecide(c)) + '</span>' + esc(c.title) + '</li>'; }).join('') + '</ul><button class="link" type="button" data-tab="tests">Ver en Tests</button></div>' : '')
             + '</div>';
-          var pend = cargaPending(d), loads = (pend || []).filter(function (x) { return !x.done; });
-          var load = '<div class="card"><h3>Para cargar · ' + loads.length + '</h3><div class="sub">' + (!pend ? 'Carga diaria todavía no está activa' : loads.length ? 'Cada pendiente dice de qué equipo es' : 'Está todo cargado') + '</div>'
-            + loads.map(function (x) { return '<div class="ov-load"><div><b>' + x.text + '</b><br><span class="ov-own">' + x.owner + '</span></div><button type="button" class="ghost" data-tab="carga">Cargar</button></div>'; }).join('')
-            + '</div>';
-          return '<div class="ov-need">' + decide + load + '</div>';
+          return '<div class="ov-need one">' + decide + '</div>';
         }
         // What the Portada showed until 28/11 and is not above: the state of today,
         // the organic base and the ad balance. The two goal tiles are now the bars.
@@ -1844,15 +1965,16 @@
             + tile('Pauta · saldo real', 'Asignado + rescatado − pagos a creadoras − lo gastado por las acciones pagas desde la primera asignación. Todo se carga en Carga diaria. Debajo, cuánto costó cada prueba iniciada desde esa fecha.', b ? eur(b.saldo) : '—', '', b ? eur(b.spent) + ' gastados desde el ' + dmy(b.from + 'T12:00:00') + '<br>' + (bt ? eur(b.spent / bt) + ' por prueba iniciada' : 'todavía sin pruebas desde entonces') : 'Cargá la primera asignación en Carga diaria')
             + '</div>';
         }
-        function tabPortada(d, st) {
+        function tabPortada(d, st, s, famWait) {
           var today = todayAms();
           return ovNow(d, st, today)
             + '<div class="room-q ov-q"><h2>¿Cómo vamos evolucionando?</h2><span>Los mismos números, semana por semana desde el lanzamiento</span></div>' + ovEvolution(d, st, today)
-            + '<div class="room-q ov-q"><h2>¿Qué necesita de vos?</h2><span>Lo que espera una decisión o una carga</span></div>' + ovNeeds(d, st, today)
+            + ovMoves(d, st, s, famWait)
             + '<details class="nv-more pt-more"><summary>Más números de hoy: nidis andando, quién paga, base de teléfonos y saldo de pauta</summary>' + portadaOld(d, st) + nidisToday(d) + '</details>';
         }
-        // A test is closed from the Overview in two taps: the decision, then «Confirmar»
-        // with the result it measured (she can retype it). Same save as Carga diaria.
+        // A test is closed from Tests → «Para decidir» (the Overview until 8/12) in two
+        // taps: the decision, then «Confirmar» with the result it measured (she can
+        // retype it). Same save as Carga diaria.
         // On a narrow screen the weeks scroll sideways under the row names: it opens
         // on the latest week, and the names take the leftover width so no week
         // shows cut in half.
@@ -2140,28 +2262,34 @@
           var s = (st.views && st.views[VIEW]) || st;
           var gr = VIEW === 'with_family' && d.growth && d.growth.with_family ? d.growth.with_family : (d.growth || {});
           var all = s.series || [], ser = all.slice(-range), prev = all.slice(-range * 2, -range);
+          // 8/12 (Maru: «si pongo externos o con familia no hay cambio, tampoco cambia
+          // nada si ponemos 7 dias/15/30»): each control shows only where it changes
+          // what is on screen. In the header for the tabs it changes whole; on the
+          // Overview beside «¿Quién se movió?», and in Acquisition inside «Web y
+          // tiendas», the only parts of those tabs that follow them.
+          var hView = HDR_VIEW.indexOf(TAB) >= 0, hRange = HDR_RANGE.indexOf(TAB) >= 0;
           var html = '<header><div><h1>Nidi HQ</h1><div class="sub">Día ' + st.days_since_launch + ' · ' + esc(stamp(st.generated_at)) + agoNote() + ' · <button class="link" id="refresh">actualizar</button></div></div>'
-            + '<div class="controls"><div class="range" role="group" aria-label="A quién contar">'
-            + [['outside', 'Externos'], ['with_family', 'Con familia']].map(function (o) { return '<button data-view="' + o[0] + '" aria-pressed="' + (VIEW === o[0]) + '">' + o[1] + '</button>'; }).join('')
-            + '</div><div class="range" role="group" aria-label="Rango">' + [7, 14, 28].map(function (r) { return '<button data-range="' + r + '" aria-pressed="' + (r === range) + '">' + r + 'd</button>'; }).join('') + '</div></div></header>'
+            + (hView || hRange ? '<div class="controls">'
+              + (hView ? '<div class="range" role="group" aria-label="A quién contar">' + [['outside', 'Externos'], ['with_family', 'Con familia']].map(function (o) { return '<button data-view="' + o[0] + '" aria-pressed="' + (VIEW === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>' : '')
+              + (hRange ? '<div class="range" role="group" aria-label="Días">' + [7, 14, 28].map(function (r) { return '<button data-range="' + r + '" aria-pressed="' + (r === range) + '">' + r + 'd</button>'; }).join('') + '</div>' : '')
+              + '</div>' : '') + '</header>'
             + (function () {
               var inArch = TABS.some(function (t) { return t[3] && t[0] === TAB; }), open = ARCH_OPEN || inArch;
               return '<nav class="tabs" role="tablist">' + TABS.filter(function (t) { return !t[3]; }).map(function (t) { return '<button role="tab" data-tab="' + t[0] + '" aria-selected="' + (TAB === t[0]) + '"><i class="tdot" style="background:' + TEAM_C[t[0]] + '"></i>' + t[1] + '</button>'; }).join('')
                 + '<button type="button" class="arch-t" id="arch-t" aria-expanded="' + open + '">Más ' + (open ? '▾' : '▸') + '</button></nav>'
                 + (open ? '<div class="range team-sub arch-row" role="group" aria-label="Más">' + TABS.filter(function (t) { return t[3]; }).map(function (t) { return '<button data-tab="' + t[0] + '" aria-pressed="' + (TAB === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>' : '');
             })()
-            + '<div class="legend" aria-label="Código de colores"><span class="stp good">Va bien</span><span class="stp wait">En observación</span><span class="stp bad">Hay que actuar</span><span class="stp flat">Cerrado</span></div>'
-            + (famWait ? '<p class="quiet" style="margin:4px 2px 10px">Cargando «Con familia»… Mientras tanto se ven los números de Externos.</p>' : '');
+            + (famWait && hView ? '<p class="quiet" style="margin:4px 2px 10px">Cargando «Con familia»… Mientras tanto se ven los números de Externos.</p>' : '');
           var ROOMS = {
             // 27/11 (Maru, HQ limpio): the Portada first; the old Overview and the Board fold below until stage 3.
             // 27/11 (stage 3): the Portada alone; what was folded below it is in the Archivo
-            resumen: function (d, st) { return tabPortada(d, st); },
+            resumen: function (d, st, s) { return tabPortada(d, st, s, famWait); },
             ov_antes: function () { var args = arguments; RS_SLIM = true; var old = tabResumen.apply(null, args); RS_SLIM = false; return old + '<h2>Board</h2>' + tabBoard.apply(null, args); },
-            tests: function (d) { return tabBitacora(d, false); }, tests_arch: function (d) { return tabBitacora(d, true); },
+            tests: function (d, st) { return tlDue(d, st, todayAms()) + tabBitacora(d, false); }, tests_arch: function (d) { return tabBitacora(d, true); },
             carga: tabCarga, redes: tabRedes, so_antes: tabSocial, errores: tabErrores, contactos: tabContactos, meses: tabMeses,
             plata: function (d, st, s) { return nuevosSection(d, st, 'plata') + goal30Card(d, s) + '<details class="nv-more"><summary>Detalle: todas las suscripciones, gifts y paywall</summary>' + tabIng(d, st, s) + '</details>'; },
             // 27/11 (HQ limpio, stage 2b): one row per origin; Web y tiendas folded at the foot
-            llegar: function (d, st, s, gr, ser) { return tabCanales(d) + '<details class="nv-more" id="ch-web"><summary>Web y tiendas: visitas a la web, fichas de App Store y Google Play, búsquedas</summary>' + tabAdq(d, st, s, gr, ser, 'llegar') + '</details>'; },
+            llegar: function (d, st, s, gr, ser) { return tabCanales(d) + '<details class="nv-more" id="ch-web"><summary>Web y tiendas: visitas a la web, fichas de App Store y Google Play, búsquedas</summary>' + mvCtl() + (famWait ? '<p class="quiet" style="margin:0 2px 10px">Cargando «Con familia»… Mientras tanto se ven los números de Externos.</p>' : '') + tabAdq(d, st, s, gr, ser, 'llegar') + '</details>'; },
             entrar: function (d, st, s, gr, ser) { return tabAdq(d, st, s, gr, ser, 'entrar'); },
             usar: function () { return usarGoal() + subNav('usar') + ({ fam: tabFamAll, uso: tabUso, ret: tabRet, avisos: tabAvisos })[subOf('usar')].apply(null, arguments); }
           };
@@ -2175,6 +2303,8 @@
             + '<a href="https://www.instagram.com/hello.nidi/" target="_blank" rel="noopener">@hello.nidi</a>'
             + '<a href="https://drive.google.com/drive/folders/1DipIvwK3fUR_YR85jdYm6CTT7WwJ-UdH" target="_blank" rel="noopener">Tandas de Instagram</a>'
             + '<a href="https://nidi.life/prensa/" target="_blank" rel="noopener">Kit de prensa</a></div>';
+          // 8/12 (Maru: «dejarlo abajo de todo tipo footer, no lo necesito arriba»)
+          html += '<div class="legend legend-foot" aria-label="Código de colores"><span class="legend-k">Código de colores</span><span class="stp good">Va bien</span><span class="stp wait">En observación</span><span class="stp bad">Hay que actuar</span><span class="stp flat">Cerrado</span></div>';
           html += '<footer><span>Solo vos ves esto. Sin emails, sin rastreo.</span>' + pushLine() + '<button class="link" id="logout">Borrar la clave de este dispositivo</button></footer>';
           app.innerHTML = html;
           // on a phone the last rooms sit past the edge: keep the open one in sight
@@ -2192,6 +2322,7 @@
           wirePortada();
           wireTests();
           wireOverview();
+          wireMoves();
           wireHide();
           drawMap();
         }
@@ -4201,7 +4332,7 @@
               + G.notest.map(function (c) { return esc(c.title) + ' (' + tlMissing(c) + ')'; }).join(' · ') + '. Se completan en Carga diaria; mientras tanto esperan en Más → Tests archivados.</p>' : '') + '</div>';
           html += '<h2>Cerrados en los últimos 14 días <small>' + G.closed.length + '</small></h2>'
             + '<div class="card">' + (G.closed.length ? tlTable(G.closed, today) : '<p class="quiet" style="margin:0">Ninguno.</p>') + '</div>';
-          html += '<p class="quiet" style="margin:2px 2px 0">La decisión es una de tres: queda, no se sigue o seguir midiendo hasta una fecha. Se toma desde Overview, cuando el test llega a su fecha, o en Carga diaria. Los que se cerraron antes del 27/11 conservan su veredicto de entonces. Si un test no se sigue y dejó plata sin gastar, el rescate se anota en Carga diaria. Los cerrados hace más de 14 días pasan a Más → Tests archivados.</p>';
+          html += '<p class="quiet" style="margin:2px 2px 0">La decisión es una de tres: queda, no se sigue o seguir midiendo hasta una fecha. Se toma arriba, en «Para decidir», cuando el test llega a su fecha, o en Carga diaria. Los que se cerraron antes del 27/11 conservan su veredicto de entonces. Si un test no se sigue y dejó plata sin gastar, el rescate se anota en Carga diaria. Los cerrados hace más de 14 días pasan a Más → Tests archivados.</p>';
           return html;
         }
         // Carga diaria → Tests: opening one, and closing or correcting one.
