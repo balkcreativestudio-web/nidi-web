@@ -1307,6 +1307,22 @@
           return d.toISOString().slice(0, 10);
         }
         function addDays(iso, n) { var d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
+        // The trial ends only with its days AND 3 complete exchanges, and never
+        // while a subscription covers the nidi (nidi_trial, Maru 5/10). The
+        // server says which: n.trial_over. endIso is the day the days run out.
+        function trialSay(n, endIso, today, short) {
+          var c = Number(n.trial_completed || 0), ex = c + ' de 3 intercambios';
+          if (n.trial_over == null) return endIso >= today ? (short ? '' : 'la prueba termina el ') + dmy(endIso + 'T12:00:00') : (short ? 'terminó el ' : 'la prueba terminó el ') + dmy(endIso + 'T12:00:00') + (short ? '' : ', sin pago');
+          if (n.trial_over) return short ? 'terminó' : 'la prueba terminó, sin pago';
+          if (endIso < today) return short ? 'sigue · ' + ex : 'sigue en prueba: los días se cumplieron el ' + dmy(endIso + 'T12:00:00') + ' pero van ' + ex;
+          return (short ? '' : 'la prueba termina el ') + dmy(endIso + 'T12:00:00') + (c < 3 ? (short ? ' · ' + ex : ' si para entonces llegan a 3 intercambios (van ' + c + ')') : '');
+        }
+        function trialPlan(n) {
+          var end = new Date(new Date(n.activated_at).getTime() + (n.trial_days || 14) * 864e5).toISOString();
+          if (n.trial_over) return 'Prueba <span class="quiet">terminada, sin pago</span>';
+          if (n.trial_over === false && end < new Date().toISOString()) return 'Prueba <span class="quiet">sigue, ' + Number(n.trial_completed || 0) + ' de 3 intercambios</span>';
+          return 'Prueba <span class="quiet">hasta ' + dmy(end) + '</span>';
+        }
         function ams(iso) { try { return new Date(iso).toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' }); } catch (e) { return String(iso).slice(0, 10); } }
         // The official number (town meeting 13/11): new families from outside
         // Maru's circle, without a gift, with both homes in, by the week the
@@ -2352,7 +2368,7 @@
           var g = (m.gifts_list || []).filter(function (p) { return names.indexOf(f(p.who)) >= 0; })[0];
           if (g) { var days = (new Date(g.ends) - new Date(g.since)) / 864e5; return days > 300 ? 'Gift · 1 año' : 'Gift · ' + Math.round(days / 30) + ' meses'; }
           if (n.grp === 'family') return '<span class="quiet">Familia</span>';
-          if (n.activated_at) return 'Prueba <span class="quiet">hasta ' + dmy(new Date(new Date(n.activated_at).getTime() + (n.trial_days || 14) * 864e5).toISOString()) + '</span>';
+          if (n.activated_at) return trialPlan(n);
           return '<span class="quiet">Prueba, sin empezar</span>';
         }
         // who sends the moments: one bar per home, and what it says
@@ -2867,7 +2883,7 @@
             if (n.activated_at) facts.push('Otra casa adentro en <b>' + minsWord(Math.round((new Date(n.activated_at) - new Date(n.created_at)) / 6e4)) + '</b>');
             if (f.state === 'wait' && p.last_seen) facts.push('Última vez: <b>' + esc(agoWord(p.last_seen)) + '</b>');
             if (p.accounts > 1) facts.push('<b>' + p.accounts + ' cuentas</b> en el mismo teléfono');
-            if (f.state !== 'dup') facts.push('Plata: <b>' + (f.gift ? 'regalo, no paga' : f.paid ? 'pagó' : n.activated_at ? (f.trialEnd >= today ? 'la prueba termina el ' + dmy(f.trialEnd + 'T12:00:00') : 'la prueba terminó el ' + dmy(f.trialEnd + 'T12:00:00') + ', sin pago') : 'si la otra casa entra hoy, puede pagar desde el ' + dmy(addDays(today, n.trial_days || 7) + 'T12:00:00')) + '</b>');
+            if (f.state !== 'dup') facts.push('Plata: <b>' + (f.gift ? 'regalo, no paga' : f.paid ? 'pagó' : n.activated_at ? trialSay(n, f.trialEnd, today) : 'si la otra casa entra hoy, puede pagar desde el ' + dmy(addDays(today, n.trial_days || 7) + 'T12:00:00')) + '</b>');
             var todo = '';
             if (f.state === 'dup') todo = (p.dup_of ? 'Es de la familia de ' + esc(p.dup_of) + ': armó un nidi en vez de entrar al suyo. ' : '') + 'Se arregla solo si la familia lo pide. Si no, se deja como está.';
             else if (f.state === 'wait') {
@@ -2962,7 +2978,7 @@
           if (mode === 'plata') {
             var waitNames2 = waitF.filter(function (f) { return !f.gift; }).map(function (f) { return esc(f.p.name || 'sin nombre'); });
             var decideRows = decide.slice().sort(function (a, b) { return (a.trialEnd || '') < (b.trialEnd || '') ? -1 : 1; }).map(function (f) {
-              return '<tr><td><b>' + famName(f) + '</b></td><td>' + (f.trialEnd ? '<span class="stp ' + (f.trialEnd < today ? 'bad' : 'wait') + '">' + (f.trialEnd < today ? 'terminó el ' : '') + dmy(f.trialEnd + 'T12:00:00') + '</span>' : '—') + '</td></tr>';
+              return '<tr><td><b>' + famName(f) + '</b></td><td>' + (f.trialEnd ? '<span class="stp ' + ((f.n.trial_over == null ? f.trialEnd < today : f.n.trial_over) ? 'bad' : 'wait') + '">' + trialSay(f.n, f.trialEnd, today, true) + '</span>' : '—') + '</td></tr>';
             }).join('');
             return goals.replace('Las dos metas', 'La meta del mes')
               + '<div class="two">' + card('Deciden cuando termina la prueba', 'Familias sin regalo con las dos casas adentro y la prueba en curso. Ese día ven la pantalla de pago.', decideRows ? '<div class="tablewrap"><table class="nv-tbl"><tbody>' + decideRows + '</tbody></table></div>' : '<p class="quiet">Ninguna en prueba ahora.</p>', decide.length + ' ' + plural(decide.length, 'familia', 'familias'))
@@ -3275,7 +3291,7 @@
             var hrs = sinceWord(n.last_moment);
             var ta = n.moments_a + n.notes_a, tb = n.moments_b + n.notes_b, t = (ta + tb) || 1;
             var pa = personOf(n.a), pb = personOf(n.b);
-            var plan = (pa && pa.paid) || (pb && pb.paid) ? 'Paga' : (pa && pa.gift) || (pb && pb.gift) ? 'Gift' : n.grp === 'family' ? '<span class="quiet">Familia</span>' : n.activated_at ? 'Prueba <span class="quiet">hasta ' + dmy(new Date(new Date(n.activated_at).getTime() + (n.trial_days || 14) * 864e5).toISOString()) + '</span>' : '<span class="quiet">Prueba, sin empezar</span>';
+            var plan = (pa && pa.paid) || (pb && pb.paid) ? 'Paga' : (pa && pa.gift) || (pb && pb.gift) ? 'Gift' : n.grp === 'family' ? '<span class="quiet">Familia</span>' : n.activated_at ? trialPlan(n) : '<span class="quiet">Prueba, sin empezar</span>';
             html += '<tr><td><span class="health ' + (n.status !== 'active' ? 'n' : ({ ok: 'g', meh: 'y', warn: 'r' })[health(hrs)]) + '"></span>' + nidiName(n) + (n.status === 'pending' ? ' <span class="quiet">esperando</span>' : '') + '</td><td class="num">' + n.moments + '</td><td class="num">' + n.notes + '</td>'
               + '<td><span class="quiet">' + esc(n.a) + ' ' + ta + (n.b ? ' · ' + esc(n.b) + ' ' + tb : '') + '</span><span class="bars2"><i style="width:' + pct(ta, t) + '%;background:' + C1 + '"></i><i style="width:' + pct(tb, t) + '%;background:' + C2 + '"></i></span></td>'
               + '<td>' + (hrs == null ? '<span class="quiet">nunca</span>' : '<span class="' + health(hrs) + '">hace ' + hoursWord(hrs) + '</span>') + '</td>'
