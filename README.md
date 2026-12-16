@@ -15,6 +15,10 @@ Copy lives in that script, written side by side as `[[ English ||| Español ]]`.
 script, and every button becomes "Take a look" on the App Store.
 `/why/` and `/por-que/` are generated redirects to `/#why`.
 
+`/companies/` and `/empresas/` (Nidi as a benefit for companies) come from
+`scripts/build-companies.py`, which holds their copy and reads the wordmark and
+footer out of the home pages.
+
 The privacy, terms and support pages come from `scripts/build-legal.py` and
 `scripts/build-support.py` and still read the wordmark out of `index.html`.
 

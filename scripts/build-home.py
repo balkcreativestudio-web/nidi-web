@@ -804,6 +804,7 @@ TEMPLATE = r'''<!doctype html>
           <a id="privacy" href="@@PRIVACY@@">[[Privacy ||| Privacidad]]</a>
           <a id="terms" href="@@TERMS@@">[[Terms ||| Términos]]</a>
           <a id="support" href="@@SUPPORT@@">[[Support ||| Soporte]]</a>
+          <a id="companies" href="[[/companies/ ||| /empresas/]]">[[For companies ||| Para empresas]]</a>
           <span>BALK Creative Studio</span>
           <span>[[Photos via Unsplash and Pexels ||| Fotos de Unsplash y Pexels]]</span>
         </div>
