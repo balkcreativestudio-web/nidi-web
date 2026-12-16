@@ -687,6 +687,44 @@
       .mv-more { display:inline-block; margin:6px 0 2px; }
       .mv-foot { margin:12px 0 0; padding-top:10px; border-top:1px solid var(--line2); font-size:13px; }
       @media (max-width:560px) { .room-q .mv-ctl { justify-content:flex-start; } .j-row { grid-template-columns:40px 20px 70px 1fr; } }
+      /* Plan 2027 (16/12): the sketch Maru approved */
+      .pl-lead { font-family:var(--serif); font-size:24px; line-height:1.3; margin:4px 0 4px; text-wrap:balance; }
+      .pl-sub { color:#6b6155; font-size:13px; margin:0 0 14px; }
+      .pl-g { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+      .pl-k { font-size:13px; color:#6b6155; }
+      .pl-v { font-family:var(--serif); font-size:38px; line-height:1.05; margin-top:6px; font-variant-numeric:tabular-nums; }
+      .pl-v small { font-family:var(--sans); font-size:15px; color:#6b6155; margin-left:6px; }
+      .pl-m { height:8px; background:var(--line2); border-radius:4px; margin:14px 0 10px; position:relative; }
+      .pl-m i { display:block; height:100%; border-radius:4px; background:var(--olive); } .pl-m.bad i { background:var(--sienna); } .pl-m.none i { background:var(--ink3); }
+      .pl-m u { position:absolute; top:-4px; width:2px; height:16px; margin-left:-1px; background:var(--ink); }
+      .pl-s b { display:block; font-weight:500; font-size:14px; color:var(--c1); } .pl-s b.bad { color:#95552f; } .pl-s b.none { color:#6b6155; }
+      .pl-s span { font-size:13px; color:#6b6155; }
+      .pl-two { display:grid; grid-template-columns:3fr 2fr; gap:10px; align-items:start; margin-top:10px; } .pl-col { display:grid; gap:10px; min-width:0; }
+      .pl-ct { font-weight:500; margin-bottom:4px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+      .pl-r { padding:11px 0; border-bottom:1px solid var(--line2); } .pl-r:last-of-type { border:0; } .pl-r b { font-weight:500; display:block; } .pl-r span { font-size:14px; color:#6b6155; }
+      .pl-r.on { background:#f6e9df; margin:0 -16px; padding:11px 16px; border:0; } .pl-r.on em { display:block; font-style:normal; font-weight:500; font-size:13px; color:#95552f; margin-top:3px; }
+      .pl-a { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:4px 12px; align-items:center; padding:9px 0; border-bottom:1px solid var(--line2); } .pl-a:last-of-type { border:0; }
+      .pl-a b { font-weight:500; text-align:right; font-size:14px; min-width:74px; } .pl-a b.none { font-weight:300; color:#6b6155; }
+      .pl-dots { display:flex; gap:5px; } .pl-dots i { width:12px; height:12px; border-radius:50%; border:1.5px solid var(--ink3); } .pl-dots .f { background:var(--olive); border-color:var(--olive); }
+      .pl-pm { display:flex; gap:6px; } .pl-pm button, .pl-wk button { width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:transparent; cursor:pointer; font-size:17px; line-height:1; padding:0; } .pl-pm button:disabled, .pl-wk button:disabled { opacity:.35; cursor:default; }
+      .pl-a .pl-pm { grid-column:3; grid-row:1; } .pl-a .pl-dots { grid-column:1; grid-row:2; } .pl-a b { grid-column:2; grid-row:1; }
+      .pl-wk { display:flex; align-items:center; gap:6px; font-size:13px; font-weight:300; color:#6b6155; white-space:nowrap; }
+      .pl-co { padding:10px 0; border-bottom:1px solid var(--line2); font-size:14px; } .pl-co b { font-weight:500; font-size:15px; } .pl-co small { display:block; font-size:13px; color:#6b6155; }
+      .pl-lg { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:#6b6155; margin-bottom:4px; } .pl-lg i { display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; } .pl-lg i.real { height:3px; border-radius:0; vertical-align:middle; background:var(--ink); }
+      .pl-ch { width:100%; display:block; } .pl-ch.small { display:none; } .pl-ch text { font-family:var(--sans); font-size:13px; fill:#6b6155; } .pl-ch .bl { font-weight:500; font-size:14px; fill:var(--ink); } .pl-ch .gl { font-weight:500; fill:#97506a; }
+      .pl-tw { overflow-x:auto; } table.pl-t { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:14px; }
+      .pl-t th, .pl-t td { padding:8px 6px; border-bottom:1px solid var(--line2); white-space:nowrap; text-align:right; font-weight:300; vertical-align:top; } .pl-t th { text-transform:none; letter-spacing:0; font-size:14px; color:var(--ink); } .pl-t thead th { font-size:13px; color:#6b6155; } .pl-t tbody th, .pl-t thead th:first-child { text-align:left; }
+      .pl-t td small { display:block; font-size:12px; font-weight:300; color:#6b6155; } .pl-t .y, .pl-t td.re { font-weight:500; } table.pl-t tr.tot th, table.pl-t tr.tot td { font-weight:500; border:0; border-top:2px solid var(--ink); } .pl-t td.miss { color:#95552f; font-weight:500; }
+      .pl-ft { font-size:13px; color:#6b6155; margin:10px 0 0; }
+      .pl-u { display:grid; grid-template-columns:210px minmax(0,1fr) 180px 110px; gap:14px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line2); font-size:14px; } .pl-u:last-child { border:0; }
+      .pl-u .ub { height:8px; background:var(--line2); border-radius:4px; position:relative; } .pl-u .ub i { display:block; height:100%; background:var(--olive); border-radius:4px; } .pl-u .ub.w i { background:var(--honey); } .pl-u .ub.over i { background:var(--sienna); } .pl-u .ub u { position:absolute; top:0; width:1px; height:8px; background:var(--ink3); }
+      .pl-u .un { color:#6b6155; } .pl-u b { font-weight:500; font-size:13px; color:#7c5a10; text-align:right; } .pl-u .why { color:#6b6155; font-size:13px; }
+      @media (max-width:640px) {
+        .pl-g { grid-template-columns:1fr 1fr; } .pl-v { font-size:32px; } .pl-g .card { padding:14px; }
+        .pl-u { grid-template-columns:minmax(0,1fr) auto; gap:6px 10px; } .pl-u .ub, .pl-u .why { grid-column:1/-1; grid-row:2; } .pl-u .un { grid-row:1; grid-column:2; } .pl-u b { grid-column:1/-1; text-align:left; } .pl-u b:empty { display:none; }
+        .pl-t th, .pl-t td { padding:8px 4px; font-size:13px; } .pl-t tbody th { white-space:normal; min-width:84px; font-size:13px; } .pl-ch.big { display:none; } .pl-ch.small { display:block; }
+      }
+      @media (max-width:760px) { .pl-two { grid-template-columns:minmax(0,1fr); } }
       .legend-foot { margin:30px 0 0; align-items:center; }
       .legend-k { font-size:12px; color:var(--ink3); margin-right:4px; }
     </style>
@@ -1219,7 +1257,8 @@
         // follows a family's journey again (Acquisition, Activation, Retention, Finance), and
         // Carga diaria goes behind «Más» with CRM, Bugs, History and the archive: what is left
         // to load now shows on the Overview. Same ids, so a saved tab still opens where it did.
-        var TABS = [['resumen', 'Overview', 'Dirección'], ['llegar', 'Acquisition', 'Marketing'], ['entrar', 'Activation', 'Producto'], ['usar', 'Retention', 'Producto'], ['plata', 'Finance', 'Finance'], ['redes', 'Social', 'Redes Sociales'], ['tests', 'Tests', 'todos'],
+        // 2026-12-16 (Maru): Plan 2027 second, beside the Overview.
+        var TABS = [['resumen', 'Overview', 'Dirección'], ['plan', 'Plan 2027', 'todos'], ['llegar', 'Acquisition', 'Marketing'], ['entrar', 'Activation', 'Producto'], ['usar', 'Retention', 'Producto'], ['plata', 'Finance', 'Finance'], ['redes', 'Social', 'Redes Sociales'], ['tests', 'Tests', 'todos'],
           ['carga', 'Carga diaria', 'todos', 1], ['contactos', 'CRM', 'HQ', 1], ['errores', 'Bugs', 'IT', 1], ['meses', 'History', 'historial', 1],
           ['ov_antes', 'Antes en Overview', 'Dirección', 1], ['so_antes', 'Antes en Social', 'Redes Sociales', 1], ['tests_arch', 'Tests archivados', 'todos', 1]];
         // The tabs where Externos / Con familia and 7, 14, 28 days change the whole
@@ -1259,7 +1298,7 @@
         // On a phone a wide table reads as one block per row (see the CSS).
         function stackTables(root) {
           Array.prototype.forEach.call(root.querySelectorAll('table'), function (t) {
-            if (t.classList.contains('mk') || t.classList.contains('tt-table') || t.classList.contains('ov-ev') || t.closest('details')) return;
+            if (t.classList.contains('mk') || t.classList.contains('tt-table') || t.classList.contains('ov-ev') || t.classList.contains('pl-t') || t.closest('details')) return;
             var head = t.querySelector('thead tr') || t.querySelector('tr');
             if (!head) return;
             var names = Array.prototype.map.call(head.children, function (c) { return c.tagName === 'TH' ? c.textContent.trim() : null; });
@@ -1280,7 +1319,7 @@
         // there before live inside their team: Familias, Uso and Retención
         // in Producto; Adquisición in Marketing; Tests in Design; Ingresos
         // in Finance. A room saved on this device from before opens in its team.
-        var TEAM_C = { ov_antes: 'var(--honey)', so_antes: 'var(--lagoon)', tests_arch: '#9890b0', resumen: 'var(--honey)', tests: '#9890b0', carga: '#8a7f6e', llegar: 'var(--c2)', redes: 'var(--lagoon)', entrar: 'var(--rose)', usar: 'var(--olive)', plata: 'var(--sienna, #b4553a)', errores: '#c0563c', contactos: '#7a8fa6', meses: 'var(--ink3)', board: 'var(--ink)' };
+        var TEAM_C = { ov_antes: 'var(--honey)', so_antes: 'var(--lagoon)', tests_arch: '#9890b0', resumen: 'var(--honey)', plan: 'var(--ink)', tests: '#9890b0', carga: '#8a7f6e', llegar: 'var(--c2)', redes: 'var(--lagoon)', entrar: 'var(--rose)', usar: 'var(--olive)', plata: 'var(--sienna, #b4553a)', errores: '#c0563c', contactos: '#7a8fa6', meses: 'var(--ink3)', board: 'var(--ink)' };
         // A tab saved on this device from before opens where its content went.
         var OLD_TAB = { fam: ['usar', 'fam'], uso: ['usar', 'uso'], ret: ['usar', 'ret'], prod: ['usar'], adq: ['llegar', 'web'], mkt: ['llegar'], social: ['redes'], board: ['resumen'],
                         cambios: ['tests'], design: ['tests'], ing: ['plata'], fin: ['plata'] };
@@ -2244,6 +2283,226 @@
           };
         }
 
+        // ── Plan 2027 (2026-12-16) ──────────────────────────────────────
+        // The sketch Maru approved on 16/12 («Sí, así»): the quarter's four numbers,
+        // the rule of the review, the week's actions, the year, where the money comes
+        // from and the paid services. Everything is read from d.plan (hq_plan() in
+        // nidi-app, migration 20261216170000): goals, rules, money lines and limits are
+        // rows there, so they change without touching this page. What has no reading
+        // says so («sin medir», «sin cargar»), never a zero.
+        var PL_WEEK = 0, PL_SEQ = 0, PL_MON = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+        function plDay(iso) { return Number(iso.slice(8, 10)) + ' de ' + PL_MON[Number(iso.slice(5, 7)) - 1]; }
+        function plNum(n) { return Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+        function plSigned(n) { return (Math.round(n) < 0 ? '−' : '') + plNum(n); }
+        function plEur(n) { return (Math.round(n) < 0 ? '−' : '') + '€' + plNum(n); }
+        var PL_K = [['nidis', 'Nidis nuevos', 'nidis nuevos'], ['three', 'Con 3 intercambios', 'nidis con 3 intercambios'], ['paid', 'Pagos en la app', 'pagos en la app'], ['families', 'Familias por empresas', 'familias por empresas']];
+        // The quarter on screen: today's; the first one before the year starts, the last one after it ends.
+        function plQuarter(p, today) {
+          var qs = p.quarters, now = qs.filter(function (q) { return q.from <= today && today <= q.to; })[0];
+          return now ? { q: now, when: 'now' } : today < qs[0].from ? { q: qs[0], when: 'before' } : { q: qs[qs.length - 1], when: 'after' };
+        }
+        // Each number beside where it should be: goal × days gone by / days of the
+        // quarter. Today is not over, so it does not count as gone by: that way the
+        // review of 15/2 asks for exactly 26, 11 and 4.
+        // Companies go by the rule of the quarter that has one: until the review what
+        // counts is that one said yes; from there the goal is reached by the last day.
+        function plState(p, cur, today) {
+          var q = cur.q, a = (p.actual || {})[q.q] || {}, total = dayDiff(q.from, q.to) + 1, gone = Math.max(0, Math.min(total, dayDiff(q.from, today))), yes = p.companies.filter(function (c) { return c.said_yes_on <= today; }).length;
+          return PL_K.map(function (k) {
+            var key = k[0], goal = q.goals[key], v = Number(a[key]) || 0, exp = Math.round(goal * gone / total), o = { key: key, name: k[1], many: k[2], goal: goal, v: v, yes: yes };
+            if (key === 'families' && q.review) {
+              var rv = q.review.on;
+              if (today < rv && cur.when === 'now') {
+                o.exp = 0; o.st = v || yes ? 'ok' : 'none'; o.word = v || yes ? 'En camino' : 'Todavía ninguna';
+                o.note = yes ? yes + ' ' + plural(yes, 'empresa ya dijo', 'empresas ya dijeron') + ' que sí' : 'el ' + plDay(rv) + ' una tiene que haber dicho que sí';
+                return o;
+              }
+              exp = Math.round(goal * Math.min(1, dayDiff(rv, today) / (dayDiff(rv, q.to) + 1)));
+              o.exp = exp; o.st = v >= exp && (v || yes) ? 'ok' : 'bad';
+              o.note = exp ? 'hoy deberían ser ' + exp + ' · ' + (yes ? yes + ' ' + plural(yes, 'empresa dijo', 'empresas dijeron') + ' que sí' : 'ninguna empresa dijo que sí') : (yes ? yes + ' ' + plural(yes, 'empresa ya dijo', 'empresas ya dijeron') + ' que sí' : 'ninguna empresa dijo que sí');
+            } else {
+              o.exp = exp; o.st = !exp && !v ? 'none' : v >= exp ? 'ok' : 'bad';
+              o.note = 'hoy ' + plural(exp, 'debería', 'deberían') + ' ser ' + exp;
+            }
+            if (cur.when === 'after') { o.exp = goal; o.st = v >= goal ? 'ok' : 'bad'; o.note = 'el trimestre cerró'; }
+            o.word = cur.when === 'after' ? (o.st === 'ok' ? 'Cumplido' : 'No llegó') : { ok: 'En camino', bad: 'Atrasado', none: 'Recién empieza' }[o.st];
+            return o;
+          });
+        }
+        function plLead(cur, sts) {
+          if (cur.when === 'before') return 'El plan arranca el ' + plDay(cur.q.from) + '. Estas son las metas del trimestre.';
+          var W = ['ninguno', 'uno', 'dos', 'tres', 'los cuatro'], by = function (s) { return sts.filter(function (x) { return x.st === s; }); }, ok = by('ok'), bad = by('bad'), none = by('none');
+          var list = function (a) { a = a.map(function (x) { return x.many; }); return a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : a[0]; };
+          if (cur.when === 'after') return 'El año cerró. El último trimestre cumplió ' + (ok.length === 4 ? 'los cuatro números.' : ok.length + ' de cuatro números.');
+          if (!bad.length) return ok.length === 4 ? 'El trimestre viene bien en los cuatro números.' : ok.length ? 'El trimestre viene bien en ' + W[ok.length] + ' de cuatro números. Nada atrasado por ahora.' : 'El trimestre recién empieza.';
+          return (ok.length ? 'El trimestre viene bien en ' + W[ok.length] + ' de cuatro números. ' : 'El trimestre viene atrasado. ') + 'Faltan ' + list(bad) + '.' + (none.length && none[0].key === 'families' ? ' Empresas: todavía ninguna.' : '');
+        }
+        // Which rule applies. From the review day on, with the numbers of that day
+        // (they do not move any more); before, with how the quarter is going today.
+        function plRules(p, cur, sts, today) {
+          var q = cur.q, rv = q.review;
+          if (!rv || !q.rules) return '<div class="card"><div class="pl-ct">Si a mitad del trimestre venimos atrasados</div><p class="quiet" style="margin:6px 0 0">Las reglas del ' + esc(q.name.toLowerCase()) + ' se fijan al arrancar el trimestre.</p></div>';
+          var at = ((p.actual || {})[q.q] || {}).review, done = !!at && today >= rv.on, lack = {}, wd = new Date(rv.on + 'T12:00:00').toLocaleDateString('es-AR', { weekday: 'long' });
+          if (done) { lack = { nidis: at.nidis < rv.goals.nidis, three: at.three < rv.goals.three, paid: at.paid < rv.goals.paid, companies: at.companies < rv.goals.companies }; }
+          else if (cur.when === 'now') sts.forEach(function (x) { lack[x.key] = x.st === 'bad'; });
+          var on = { nidis: lack.nidis, three: !lack.nidis && lack.three, paid: !lack.three && lack.paid, companies: done && lack.companies }, left = dayDiff(today, rv.on);
+          var when = done ? 'Se aplica desde el ' + plDay(rv.on) : left <= 6 ? 'Se aplica el ' + wd + ' si sigue igual' : 'Se aplica el ' + plDay(rv.on) + ' si sigue igual', any = false;
+          var html = '<div class="card"><div class="pl-ct">Si el ' + wd + ' ' + plDay(rv.on) + ' venimos atrasados</div>'
+            + q.rules.map(function (x) { var y = !!on[x.when]; any = any || y; return '<div class="pl-r' + (y ? ' on' : '') + '"><b>' + esc(x.title) + '</b><span>' + esc(x.text) + '</span>' + (y ? '<em>' + when + '</em>' : '') + '</div>'; }).join('');
+          html += '<p class="pl-ft">Ese día tienen que ser ' + rv.goals.nidis + ' nidis, ' + rv.goals.three + ' con 3 intercambios, ' + rv.goals.paid + ' pagos y ' + (rv.goals.companies === 1 ? 'una empresa que dijo' : rv.goals.companies + ' empresas que dijeron') + ' que sí.'
+            + (done ? ' Fueron ' + at.nidis + ', ' + at.three + ', ' + at.paid + ' y ' + at.companies + '.' + (any ? '' : ' No cambia nada.') : '') + '</p></div>';
+          return html;
+        }
+        function plActions(p, today) {
+          var first = weekStart(p.quarters[0].from), now = weekStart(today), started = today >= p.quarters[0].from, wk = addDays(now, PL_WEEK * 7);
+          if (wk < first) { wk = first; }
+          var name = wk === now ? 'Acciones de esta semana' : 'Acciones de la semana', nav = started ? '<span class="pl-wk"><button type="button" data-plwk="-1" aria-label="Semana anterior"' + (wk <= first ? ' disabled' : '') + '>‹</button>' + day12(wk) + ' al ' + day12(addDays(wk, 6)) + '<button type="button" data-plwk="1" aria-label="Semana siguiente"' + (wk >= now ? ' disabled' : '') + '>›</button></span>' : '';
+          return '<div class="card"><div class="pl-ct"><span>' + name + '</span>' + nav + '</div>' + p.actions.map(function (a) {
+            if (!started) return '<div class="pl-a"><span>' + esc(a.label) + '</span><b>' + a.goal + ' por semana</b></div>';
+            var r = p.done.filter(function (x) { return x.week_on === wk && x.kind === a.key; })[0], n = r ? r.done : null, dots = '';
+            for (var i = 0; i < Math.max(a.goal, n || 0) && i < 12; i++) dots += '<i' + (i < (n || 0) ? ' class="f"' : '') + '></i>';
+            var bt = function (to, sign, word) { return '<button type="button" data-plact="' + esc(a.key) + '" data-week="' + wk + '" data-to="' + (to === null ? '' : to) + '" aria-label="' + word + ' ' + esc(a.label) + '"' + (n === null && sign === '−' ? ' disabled' : '') + '>' + sign + '</button>'; };
+            return '<div class="pl-a"><span>' + esc(a.label) + '</span><b' + (n === null ? ' class="none"' : '') + '>' + (n === null ? 'sin cargar' : n + ' de ' + a.goal) + '</b><span class="pl-dots" aria-hidden="true">' + dots + '</span><span class="pl-pm">' + bt(n ? n - 1 : null, '−', 'Uno menos en') + bt((n || 0) + 1, '+', 'Uno más en') + '</span></div>';
+          }).join('') + (started ? '' : '<p class="pl-ft">Se empiezan a contar el ' + plDay(p.quarters[0].from) + '.</p>') + '</div>';
+        }
+        function plCompanies(p, today) {
+          var f = function (label, input, cls) { return '<label class="f' + (cls ? ' ' + cls : '') + '"><span>' + label + '</span>' + input + '</label>'; }, cs = p.companies;
+          return '<div class="card"><div class="pl-ct">Empresas que dijeron que sí</div>'
+            + (cs.length ? cs.map(function (c) {
+                return '<div class="pl-co"><b>' + esc(c.name) + '</b> <button class="link" type="button" data-pldel="plan_company_delete" data-id="' + esc(c.id) + '" data-name="' + esc(c.name) + '">borrar</button><small>dijo que sí el ' + dmyLong(c.said_yes_on + 'T12:00:00') + (c.paid.length ? '' : ' · todavía sin familias pagadas') + '</small>'
+                  + c.paid.map(function (x) { return '<small>' + x.families + ' ' + plural(x.families, 'familia', 'familias') + ' · ' + eur(x.amount_eur) + ' · ' + dmyLong(x.paid_on + 'T12:00:00') + ' <button class="link" type="button" data-pldel="plan_families_delete" data-id="' + esc(x.id) + '" data-name="este pago">borrar</button></small>'; }).join('') + '</div>';
+              }).join('') : '<p class="quiet" style="margin:4px 0 0">Todavía ninguna.</p>')
+            + '<details class="add"><summary>Cargar una empresa que dijo que sí</summary><form class="row mkf" id="plcform">' + f('Empresa', '<input name="name" required maxlength="80" autocomplete="off" />', 'wide') + f('Día del sí', '<input name="said_yes_on" type="date" required value="' + today + '" />') + '<div class="full"><button class="primary" type="submit">Guardar</button></div></form></details>'
+            + (cs.length ? '<details class="add"><summary>Cargar familias pagadas</summary><form class="row mkf" id="plfform">' + f('Empresa', '<select name="company_id">' + cs.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join('') + '</select>', 'wide') + f('Familias', '<input name="families" inputmode="numeric" required autocomplete="off" />') + f('Lo que entró, en €', '<input name="amount_eur" inputmode="decimal" placeholder="0,00" required autocomplete="off" />') + f('Día del pago', '<input name="paid_on" type="date" required value="' + today + '" />') + '<div class="full"><button class="primary" type="submit">Guardar</button></div></form></details>' : '')
+            + '</div>';
+        }
+        // The money, quarter by quarter. A closed quarter shows what came in, with its
+        // goal below; a line typed by hand and not typed yet says so, and then that
+        // quarter has no profit: a sum with a piece missing would be a wrong number.
+        function plMoney(p, today) {
+          var acc = { app: 0, emp: 0, real: 0 }, realOk = true;
+          return p.quarters.map(function (q, i) {
+            var closed = today > q.to, m = (((p.actual || {})[q.q]) || {}).money || {}, o = { q: q, closed: closed, goal: 0, real: 0, missing: 0, cells: {} };
+            p.lines.forEach(function (l) {
+              var g = l.sign * l.t[i], v = null;
+              if (closed) { if (l.source === 'manual') { var k = p.costs.filter(function (c) { return c.quarter === q.q && c.line === l.key; })[0]; v = k ? l.sign * Number(k.amount_eur) : null; } else v = l.sign * (Number(m[l.source]) || 0); }
+              o.cells[l.key] = { goal: g, real: v }; o.goal += g;
+              if (closed) { if (v === null) o.missing++; else o.real += v; }
+              if (l.source === 'empresas') acc.emp += g; else acc.app += g;
+            });
+            if (closed) { if (o.missing) realOk = false; acc.real += o.real; }
+            o.app = acc.app; o.emp = acc.emp; o.acc = closed && realOk ? acc.real : null;
+            return o;
+          });
+        }
+        function plChart(ms, min, W, x0, step, w, cls) {
+          var H = 210, T = 24, max = Math.max.apply(null, ms.map(function (m) { return Math.max(m.app + m.emp, m.acc || 0); }).concat([min])) * 1.1, y = function (v) { return T + H - Math.max(0, v) / max * H; }, out = '';
+          ms.forEach(function (m, i) {
+            var x = x0 + i * step, tot = m.app + m.emp, a = Math.max(0, Math.min(m.app, tot)), ya = y(a), yt = y(tot), gap = a > 0 && tot - a > 0 ? 2 : 0;
+            if (a > 0) out += '<path d="' + barPath(x, y(0), ya, w, tot - a <= 0) + '" fill="var(--c1)"/>';
+            if (tot - a > 0) out += '<path d="' + barPath(x, ya - gap, Math.min(ya - gap - 1, yt), w, true) + '" fill="var(--c2)"/>';
+            if (m.acc !== null) out += '<line x1="' + (x - 7) + '" x2="' + (x + w + 7) + '" y1="' + y(m.acc) + '" y2="' + y(m.acc) + '" stroke="var(--ink)" stroke-width="3"/>';
+            out += '<text x="' + (x + w / 2) + '" y="' + (Math.min(yt, m.acc === null ? yt : y(m.acc)) - 9) + '" text-anchor="middle" class="bl">' + plEur(tot) + '</text><text x="' + (x + w / 2) + '" y="' + (T + H + 20) + '" text-anchor="middle">' + esc(m.q.label) + '</text>'
+              + (m.acc !== null ? '<text x="' + (x + w / 2) + '" y="' + (T + H + 37) + '" text-anchor="middle" class="bl">' + plEur(m.acc) + '</text>' : '')
+              + '<rect class="hit" fill="transparent" x="' + (x - 12) + '" y="' + T + '" width="' + (w + 24) + '" height="' + H + '" data-tip="' + esc(m.q.label + ', acumulado si cumplimos\nPagos en la app, menos los gastos: ' + plEur(m.app) + '\nEmpresas: ' + plEur(m.emp) + (m.acc !== null ? '\nLo real: ' + plEur(m.acc) : '')) + '"/>';
+          });
+          var end = x0 + 3 * step - 10;
+          return '<svg class="pl-ch ' + cls + '" viewBox="0 0 ' + W + ' ' + (ms.some(function (m) { return m.acc !== null; }) ? 285 : 270) + '" role="img" aria-label="Ganancia acumulada por trimestre: ' + ms.map(function (m) { return m.q.label + ' ' + plEur(m.app + m.emp); }).join(', ') + '"><line x1="0" x2="' + W + '" y1="' + (T + H) + '" y2="' + (T + H) + '" stroke="var(--line)"/>' + out
+            + '<line x1="0" x2="' + end + '" y1="' + y(min) + '" y2="' + y(min) + '" stroke="var(--rose)" stroke-dasharray="5 5" stroke-width="1.5"/><text x="0" y="' + (y(min) - 7) + '" class="gl">Mínimo del año: ' + plEur(min) + '</text></svg>';
+        }
+        function plTable(p, ms, today) {
+          var closed = ms.filter(function (m) { return m.closed; }), all = closed.length === ms.length;
+          var cell = function (m, goal, real, miss) {
+            if (!m.closed) return '<td>' + plSigned(goal) + '</td>';
+            return real === null ? '<td class="miss">' + miss + '<small>meta ' + plSigned(goal) + '</small></td>' : '<td class="re">' + plSigned(real) + '<small>meta ' + plSigned(goal) + '</small></td>';
+          };
+          var year = function (goal, real, bad) { return '<td class="y">' + (all && !bad ? plSigned(real) + '<small>meta ' + plSigned(goal) + '</small>' : plSigned(goal)) + '</td>'; };
+          var gt = 0, rt = 0, miss = 0;
+          ms.forEach(function (m) { gt += m.goal; rt += m.real; miss += m.missing; });
+          return '<table class="pl-t"><thead><tr><th></th>' + ms.map(function (m) { return '<th>' + esc(m.q.label) + (m.closed ? ' real' : '') + '</th>'; }).join('') + '<th>' + esc(p.quarters[0].from.slice(0, 4)) + '</th></tr></thead><tbody>'
+            + p.lines.map(function (l) {
+                var g = 0, r = 0, bad = false;
+                return '<tr><th>' + esc(l.label) + '</th>' + ms.map(function (m) { var c = m.cells[l.key]; g += c.goal; if (c.real === null) bad = true; else r += c.real; return cell(m, c.goal, c.real, 'sin cargar'); }).join('') + year(g, r, bad) + '</tr>';
+              }).join('')
+            + '<tr class="tot"><th>Ganancia</th>' + ms.map(function (m) { return cell(m, m.goal, m.missing ? null : m.real, m.missing === 1 ? 'falta un gasto' : 'faltan gastos'); }).join('') + year(gt, rt, miss > 0) + '</tr></tbody></table>';
+        }
+        function plCosts(p, today) {
+          var qs = p.quarters.filter(function (q) { return q.from <= today; }), ls = p.lines.filter(function (l) { return l.source === 'manual'; });
+          if (!qs.length) return '<p class="pl-ft">Los gastos reales se cargan acá desde el ' + plDay(p.quarters[0].from) + '.</p>';
+          var name = {}; ls.forEach(function (l) { name[l.key] = l.label; });
+          return '<details class="add" style="margin-top:10px"><summary>Cargar un gasto real</summary>'
+            + (p.costs.length ? '<p class="quiet" style="margin:8px 0 0">Cargado: ' + p.costs.map(function (c) { return esc(c.quarter.slice(5) + ' · ' + (name[c.line] || c.line)) + ' ' + eur(c.amount_eur); }).join(' · ') + '</p>' : '')
+            + '<form class="row mkf" id="plkform"><label class="f"><span>Trimestre</span><select name="quarter">' + qs.slice().reverse().map(function (q) { return '<option value="' + esc(q.q) + '">' + esc(q.label) + '</option>'; }).join('') + '</select></label><label class="f wide"><span>Gasto</span><select name="line">' + ls.map(function (l) { return '<option value="' + esc(l.key) + '">' + esc(l.label) + '</option>'; }).join('') + '</select></label><label class="f"><span>Total del trimestre, en €</span><input name="amount_eur" inputmode="decimal" placeholder="0,00" autocomplete="off" /></label><div class="full"><button class="primary" type="submit">Guardar</button> <span class="quiet">Reemplaza lo que había. Vacío lo borra.</span></div></form></details>';
+        }
+        function plUsage(p) {
+          return '<div class="card">' + p.usage.map(function (u) {
+            var name = '<span data-tip="' + esc(u.note || '') + '">' + esc(u.label) + '</span>';
+            if (u.used === null || u.used === undefined) return '<div class="pl-u">' + name + '<span class="why">' + esc(u.note || '') + '</span><span class="un">sin medir</span><b></b></div>';
+            var used = Number(u.used), share = used / u.limit * 100, n = used > 0 && used < 10 ? (Math.round(used * 10) / 10).toString().replace('.', ',') : plNum(used), lim = plNum(u.limit);
+            var ticks = [50, 60, 70, 80, 90].map(function (t) { return '<u style="left:' + t + '%"></u>'; }).join('');
+            return '<div class="pl-u">' + name + '<div class="ub' + (share >= 100 ? ' over' : u.step ? ' w' : '') + '"><i style="width:' + (used > 0 ? Math.max(1, Math.min(100, share)).toFixed(1) : 0) + '%"></i>' + ticks + '</div><span class="un">' + (u.unit === 'US$' ? 'US$ ' + n + ' de ' + lim : (u.key === 'daily' ? 'unos ' : '') + n + ' de ' + lim + ' ' + esc(u.unit)) + '</span><b' + (share >= 100 ? ' style="color:#95552f"' : '') + '>' + (share >= 100 ? 'Pasó el límite' : u.step ? 'Aviso del ' + u.step + ' %' : '') + '</b></div>';
+          }).join('') + '</div>';
+        }
+        function tabPlan(d) {
+          var p = d.plan;
+          if (!p || !Array.isArray(p.quarters)) return '<div class="card"><p class="quiet" style="margin:0">Esta parte todavía no está activa en el servidor.</p></div>';
+          var today = todayAms(), cur = plQuarter(p, today), q = cur.q, sts = plState(p, cur, today), ms = plMoney(p, today), real = ms.some(function (m) { return m.acc !== null; });
+          var html = '<p class="pl-lead">' + esc(plLead(cur, sts)) + '</p><p class="pl-sub">' + esc(q.name) + ', del ' + plDay(q.from) + ' al ' + plDay(q.to) + '.' + (cur.when === 'now' ? ' La raya negra marca dónde deberíamos estar hoy.' : '') + '</p><div class="pl-g">'
+            + sts.map(function (x) {
+                if (cur.when === 'before') return '<div class="card"><div class="pl-k">' + x.name + '</div><div class="pl-v">' + x.goal + '<small>de meta</small></div></div>';
+                return '<div class="card"><div class="pl-k">' + x.name + '</div><div class="pl-v">' + x.v + '<small>de ' + x.goal + '</small></div><div class="pl-m ' + x.st + '"><i style="width:' + Math.min(100, x.v / x.goal * 100).toFixed(1) + '%"></i>' + (x.st === 'none' ? '' : '<u style="left:' + Math.min(100, x.exp / x.goal * 100).toFixed(1) + '%"></u>') + '</div><div class="pl-s"><b class="' + x.st + '">' + ({ ok: '● ', bad: '▼ ', none: '○ ' })[x.st] + x.word + '</b><span>' + x.note + '</span></div></div>';
+              }).join('') + '</div>';
+          html += '<div class="pl-two">' + plRules(p, cur, sts, today) + '<div class="pl-col">' + plActions(p, today) + plCompanies(p, today) + '</div></div>';
+          html += '<h2>El año <small>ganancia acumulada, si cumplimos cada trimestre</small></h2><div class="card"><div class="pl-lg"><span><i style="background:var(--c1)"></i>Pagos en la app</span><span><i style="background:var(--c2)"></i>Empresas</span>' + (real ? '<span><i class="real"></i>Lo real</span>' : '') + '</div>' + plChart(ms, Number(p.min_year), 960, 70, 235, 64, 'big') + plChart(ms, Number(p.min_year), 330, 14, 84, 48, 'small') + '</div>';
+          html += '<h2>De dónde sale la plata <small>en euros, por trimestre</small></h2><div class="card"><div class="pl-tw">' + plTable(p, ms, today) + '</div>' + plCosts(p, today) + '</div><p class="pl-ft">Cuando un trimestre termina, su columna pasa a mostrar lo que entró de verdad, con la meta al lado.' + (p.lines_note ? ' ' + esc(p.lines_note) : '') + '</p>';
+          html += '<h2>Gastos por uso <small>avisa al 50 % y después cada 10 %' + (p.usage_push ? ', acá y en el teléfono' : '') + '</small></h2>' + plUsage(p);
+          html += '<details class="nv-more"><summary>Las metas de los cuatro trimestres y cómo se cuenta cada número</summary><div class="card"><div class="pl-tw"><table class="pl-t"><thead><tr><th></th>' + p.quarters.map(function (x) { return '<th>' + esc(x.label) + '</th>'; }).join('') + '<th>' + esc(p.quarters[0].from.slice(0, 4)) + '</th></tr></thead><tbody>'
+            + PL_K.map(function (k) { var t = 0; return '<tr><th>' + k[1] + '</th>' + p.quarters.map(function (x) { t += x.goals[k[0]]; var a = (p.actual || {})[x.q]; return a ? '<td class="re">' + a[k[0]] + '<small>meta ' + x.goals[k[0]] + '</small></td>' : '<td>' + x.goals[k[0]] + '</td>'; }).join('') + '<td class="y">' + t + '</td></tr>'; }).join('')
+            + '</tbody></table></div><p class="pl-ft">Cada trimestre cuenta lo suyo, sin acumular. Nidis nuevos: los que armó gente de afuera, sin pruebas. Con 3 intercambios: los que llegaron al tercero en el trimestre, aunque el nidi sea de antes. Pagos: personas de afuera que pagan por primera vez, ' + (p.count_monthly === false ? 'solo planes anuales' : 'anual o mensual') + '; las renovaciones no suman otra vez. Familias por empresas y acciones: lo que se carga acá. La tabla de plata suma todos los cobros, también los de familia, sin los devueltos.</p></div></details>';
+          return html;
+        }
+        function wirePlan() {
+          if (TAB !== 'plan') return;
+          var each = function (sel, f) { Array.prototype.forEach.call(document.querySelectorAll(sel), f); };
+          // the answer brings the plan recomputed; a later tap's answer wins over an earlier one
+          var send = function (body, btn) {
+            var seq = ++PL_SEQ;
+            if (btn) btn.disabled = true;
+            return api('POST', body).then(function (r) {
+              if (!r.ok) throw new Error(r.error);
+              if (seq !== PL_SEQ) return;
+              EDITING = false;
+              if (r.plan) { DATA.plan = r.plan; render(); } else load();
+            }).catch(function (err) { alert('No se guardó: ' + err.message); if (btn) btn.disabled = false; if (seq === PL_SEQ && !EDITING) load(); });
+          };
+          each('[data-plwk]', function (b) { b.onclick = function () { PL_WEEK = Math.min(0, PL_WEEK + Number(b.getAttribute('data-plwk'))); render(); }; });
+          each('[data-plact]', function (b) {
+            b.onclick = function () {
+              if (EDITING && !confirm('Hay un formulario sin guardar. ¿Seguir igual?')) return;
+              var kind = b.getAttribute('data-plact'), wk = b.getAttribute('data-week'), to = b.getAttribute('data-to'), v = to === '' ? null : Number(to);
+              DATA.plan.done = DATA.plan.done.filter(function (x) { return !(x.week_on === wk && x.kind === kind); }).concat(v === null ? [] : [{ week_on: wk, kind: kind, done: v }]);
+              render();
+              send({ action: 'plan_action', week_on: wk, kind: kind, done: v });
+            };
+          });
+          each('[data-pldel]', function (b) { b.onclick = function () { var co = b.getAttribute('data-pldel') === 'plan_company_delete'; if (!confirm('¿Borrar ' + b.getAttribute('data-name') + (co ? ' y sus familias pagadas?' : '?'))) return; send({ action: b.getAttribute('data-pldel'), id: b.getAttribute('data-id') }, b); }; });
+          var form = function (id, make) {
+            var f = document.getElementById(id);
+            if (f) f.onsubmit = function (e) { e.preventDefault(); var fd = new FormData(f), body = make(function (k) { return String(fd.get(k) || '').trim(); }); if (body) send(body, f.querySelector('button[type=submit]')); };
+          };
+          form('plcform', function (g) { return { action: 'plan_company', name: g('name'), said_yes_on: g('said_yes_on') }; });
+          form('plfform', function (g) {
+            var n = parseCount(g('families')), m = parseEur(g('amount_eur'));
+            if (!n || m === null || isNaN(m)) { alert('Familias: un número entero. Lo que entró: en euros, por ejemplo 829,20.'); return null; }
+            return { action: 'plan_families', company_id: g('company_id'), families: n, amount_eur: m, paid_on: g('paid_on') };
+          });
+          form('plkform', function (g) {
+            var m = parseEur(g('amount_eur'));
+            if (m !== null && isNaN(m)) { alert('El gasto va en euros, por ejemplo 396 o 395,80.'); return null; }
+            return { action: 'plan_cost', quarter: g('quarter'), line: g('line'), amount_eur: m };
+          });
+        }
+
         // ── Avisos al teléfono (2026-11-18, Maru: "hq me puede mandar mensajes?")
         // The HQ opened from the home-screen icon subscribes to Web Push;
         // hq-notify sends a new nidi, the other home in and a payment.
@@ -2302,7 +2561,7 @@
             resumen: function (d, st, s) { return tabPortada(d, st, s, famWait); },
             ov_antes: function () { var args = arguments; RS_SLIM = true; var old = tabResumen.apply(null, args); RS_SLIM = false; return old + '<h2>Board</h2>' + tabBoard.apply(null, args); },
             tests: function (d, st) { return tlDue(d, st, todayAms()) + tabBitacora(d, false); }, tests_arch: function (d) { return tabBitacora(d, true); },
-            carga: tabCarga, redes: tabRedes, so_antes: tabSocial, errores: tabErrores, contactos: tabContactos, meses: tabMeses,
+            plan: tabPlan, carga: tabCarga, redes: tabRedes, so_antes: tabSocial, errores: tabErrores, contactos: tabContactos, meses: tabMeses,
             plata: function (d, st, s) { return nuevosSection(d, st, 'plata') + goal30Card(d, s) + '<details class="nv-more"><summary>Detalle: todas las suscripciones, gifts y paywall</summary>' + tabIng(d, st, s) + '</details>'; },
             // 27/11 (HQ limpio, stage 2b): one row per origin; Web y tiendas folded at the foot
             llegar: function (d, st, s, gr, ser) { return tabCanales(d) + '<details class="nv-more" id="ch-web"><summary>Web y tiendas: visitas a la web, fichas de App Store y Google Play, búsquedas</summary>' + mvCtl() + (famWait ? '<p class="quiet" style="margin:0 2px 10px">Cargando «Con familia»… Mientras tanto se ven los números de Externos.</p>' : '') + tabAdq(d, st, s, gr, ser, 'llegar') + '</details>'; },
@@ -2335,6 +2594,7 @@
           wireTeams();
           wireSocial();
           wireCarga();
+          wirePlan();
           wirePortada();
           wireTests();
           wireOverview();
