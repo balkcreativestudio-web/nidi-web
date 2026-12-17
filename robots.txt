@@ -3,5 +3,6 @@ Allow: /
 Disallow: /join/
 Disallow: /abrir/
 Disallow: /parar/
+Disallow: /baja/
 
 Sitemap: https://nidi.life/sitemap.xml
