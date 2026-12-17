@@ -10,11 +10,11 @@ and, until 2026-11-23, carried the home page's preview, the honey orb on
 cream with phrase A in the inviter's language.
 
 Since 2026-11-23 (Maru: "La genérica") both pages carry ONE preview that
-reads the same whoever receives it: the wordmark alone on the honey orb
-(assets/og-join.png), the title "Nidi" and one line in both languages.
-The preview used to follow the inviter's language, and in 3 of 9 complete
-families the other home used Nidi in the other language. The home pages
-(/ and /es/) have their own, share.png: the wordmark on plain Ink.
+reads the same whoever receives it: the wordmark alone, the title "Nidi"
+and one line in both languages. The preview used to follow the inviter's
+language, and in 3 of 9 complete families the other home used Nidi in the
+other language. Since 2026-12-17 the picture is assets/share.png, the
+wordmark on plain Ink, the same one the rest of the site uses.
 
 The page itself is 404.html, unchanged: its script reads the code from
 ?c= and the language from /join/es/. Edit 404.html, never the two copies,
@@ -29,7 +29,7 @@ ROOT = os.path.join(os.path.dirname(__file__), '..')
 # locale differ: the page still greets in the language of its path.
 TITLE = 'Nidi'
 DESC = 'Para familias que viven lejos. For families who live far apart.'
-IMAGE = 'https://nidi.life/assets/og-join.png'
+IMAGE = 'https://nidi.life/assets/share.png'
 
 PAGES = {
     'en': dict(
