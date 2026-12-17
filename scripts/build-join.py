@@ -14,7 +14,7 @@ reads the same whoever receives it: the wordmark alone on the honey orb
 (assets/og-join.png), the title "Nidi" and one line in both languages.
 The preview used to follow the inviter's language, and in 3 of 9 complete
 families the other home used Nidi in the other language. The home pages
-(/ and /es/) keep og-en.png and og-es.png with the phrase.
+(/ and /es/) have their own, share.png: the wordmark on plain Ink.
 
 The page itself is 404.html, unchanged: its script reads the code from
 ?c= and the language from /join/es/. Edit 404.html, never the two copies,
