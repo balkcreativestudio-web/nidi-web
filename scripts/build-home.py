@@ -61,14 +61,14 @@ TEMPLATE = r'''<!doctype html>
     <meta property="og:title" content="@@TITLE@@" />
     <meta property="og:description" content="@@DESC@@" />
     <meta property="og:url" content="https://nidi.life@@PATH@@" />
-    <meta property="og:image" content="https://nidi.life/assets/og.png" />
+    <meta property="og:image" content="https://nidi.life/assets/share.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="@@OGALT@@" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="@@TITLE@@" />
     <meta name="twitter:description" content="@@DESC@@" />
-    <meta name="twitter:image" content="https://nidi.life/assets/og.png" />
+    <meta name="twitter:image" content="https://nidi.life/assets/share.png" />
     <meta name="p:domain_verify" content="193c94ba4e70e3d617a628a346d17bf1" />
     <meta name="business-profile-verification" content="Rc4_A5kZysMCWrzPucWZdGg9H9n92X_Nn0KqBCVWFAE">
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
@@ -1076,12 +1076,12 @@ META = {
     'en': dict(
         title='Nidi: Long Distance Family app, for families far apart',
         desc='The app for families who live far apart. Voices, photos, videos and small things to do together with grandparents, aunts and uncles. For kids 0 to 6.',
-        og_locale='en_GB', og_alt='Nidi: Grow close. From anywhere.',
+        og_locale='en_GB', og_alt='nidi',
         path='/', privacy='/privacy/', terms='/terms/', support='/support/'),
     'es': dict(
         title='Nidi: familia a distancia. La app para familias que viven lejos',
         desc='La app para familias que viven lejos. Voces, fotos, videos y cosas simples para hacer juntos con abuelos y tíos. Para niños de 0 a 6 años.',
-        og_locale='es_AR', og_alt='Nidi: Crece cerca. Desde donde estés.',
+        og_locale='es_AR', og_alt='nidi',
         path='/es/', privacy='/privacidad/', terms='/terminos/', support='/soporte/'),
 }
 
