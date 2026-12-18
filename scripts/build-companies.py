@@ -47,7 +47,6 @@ T = {
         steps=[
             ("You write to us", "Tell us how many families with kids 0 to 6 move each year. We send you the pilot proposal."),
             ("You hand over the links", "One per family. Each family signs up, gets their year and invites the home far away."),
-            ("We review it together", "After 90 days we look at how many families used it and what they think, and decide what comes next."),
         ],
         end="Tell us about your&nbsp;<em>company.</em>",
         subject="Nidi%20for%20companies",
@@ -82,7 +81,6 @@ T = {
         steps=[
             ("Nos escribes", "Cuéntanos cuántas familias con niños de 0 a 6 años se mudan por año. Te enviamos la propuesta del piloto."),
             ("Entregas los links", "Uno por familia. Cada una se anota, recibe su año e invita al hogar que está lejos."),
-            ("Lo evaluamos juntos", "A los 90 días vemos cuántas familias lo usaron y qué opinan, y decidimos cómo seguir."),
         ],
         end="Cuéntanos de tu&nbsp;<em>empresa.</em>",
         subject="Nidi%20para%20empresas",
@@ -256,7 +254,7 @@ def page(lang):
     <meta property="og:title" content="{t["title"]}" />
     <meta property="og:description" content="{t["desc"]}" />
     <meta property="og:url" content="{url}" />
-    <meta property="og:image" content="https://nidi.life/assets/og-{lang}.png" />
+    <meta property="og:image" content="https://nidi.life/assets/share.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
