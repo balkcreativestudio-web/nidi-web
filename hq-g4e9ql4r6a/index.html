@@ -3629,7 +3629,7 @@
           var min = w.secs < 60 ? [w.secs, 's'] : [Math.round(w.secs / 60), 'min'];
           if (!w.calls) {
             html += '<p class="rm-head">' + (all.ever ? 'Ninguna llamada en los últimos ' + range + ' días.' : VIEW === 'with_family' ? 'Todavía no hay llamadas.' : 'Todavía no hay llamadas de familias de afuera.') + '</p>'
-              + (all.ever ? '' : '<p class="quiet" style="margin:-4px 2px 14px">La llamada llega con la versión 1.0.5 de la app.' + (VIEW === 'with_family' ? '' : ' Las pruebas de la familia están en «Con familia».') + '</p>');
+              + (all.ever ? '' : '<p class="quiet" style="margin:-4px 2px 14px">La llamada está en la app desde la versión 1.0.5, que salió el 22/12.' + (VIEW === 'with_family' ? '' : ' Las pruebas de la familia están en «Con familia».') + '</p>');
           } else {
             var rest = LL_HOW.slice(1).filter(function (h) { return how[h[0]]; }).map(function (h) { return how[h[0]] + ' ' + ({ declined: plural(how.declined, 'rechazada', 'rechazadas'), missed: 'sin atender', cancelled: plural(how.cancelled, 'cancelada', 'canceladas') })[h[0]]; });
             if (how.open) rest.push(how.open + ' en curso');
