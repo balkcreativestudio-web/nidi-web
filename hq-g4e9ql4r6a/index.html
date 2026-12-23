@@ -425,6 +425,16 @@
       .pa-h { display:grid; grid-template-columns:repeat(24,1fr); gap:2px; align-items:end; height:90px; }
       .pa-h i { background:var(--olive); border-radius:2px 2px 0 0; }
       .pa-hl { display:flex; justify-content:space-between; font-size:11px; color:var(--ink3); margin-top:4px; }
+      /* Llamadas (2026-12-18) */
+      .ll-k { grid-template-columns:repeat(4,minmax(0,1fr)); }
+      .ll-ln { display:grid; grid-template-columns:minmax(0,1fr) 120px 32px; gap:12px; align-items:center; padding:9px 0; border-bottom:1px solid var(--line2); }
+      .ll-ln:last-child { border-bottom:0; }
+      .ll-ln div { height:8px; border-radius:4px; background:var(--line2); overflow:hidden; } .ll-ln i { display:block; height:100%; border-radius:4px; background:var(--olive); }
+      .ll-ln .num { text-align:right; }
+      @media (max-width:640px) {
+        .ll-k { grid-template-columns:repeat(2,minmax(0,1fr)); } .ll-ln { grid-template-columns:minmax(0,1fr) 80px 28px; }
+        .ll-t th { font-size:10px; letter-spacing:.02em; padding:6px 4px; } .ll-t td { padding:9px 4px; }
+      }
       .tabs button small { display:block; font-size:10.5px; color:var(--ink3); font-weight:300; letter-spacing:.02em; margin-top:1px; }
       .tabs button[aria-selected="true"] small { color:var(--ink2); }
       .legend { display:flex; flex-wrap:wrap; gap:6px; margin:-4px 0 14px; }
@@ -1298,7 +1308,7 @@
         // On a phone a wide table reads as one block per row (see the CSS).
         function stackTables(root) {
           Array.prototype.forEach.call(root.querySelectorAll('table'), function (t) {
-            if (t.classList.contains('mk') || t.classList.contains('tt-table') || t.classList.contains('ov-ev') || t.classList.contains('pl-t') || t.closest('details')) return;
+            if (t.classList.contains('mk') || t.classList.contains('tt-table') || t.classList.contains('ov-ev') || t.classList.contains('pl-t') || t.classList.contains('ll-t') || t.closest('details')) return;
             var head = t.querySelector('thead tr') || t.querySelector('tr');
             if (!head) return;
             var names = Array.prototype.map.call(head.children, function (c) { return c.tagName === 'TH' ? c.textContent.trim() : null; });
@@ -1324,7 +1334,7 @@
         var OLD_TAB = { fam: ['usar', 'fam'], uso: ['usar', 'uso'], ret: ['usar', 'ret'], prod: ['usar'], adq: ['llegar', 'web'], mkt: ['llegar'], social: ['redes'], board: ['resumen'],
                         cambios: ['tests'], design: ['tests'], ing: ['plata'], fin: ['plata'] };
         // 27/11: Acquisition is one table by origin; Web y tiendas folds at its foot.
-        var SUBS = { usar: [['fam', 'Familias'], ['uso', 'Uso'], ['ret', 'Vuelven'], ['avisos', 'Avisos']] };
+        var SUBS = { usar: [['fam', 'Familias'], ['uso', 'Uso'], ['ret', 'Vuelven'], ['avisos', 'Avisos'], ['llamadas', 'Llamadas']] };
         var SUB = {};
         try { SUB = JSON.parse(localStorage.getItem('nidi-hq-sub') || '{}') || {}; } catch (e) {}
         if (OLD_TAB[TAB]) { if (OLD_TAB[TAB][1]) SUB[OLD_TAB[TAB][0]] = OLD_TAB[TAB][1]; TAB = OLD_TAB[TAB][0]; }
@@ -2566,7 +2576,7 @@
             // 27/11 (HQ limpio, stage 2b): one row per origin; Web y tiendas folded at the foot
             llegar: function (d, st, s, gr, ser) { return tabCanales(d) + '<details class="nv-more" id="ch-web"><summary>Web y tiendas: visitas a la web, fichas de App Store y Google Play, búsquedas</summary>' + mvCtl() + (famWait ? '<p class="quiet" style="margin:0 2px 10px">Cargando «Con familia»… Mientras tanto se ven los números de Externos.</p>' : '') + tabAdq(d, st, s, gr, ser, 'llegar') + '</details>'; },
             entrar: function (d, st, s, gr, ser) { return tabAdq(d, st, s, gr, ser, 'entrar'); },
-            usar: function () { return usarGoal() + subNav('usar') + ({ fam: tabFamAll, uso: tabUso, ret: tabRet, avisos: tabAvisos })[subOf('usar')].apply(null, arguments); }
+            usar: function () { return usarGoal() + subNav('usar') + ({ fam: tabFamAll, uso: tabUso, ret: tabRet, avisos: tabAvisos, llamadas: tabLlamadas })[subOf('usar')].apply(null, arguments); }
           };
           HID_SEEN = []; HID_N = {};
           html += (TAB === 'resumen' ? ovTop(d) : '') + roomHead(TAB) + (ROOMS[TAB] || tabResumen)(d, st, s, gr, ser, prev) + hidFold();
@@ -3594,6 +3604,63 @@
             + '</div>'
             + card('Quién recibe cuántos', 'Avisos para volver (te dejó algo, reactivación, la casa de lejos empieza, volver a empezar) en 14 días. Sin respuesta: los que recibió desde la última vez que compartió. La regla es máximo 2, con 48 h entre uno y otro.', (p.nudged || []).length ? '<div class="tablewrap"><table><tr><th>Persona</th><th class="num">Recibió</th><th class="num">Abrió</th><th class="num">Sin respuesta</th><th>Último</th></tr>'
                 + p.nudged.map(function (r) { return '<tr><td>' + esc(r.name || '?') + '</td><td class="num">' + r.received + '</td><td class="num">' + r.opened + '</td><td class="num">' + r.unanswered + (r.unanswered >= 2 ? ' <span class="ar-pill wait">tope</span>' : '') + '</td><td class="quiet">' + esc(agoWord(r.last)) + '</td></tr>'; }).join('') + '</table></div>' : '<p class="quiet">Nadie recibió avisos para volver en 14 días.</p>');
+          return html;
+        }
+        // ── Llamadas (2026-12-18, Maru: «minutos usados, si hay bugs, si dejan la
+        // foto»; the sketch she approved that day). Everything is read from
+        // d.calls (hq_calls() in nidi-app, migration 20261218150000), for the view
+        // and the days of the header. A photo of a call counts here and no longer
+        // among the moments.
+        var LL_HOW = [['answered', 'Atendida'], ['declined', 'Rechazada'], ['missed', 'Nadie atendió'], ['cancelled', 'Cancelada por quien llamó']];
+        var LL_SRC = [['activity', 'Una actividad'], ['leave_something', 'Dejar algo'], ['meet_card', 'La tarjeta del próximo encuentro']];
+        var LL_STEP = { call_out: 'Llamar', call_in: 'Atender', call_live: 'Durante la llamada', call_photo: 'La foto', call_watch: 'Ver si hay una llamada' };
+        var LL_WHAT = { start: 'No empezó', load_people: 'No cargó a quién llamar', ring_again: 'No se pudo avisar de nuevo', ringback: 'No sonó el tono', answer: 'No se pudo atender', decline: 'No se guardó «Ahora no»', call_state: 'No se pudo leer el estado',
+                        create_call_object: 'No se pudo preparar el video', join: 'No se pudo entrar', camera: 'La cámara', room: 'Se cortó', flip_camera: 'No se pudo girar la cámara', photo_signal: 'No llegó el aviso de la foto', end: 'No se guardó el final',
+                        frame: 'No se pudo tomar la foto', upload: 'No se subió', save: 'No se guardó', load_other: 'No cargó la del otro hogar', sign_other: 'No cargó la del otro hogar', my_incoming_call: 'La consulta no respondió' };
+        function llSecs(n) { n = Number(n) || 0; return Math.floor(n / 60) + ':' + ('0' + n % 60).slice(-2); }
+        function llWhen(iso) { return new Date(iso).toLocaleString('es-AR', { timeZone: 'Europe/Amsterdam', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).replace(',', ''); }
+        function llWeek(iso) { var a = new Date(iso + 'T12:00:00'), b = new Date(a); b.setDate(b.getDate() + 6); return a.getDate() + (a.getMonth() === b.getMonth() ? '' : '/' + (a.getMonth() + 1)) + ' al ' + b.getDate() + '/' + (b.getMonth() + 1); }
+        function llLine(label, n, tot) { return '<div class="ll-ln"><span>' + esc(label) + '</span><div><i style="width:' + pct(n, tot) + '%"></i></div><span class="num">' + n + '</span></div>'; }
+        function tabLlamadas(d) {
+          var all = d.calls && d.calls[VIEW], w = all && all.windows && all.windows[String(range)];
+          if (!w) return '<div class="card"><p class="quiet" style="margin:0">Las llamadas todavía no se pueden leer. Tocá «actualizar»; si sigue igual, falta activarlas en el servidor.</p></div>';
+          var how = w.how || {}, src = w.source || {}, fails = w.fails || [], locks = w.locks || {}, html = '';
+          var nf = fails.reduce(function (t, f) { return t + f.n; }, 0), lastF = fails.map(function (f) { return f.last; }).sort().pop();
+          var min = w.secs < 60 ? [w.secs, 's'] : [Math.round(w.secs / 60), 'min'];
+          if (!w.calls) {
+            html += '<p class="rm-head">' + (all.ever ? 'Ninguna llamada en los últimos ' + range + ' días.' : VIEW === 'with_family' ? 'Todavía no hay llamadas.' : 'Todavía no hay llamadas de familias de afuera.') + '</p>'
+              + (all.ever ? '' : '<p class="quiet" style="margin:-4px 2px 14px">La llamada está en la app desde la versión 1.0.5, que salió el 22/12.' + (VIEW === 'with_family' ? '' : ' Las pruebas de la familia están en «Con familia».') + '</p>');
+          } else {
+            var rest = LL_HOW.slice(1).filter(function (h) { return how[h[0]]; }).map(function (h) { return how[h[0]] + ' ' + ({ declined: plural(how.declined, 'rechazada', 'rechazadas'), missed: 'sin atender', cancelled: plural(how.cancelled, 'cancelada', 'canceladas') })[h[0]]; });
+            if (how.open) rest.push(how.open + ' en curso');
+            html += '<p class="rm-head">' + w.nidis + ' ' + plural(w.nidis, 'nidi hizo llamadas', 'nidis se llamaron') + '. ' + plural(w.answered, 'Se atendió', 'Se atendieron') + ' ' + w.answered + ' de ' + w.calls + ' ' + plural(w.calls, 'llamada', 'llamadas')
+              + (w.answered ? (w.both_photos ? ' y en ' + w.both_photos + ' quedaron las dos fotos.' : ' y en ninguna quedaron las dos fotos.') : '.') + '</p>'
+              + '<div class="kpis ll-k">'
+              + tile('Atendidas', 'De las llamadas de estos días, cuántas atendió el otro hogar.', w.answered, 'de ' + w.calls, rest.join(' · '))
+              + tile('Minutos hablados', 'Desde que el otro hogar atiende hasta que se corta. Daily los cobra por persona: cuenta el doble.', min[0], min[1], w.answered ? 'promedio ' + (w.secs_avg < 60 ? w.secs_avg + ' s' : llSecs(w.secs_avg)) + ' · la más larga ' + llSecs(w.secs_max) : '')
+              + tile('Quedaron las dos fotos', 'Cada hogar puede dejar una foto por llamada. Acá cuentan las llamadas atendidas en las que quedaron las dos. No se suman a los momentos.', w.both_photos, 'de ' + w.answered, w.one_photo ? 'en ' + w.one_photo + ' quedó una sola' : 'de las atendidas')
+              + tile('Fallos', 'Cada vez que algo de la llamada no anduvo. El detalle está más abajo. Una misma llamada puede tener varios.', nf, '', lastF ? 'el último, ' + llWhen(lastF) : 'ninguno en ' + range + ' días')
+              + '</div><div class="two" style="margin-top:10px">'
+              + card('Cómo terminó cada llamada', '', LL_HOW.map(function (h) { return llLine(h[1], how[h[0]] || 0, w.calls); }).join('') + (how.open ? llLine('En curso', how.open, w.calls) : ''))
+              + card('Desde dónde se llamó', '', LL_SRC.map(function (h) { return llLine(h[1], src[h[0]] || 0, w.calls); }).join('')) + '</div>';
+          }
+          if (all.ever) {
+            html += '<h2>Semana por semana</h2><div class="card"><table class="ll-t"><tr><th>Semana</th><th class="num">Nidis</th><th class="num">Llamadas</th><th class="num">Atendidas</th><th class="num">Min</th><th class="num">Fotos</th></tr>'
+              + (all.weeks || []).map(function (k) { return '<tr><td>' + llWeek(k.from) + '</td><td class="num">' + k.nidis + '</td><td class="num">' + k.calls + '</td><td class="num">' + k.answered + '</td><td class="num">' + llSecs(k.secs) + '</td><td class="num">' + k.both_photos + '</td></tr>'; }).join('')
+              + '</table><p class="foot">Fotos: llamadas en las que quedaron las dos.' + (w.secs ? ' Para Daily los minutos cuentan dobles, porque son dos personas: ' + Math.round(w.secs * 2 / 60) + ' en estos ' + range + ' días.' : '') + ' El límite del mes está en Plan 2027 → Gastos por uso.</p></div>';
+          }
+          if (all.ever || nf) {
+            html += '<h2>Fallos <small>últimos ' + range + ' días, por paso</small></h2><div class="card">' + (nf ? '<table class="ll-t"><tr><th>Paso</th><th>Qué falló</th><th class="num">Veces</th><th>Última</th></tr>'
+              + fails.map(function (f) { return '<tr><td>' + esc(LL_STEP[f.screen] || f.screen) + '</td><td>' + esc(LL_WHAT[f.what] || f.what) + '<br><span class="quiet" style="overflow-wrap:anywhere">' + esc(f.reason || 'sin motivo guardado') + '</span></td><td class="num">' + f.n + '</td><td>' + llWhen(f.last) + '</td></tr>'; }).join('') + '</table>'
+              : '<p class="quiet" style="margin:0">Ninguno.</p>') + '</div>';
+          }
+          if (all.ever) {
+            var nl = Object.keys(locks).reduce(function (t, k) { return t + locks[k]; }, 0), L = [];
+            if (locks.ready) L.push(locks.ready + ' al empezar la llamada');
+            if (locks.timer) L.push(locks.timer + ' se volvió a bloquear sola');
+            if (locks.button) L.push(locks.button + ' con el botón');
+            html += '<h2>Bloquear pantalla</h2><div class="card"><p style="margin:0">' + (nl ? 'Se bloqueó ' + nl + ' ' + plural(nl, 'vez', 'veces') + (L.length ? ': ' + L.join(', ').replace(/, ([^,]*)$/, ' y $1') : '') + '.' : 'No se usó en estos ' + range + ' días.') + '</p><p class="foot">La app no guarda en qué llamada fue, por eso va el total y no «en cuántas llamadas».</p></div>';
+          }
           return html;
         }
         function tabFamAll(d, st, s) { return famTable(s.nidis, s.money || {}) + tabFam(d, st, s); }
