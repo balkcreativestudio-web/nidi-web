@@ -3182,7 +3182,9 @@
         var TL_PENDING = null; // «cerrar o corregir» from a row
         function tlRows(d) { var all = d.changes; return all ? ((VIEW === 'with_family' && all.with_family) ? all.with_family : (all.outside || [])).slice() : null; }
         function tlLayer(c) { return c.layer || (/^ad-/.test(c.slug || '') ? 'pauta' : /^seo-/.test(c.slug || '') ? 'web' : c.topic === 'avisos' ? 'mensajes' : c.topic === 'precio' ? 'precio' : c.topic === 'web' || c.topic === 'tiendas' ? 'web' : 'producto'); }
-        function tlClosed(c) { return !!(c.verdict || c.decision === 'escalar' || c.decision === 'pausar'); }
+        // a test closed for lack of data has a closing date and no decision (28/12)
+        function tlClosed(c) { return !!(c.verdict || c.decision === 'escalar' || c.decision === 'pausar' || (c.closed_on && c.decision !== 'seguir')); }
+        function tlEnd(c) { return TL_VERDICT[c.verdict] || ['flat', /^sin datos/i.test(c.reading || '') ? 'Sin datos' : 'Cerrado']; }
         function tlDecide(c) { return c.decision === 'seguir' && c.decision_until ? c.decision_until : (c.decide || c.decide_on || null); }
         function tlGroup(c, today) {
           if (tlClosed(c)) return c.closed_on && c.closed_on >= addDays(today, -14) ? 'closed' : 'old';
@@ -3217,7 +3219,7 @@
             var on = c.closed_on ? ' · ' + day12(c.closed_on) : '';
             if (c.decision === 'escalar') return chPill('good', 'Queda' + on);
             if (c.decision === 'pausar') return chPill('flat', 'No se sigue' + on);
-            var v = TL_VERDICT[c.verdict] || ['flat', 'Cerrado'];
+            var v = tlEnd(c);
             return chPill(v[0], (c.status_label || v[1]) + on);
           }
           var dd = tlDecide(c);
@@ -3266,7 +3268,7 @@
           var lead = due.length ? plural(due.length, 'Un test espera', due.length + ' tests esperan') + ' tu decisión' + (run.length ? ' y ' + run.length + ' ' + plural(run.length, 'sigue', 'siguen') + ' corriendo' : '') + '.' : run.length ? plural(run.length, 'Un test corriendo', run.length + ' tests corriendo') + '. El próximo se decide el ' + ovDm(tlDecide(run[0])) + '.' : 'No hay tests corriendo.';
           return '<p class="lead">' + lead + '</p>' + tlDue(d, today)
             + '<h2>Corriendo <small>' + run.length + '</small></h2><div class="card t">' + (run.length ? '<table class="hq"><thead><tr><th>Qué probamos</th><th>Regla</th><th class="n">Decide</th></tr></thead><tbody>' + run.map(function (c) { return '<tr><td><b>' + esc(c.title) + '</b>' + tlDetail(c) + '</td><td>' + esc(c.cut_rule) + '</td><td class="n">' + ovDm(tlDecide(c)) + '</td></tr>'; }).join('') + '</tbody></table>' : '<p class="quiet" style="padding:8px">Ninguno.</p>') + '</div>'
-            + (last.length ? '<h2>Últimos cerrados</h2><div class="card t"><table class="hq tc"><thead><tr><th>Qué probamos</th><th>Resultado</th><th class="n">Decisión</th></tr></thead><tbody>' + last.map(function (c) { return '<tr><td>' + esc(c.title) + '<small>' + ovDm(c.closed_on) + '</small></td><td>' + tlResult(c) + '</td><td class="n">' + (c.decision === 'escalar' ? 'Queda' : c.decision === 'pausar' ? 'No se sigue' : esc((TL_VERDICT[c.verdict] || ['', 'Cerrado'])[1])) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '')
+            + (last.length ? '<h2>Últimos cerrados</h2><div class="card t"><table class="hq tc"><thead><tr><th>Qué probamos</th><th>Resultado</th><th class="n">Decisión</th></tr></thead><tbody>' + last.map(function (c) { return '<tr><td>' + esc(c.title) + '<small>' + ovDm(c.closed_on) + '</small></td><td>' + tlResult(c) + '</td><td class="n">' + (c.decision === 'escalar' ? 'Queda' : c.decision === 'pausar' ? 'No se sigue' : esc(tlEnd(c)[1])) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '')
             + '<h2>Más detalle</h2>' + fold('testform', 'Abrir o corregir un test', '', null, function () { return tlForms(d); })
             + '<p class="q-ft">Los cerrados antes' + (G.notest.length ? ' y ' + G.notest.length + ' sin regla o sin fecha' : '') + ' están en el Archivo: <button class="link" type="button" data-tab="tests_arch">tests viejos</button>.</p>';
         }
