@@ -542,6 +542,7 @@
       table.hq td small { display:block; font-size:12.5px; color:var(--ink2); margin-top:1px; }
       table.hq td small.warn { color:var(--rose); } table.hq td small.meh { color:#8a6417; }
       table.wk .n { width:12%; } table.wk .n:last-child { font-weight:500; }
+      table.fam .n + td, table.fam .n + th { padding-left:18px; }
       table.tc td:first-child { width:38%; }
       .og-s td:first-child { padding-left:14px !important; color:var(--ink2); }
       .fam-b { border:0; background:none; padding:0; margin:0; font:inherit; font-weight:500; color:var(--ink); text-align:left; cursor:pointer; text-decoration:underline; text-decoration-color:var(--ink3); text-decoration-thickness:1px; text-underline-offset:3px; }
@@ -571,8 +572,8 @@
         .lead { font-size:19px; } .card.t { padding:4px 12px; }
         table.hq { font-size:13.5px; }
         table.wk th:nth-child(2), table.wk td:nth-child(2), table.wk th:nth-child(3), table.wk td:nth-child(3) { display:none; } table.wk .n { width:auto; }
-        table.fam tr:not(.fam-open) > :nth-child(n+4) { display:none; }
-        table.fam .stp { padding:3px 7px; gap:4px; font-size:11.5px; } table.fam td:nth-child(3) { white-space:nowrap; } table.fam td:first-child { width:36%; }
+        table.fam tr:not(.fam-open) > :nth-child(n+5) { display:none; }
+        table.fam .stp { padding:3px 7px; gap:4px; font-size:11.5px; } table.fam td:nth-child(4) { white-space:nowrap; } table.fam th { white-space:normal; } table.fam th:nth-child(3) { width:40px; } table.fam td .stp { white-space:normal; border-radius:12px; line-height:1.25; } table.fam .n + td, table.fam .n + th { padding-left:12px; padding-right:0; }
         table.tc td.n { white-space:normal; }
         table.or th:nth-child(5), table.or td:nth-child(5) { display:none; }
         table.hq .n { padding-left:6px; } .or th { hyphens:auto; }
@@ -1360,8 +1361,8 @@
           return (s.nidis || []).map(function (n) {
             var pa = mvPerson(ppl, n.a, n.b || n.invitee || null), pb = n.b ? mvPerson(ppl, n.b, n.a) : null;
             var opened = Math.max(pa ? Date.parse(pa.last_open) || 0 : 0, pb ? Date.parse(pb.last_open) || 0 : 0);
-            return { n: n, id: ids[n.created_at] || null, opened: opened, sent: Date.parse(n.last_moment) || 0, state: famSt(n, opened) };
-          }).sort(function (x, y) { return FAM_ORD.indexOf(x.state) - FAM_ORD.indexOf(y.state) || y.opened - x.opened; });
+            return { n: n, id: ids[n.created_at] || null, opened: opened, sent: Date.parse(n.last_moment) || 0, days: Number(n.days_14d) || 0, total: (Number(n.moments) || 0) + (Number(n.notes) || 0), state: famSt(n, opened) };
+          }).sort(function (x, y) { return y.days - x.days || y.sent - x.sent || y.opened - x.opened; }); // by use (Maru, 1/1): days of the last 14 with something sent, then who sent last
         }
         function famAgo(t) { var n = t ? dayDiff(ams(new Date(t).toISOString()), todayAms()) : null; return n == null ? 'nunca' : n <= 0 ? 'hoy' : n === 1 ? 'ayer' : 'hace ' + n + ' días'; }
         function famPlan(n, m) {
@@ -1383,9 +1384,9 @@
             var body = MV.busy === r.id ? '<p class="quiet">Cargando el recorrido…</p>' : MV.err ? '<p class="warn">' + esc(MV.err) + '</p>' : MV.cache[r.id] ? mvTimeline(MV.cache[r.id]) : '';
             return '<tr class="fam-open"><td colspan="' + cols + '">' + body + '</td></tr>';
           };
-          var html = viewCtl(famWait) + '<p class="lead">' + lead + '</p><h2>Completas <small>' + full.length + ' · tocá una para ver su recorrido</small></h2><div class="card t"><table class="hq fam"><thead><tr><th>Familia</th><th>Estado</th><th>Mandó algo</th><th>Entró</th><th>Plan</th></tr></thead><tbody>'
-            + (full.map(function (r) { var S = FAM_ST[r.state]; return '<tr><td>' + name(r, esc(r.n.a) + ' + ' + esc(r.n.b || r.n.invitee || 'el otro hogar')) + '</td><td><span class="stp ' + S[0] + '">' + S[1] + '</span></td><td>' + famAgo(r.sent) + '</td><td>' + famAgo(r.opened) + '</td><td>' + esc(famPlan(r.n, m)) + '</td></tr>' + more(r, 5); }).join('') || '<tr><td colspan="5" class="quiet">Todavía ninguna.</td></tr>')
-            + '</tbody></table></div><p class="q-ft">El estado mira siempre los últimos 7 días y es el mismo en toda la HQ. «Mandó algo» cuenta momentos y notas. «Prueba, 1 de 3»: la prueba termina cuando los dos hogares llegan a 3 intercambios.</p>';
+          var html = viewCtl(famWait) + '<p class="lead">' + lead + '</p><h2>Completas <small>' + full.length + ' · de más a menos uso · tocá una para ver su recorrido</small></h2><div class="card t"><table class="hq fam"><thead><tr><th>Familia</th><th>Estado</th><th class="n">Días de uso</th><th>Mandó algo</th><th class="n">En total</th><th>Entró</th><th>Plan</th></tr></thead><tbody>'
+            + (full.map(function (r) { var S = FAM_ST[r.state]; return '<tr><td>' + name(r, esc(r.n.a) + ' + ' + esc(r.n.b || r.n.invitee || 'el otro hogar')) + '</td><td><span class="stp ' + S[0] + '">' + S[1] + '</span></td><td class="n">' + (r.days ? '<b>' + r.days + '</b>' : '0') + '</td><td>' + famAgo(r.sent) + '</td><td class="n">' + r.total + '</td><td>' + famAgo(r.opened) + '</td><td>' + esc(famPlan(r.n, m)) + '</td></tr>' + more(r, 7); }).join('') || '<tr><td colspan="7" class="quiet">Todavía ninguna.</td></tr>')
+            + '</tbody></table></div><p class="q-ft">«Días de uso»: de los últimos 14, en cuántos alguien mandó un momento o una nota. Con los mismos días, va primero la que mandó algo hace menos. «En total»: todo lo que mandaron desde que empezaron. El estado mira los últimos 7 días. «Prueba, 1 de 3»: la prueba termina cuando los dos hogares llegan a 3 intercambios.</p>';
           // the ones that left nothing and have waited over two weeks share one line
           var near = wait.filter(function (r) { return r.sent || nvSince(r.n.created_at) < 14; }), far = wait.filter(function (r) { return near.indexOf(r) < 0; });
           if (far.length < 2) { near = wait; far = []; }
