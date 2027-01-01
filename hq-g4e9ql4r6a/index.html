@@ -1362,7 +1362,7 @@
             var pa = mvPerson(ppl, n.a, n.b || n.invitee || null), pb = n.b ? mvPerson(ppl, n.b, n.a) : null;
             var opened = Math.max(pa ? Date.parse(pa.last_open) || 0 : 0, pb ? Date.parse(pb.last_open) || 0 : 0);
             return { n: n, id: ids[n.created_at] || null, opened: opened, sent: Date.parse(n.last_moment) || 0, days: Number(n.days_14d) || 0, total: (Number(n.moments) || 0) + (Number(n.notes) || 0), state: famSt(n, opened) };
-          }).sort(function (x, y) { return y.days - x.days || y.sent - x.sent || y.opened - x.opened; }); // by use (Maru, 1/1): days of the last 14 with something sent, then who sent last
+          }).sort(function (x, y) { return FAM_ORD.indexOf(x.state) - FAM_ORD.indexOf(y.state) || y.days - x.days || y.sent - x.sent || y.opened - x.opened; }); // each state together and, inside it, by use (Maru, 1/1): days of the last 14 with something sent, then who sent last
         }
         function famAgo(t) { var n = t ? dayDiff(ams(new Date(t).toISOString()), todayAms()) : null; return n == null ? 'nunca' : n <= 0 ? 'hoy' : n === 1 ? 'ayer' : 'hace ' + n + ' días'; }
         function famPlan(n, m) {
@@ -1384,9 +1384,9 @@
             var body = MV.busy === r.id ? '<p class="quiet">Cargando el recorrido…</p>' : MV.err ? '<p class="warn">' + esc(MV.err) + '</p>' : MV.cache[r.id] ? mvTimeline(MV.cache[r.id]) : '';
             return '<tr class="fam-open"><td colspan="' + cols + '">' + body + '</td></tr>';
           };
-          var html = viewCtl(famWait) + '<p class="lead">' + lead + '</p><h2>Completas <small>' + full.length + ' · de más a menos uso · tocá una para ver su recorrido</small></h2><div class="card t"><table class="hq fam"><thead><tr><th>Familia</th><th>Estado</th><th class="n">Días de uso</th><th>Mandó algo</th><th class="n">En total</th><th>Entró</th><th>Plan</th></tr></thead><tbody>'
+          var html = viewCtl(famWait) + '<p class="lead">' + lead + '</p><h2>Completas <small>' + full.length + ' · por estado y uso · tocá una para ver su recorrido</small></h2><div class="card t"><table class="hq fam"><thead><tr><th>Familia</th><th>Estado</th><th class="n">Días de uso</th><th>Mandó algo</th><th class="n">En total</th><th>Entró</th><th>Plan</th></tr></thead><tbody>'
             + (full.map(function (r) { var S = FAM_ST[r.state]; return '<tr><td>' + name(r, esc(r.n.a) + ' + ' + esc(r.n.b || r.n.invitee || 'el otro hogar')) + '</td><td><span class="stp ' + S[0] + '">' + S[1] + '</span></td><td class="n">' + (r.days ? '<b>' + r.days + '</b>' : '0') + '</td><td>' + famAgo(r.sent) + '</td><td class="n">' + r.total + '</td><td>' + famAgo(r.opened) + '</td><td>' + esc(famPlan(r.n, m)) + '</td></tr>' + more(r, 7); }).join('') || '<tr><td colspan="7" class="quiet">Todavía ninguna.</td></tr>')
-            + '</tbody></table></div><p class="q-ft">«Días de uso»: de los últimos 14, en cuántos alguien mandó un momento o una nota. Con los mismos días, va primero la que mandó algo hace menos. «En total»: todo lo que mandaron desde que empezaron. El estado mira los últimos 7 días. «Prueba, 1 de 3»: la prueba termina cuando los dos hogares llegan a 3 intercambios.</p>';
+            + '</tbody></table></div><p class="q-ft">«Días de uso»: de los últimos 14, en cuántos alguien mandó un momento o una nota. Dentro de cada estado van de más a menos uso; con los mismos días, primero la que mandó algo hace menos. «En total»: todo lo que mandaron desde que empezaron. El estado mira los últimos 7 días. «Prueba, 1 de 3»: la prueba termina cuando los dos hogares llegan a 3 intercambios.</p>';
           // the ones that left nothing and have waited over two weeks share one line
           var near = wait.filter(function (r) { return r.sent || nvSince(r.n.created_at) < 14; }), far = wait.filter(function (r) { return near.indexOf(r) < 0; });
           if (far.length < 2) { near = wait; far = []; }
